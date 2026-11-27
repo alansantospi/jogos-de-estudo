@@ -1,5 +1,5 @@
 /* ---------- mascote ---------- */
-.quiz-top{display:flex;align-items:center;gap:var(--s-3);margin-bottom:var(--s-3);min-height:3.5rem}
+.quiz-top{display:flex;align-items:center;gap:var(--s-3);margin-bottom:var(--s-5,2rem)}
 .mascote-linha{margin-left:auto;display:flex;align-items:center;gap:var(--s-2)}
 .mascote-fala{margin:0;padding:var(--s-1) var(--s-3);border-radius:999px;background:var(--carta);border:2px solid var(--risco);
   font-family:var(--display);font-weight:600;font-size:var(--t-sm);color:var(--texto);white-space:nowrap;
@@ -80,7 +80,7 @@ body:not(:has(#quiz.active)) .hud > div.pill{display:none}
 
 /* ---------- o bichinho na caixa da resposta ---------- */
 /* Um bichinho por vez: com a caixa aberta, o do topo some (o espaço fica). */
-#quiz:has(#feedback.show.com-bicho) .quiz-top .mascote-linha{visibility:hidden}
+#quiz:has(#feedback.show.com-bicho) .question-card > .mascote-linha{visibility:hidden}
 
 /* ---------- figurinhas novas na tela de fim ---------- */
 .novidade.nv-fig-nova{align-items:center}
@@ -113,3 +113,26 @@ body:not(:has(#quiz.active)) .hud > div.pill{display:none}
 .feedback.com-bicho .resp-bicho{float:none;margin:-.25rem 0 0 -.25rem;grid-column:1;grid-row:1 / span 20}
 .feedback.com-bicho > :not(.resp-bicho){grid-column:2}
 .resp-bicho .mascote{width:4rem;height:4rem}
+
+/* ---------- o bichinho no cartão da pergunta ---------- */
+#quiz .question-card{position:relative}
+#quiz{padding-top:var(--s-5,1.5rem)}
+.mascote-linha.no-cartao{position:absolute;top:-2.4rem;right:var(--s-4);margin:0;z-index:2;pointer-events:none}
+.mascote-linha.no-cartao .mascote{width:4.25rem;height:4.25rem}
+/* "Questão 9/9" fica à esquerda; o selo da última questão logo ao lado,
+   longe do canto onde está o bichinho. */
+.progress-head{justify-content:flex-start!important;align-items:center;gap:var(--s-3);padding-right:5rem}
+
+/* ---------- de onde veio ---------- */
+#fonte{display:none!important}
+.origem-btn{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;margin-left:var(--s-2);vertical-align:middle;
+  border-radius:999px;border:2px solid var(--risco);background:transparent;color:var(--texto-2);cursor:pointer;
+  font:italic 700 .85rem/1 Georgia,serif;padding:0}
+.origem-btn:hover,.origem-btn[aria-expanded="true"]{border-color:var(--materia);color:var(--materia)}
+.origem-btn:focus-visible{outline:3px solid var(--materia);outline-offset:2px}
+.origem-balao{position:absolute;z-index:3;margin-top:var(--s-2);display:grid;grid-template-columns:auto 1fr;gap:.2rem var(--s-3);
+  padding:var(--s-3) var(--s-4);border-radius:var(--r);background:var(--carta);border:2px solid var(--risco);
+  box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:var(--t-sm);color:var(--texto);max-width:22rem}
+.origem-balao[hidden]{display:none}
+.origem-balao b{color:var(--texto-2);font-weight:700}
+.feedback .revisar{display:block;margin-top:var(--s-2);font-size:.8rem;font-weight:700;opacity:.8}

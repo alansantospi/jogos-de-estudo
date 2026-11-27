@@ -127,6 +127,11 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
 - **Depois de responder**, as alternativas param de reagir ao mouse e as
   que não importam se apagam (sobram a certa e a errada escolhida). O
   bichinho fica numa coluna própria na caixa, com o texto alinhado ao lado.
+- **Bichinho no cartão da pergunta**, espiando por cima do canto direito;
+  o selo "Última questão" fica ao lado de "Questão N/M".
+- **A origem da questão fica atrás de um ⓘ** ao lado do assunto (balão com
+  "de onde veio" e a missão): não ajuda a responder e ocupava o lugar acima
+  da pergunta. No erro ela aparece sozinha, como "Para revisar: Livro, p.183".
 - **Fonte de jogo criado sem nome de arquivo**: o nome que a câmera dá vira
   "Sua foto" (ou "Seu PDF, p.N"); um nome escrito por gente fica.
 - **Bichinhos com corpo e acabamento**: volume em camadas (sombra embaixo,

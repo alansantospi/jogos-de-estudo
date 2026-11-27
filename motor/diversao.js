@@ -11,15 +11,16 @@ const _FALAS = {
 };
 let _mascoteT = 0, _mascoteFogo = false;
 
+/* Na partida, o bichinho fica no canto de cima do cartão da pergunta,
+   espiando por cima da borda: perto do que a criança lê, sem ocupar linha. */
 function _poeMascote(){
   const quiz = document.getElementById("quiz");
   if(!quiz || document.getElementById("mascote")) return;
-  let topo = quiz.querySelector(".quiz-top");
-  if(!topo){ topo = document.createElement("div"); topo.className = "quiz-top"; quiz.prepend(topo); }
+  const cartao = quiz.querySelector(".question-card"); if(!cartao) return;
   const m = document.createElement("div");
-  m.className = "mascote-linha";
+  m.className = "mascote-linha no-cartao";
   m.innerHTML = '<p id="mascoteFala" class="mascote-fala"></p>' + _MASCOTE_SVG;
-  topo.appendChild(m);
+  cartao.prepend(m);
   _vestir(m.querySelector("svg"));
 }
 
@@ -319,7 +320,8 @@ function questaoFinal(){
 }
 function marcarFinal(){
   try{
-    const topo = document.querySelector("#quiz .quiz-top"); if(!topo) return;
+    _pintarOrigem();
+    const topo = document.querySelector("#quiz .progress-head"); if(!topo) return;
     let a = topo.querySelector(".final-aviso");
     const sim = questaoFinal();
     if(!sim){ if(a) a.remove(); return; }
@@ -327,7 +329,7 @@ function marcarFinal(){
     a = document.createElement("span");
     a.className = "final-aviso";
     a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-estrela"/></svg>Última questão · vale dobro!';
-    topo.insertBefore(a, topo.querySelector(".mascote-linha"));
+    topo.querySelector("[id^=progressText]").insertAdjacentElement("afterend", a);
     const f = document.getElementById("mascoteFala");
     if(f){
       f.textContent = "Capricha nessa!";
@@ -359,7 +361,51 @@ function bichoNaResposta(ok){
     d.innerHTML = bichoSvg("mascoteResp", bichoEscolhido(n), nivelDoMascote(n), antes);
     box.prepend(d);
     box.classList.add("com-bicho");
+    const origem = !ok && _origemTexto();
+    if(origem){
+      const r2 = document.createElement("small");
+      r2.className = "revisar"; r2.textContent = "Para revisar: " + origem;
+      box.append(r2);
+    }
     const svg = d.querySelector("svg");
     setTimeout(() => svg.setAttribute("class", "mascote " + estado + (estado === "fogo" ? " em-fogo" : "") + " pula"), 320);
   }catch(e){}
 }
+
+/* ---------- de onde veio a questão ----------
+   A fonte ("Livro, p.183", "Sua foto") não ajuda a responder e ocupava o
+   lugar acima da pergunta. Fica atrás de um botão ⓘ ao lado do assunto, para
+   o adulto que quer conferir; e aparece sozinha no erro, como dica de onde
+   estudar. O motor continua preenchendo #fonte; aqui só se lê. */
+function _origemTexto(){
+  const f = document.getElementById("fonte");
+  return f ? f.textContent.trim() : "";
+}
+function _pintarOrigem(){
+  setTimeout(() => {              // depois que o motor preencheu #fonte
+    try{
+      const card = document.querySelector("#quiz .question-card"); if(!card) return;
+      card.querySelectorAll(".origem-btn,.origem-balao").forEach(e => e.remove());
+      const txt = _origemTexto(); if(!txt) return;
+      const assunto = card.querySelector("#stage,#stageLabel");
+      if(!assunto) return;
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "origem-btn"; b.textContent = "i";
+      b.setAttribute("aria-label", "De onde veio esta questão"); b.setAttribute("aria-expanded", "false");
+      const balao = document.createElement("div");
+      balao.className = "origem-balao"; balao.hidden = true;
+      balao.innerHTML = "<b>De onde veio</b><span></span><b>Missão</b><span></span>";
+      balao.children[1].textContent = txt;
+      balao.children[3].textContent = assunto.textContent.trim();
+      b.onclick = ev => { ev.stopPropagation(); balao.hidden = !balao.hidden; b.setAttribute("aria-expanded", String(!balao.hidden)); };
+      assunto.insertAdjacentElement("afterend", b);
+      b.insertAdjacentElement("afterend", balao);
+    }catch(e){}
+  }, 0);
+}
+addEventListener("click", () => {
+  document.querySelectorAll(".origem-balao:not([hidden])").forEach(x => {
+    x.hidden = true;
+    const b = x.previousElementSibling; if(b) b.setAttribute("aria-expanded", "false");
+  });
+});
