@@ -141,3 +141,19 @@ test("a leitura sugere o assunto e a matéria de cada página, só da lista", ()
   assert.equal(b.materia, "", "matéria fora da lista não passa");
   assert.equal(b.assunto, "");
 });
+
+test("leitura fora do formato é refeita uma vez no modelo reserva", async () => {
+  let vez = 0;
+  const { modelo, pedidos } = roteiro(() => (vez++ === 0 ? { nada: [] } : { paginas: [pagina()] }));
+  const r = await ler([FOTO], Object.assign(modelo, { temReserva: () => true }));
+  assert.equal(pedidos.length, 2);
+  assert.equal(pedidos[1].reserva, true);
+  assert.equal(pedidos[1].etapa, "leitura");
+  assert.equal(r.paginas.length, 1);
+  assert.equal(r.uso.length, 2, "as duas tentativas entram na conta");
+
+  // Sem reserva, segue como antes: uma tentativa, e o arquivo vem marcado.
+  const sem = roteiro(() => ({ nada: [] }));
+  await assert.rejects(ler([FOTO], sem.modelo), (e: ErroEsteira) => e.codigo === "formato");
+  assert.equal(sem.pedidos.length, 1);
+});

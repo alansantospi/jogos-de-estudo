@@ -102,3 +102,13 @@ test("resposta fora do formato é erro com o gasto junto", async () => {
   const { modelo } = roteiro({ outra: 1 });
   await assert.rejects(escreverLicao(ENTRADA, modelo), (e: ErroEsteira) => e.codigo === "formato" && e.uso.length === 1);
 });
+
+test("lição vazia é refeita uma vez no modelo reserva", async () => {
+  const { modelo, pedidos } = roteiro({ passos: [] }, { passos: [passo()] });
+  const r = await escreverLicao(ENTRADA, Object.assign(modelo, { temReserva: () => true }));
+  assert.equal(pedidos.length, 2);
+  assert.equal(pedidos[1].reserva, true);
+  assert.equal(pedidos[1].etapa, "licao");
+  assert.equal(r.passos.length, 1);
+  assert.equal(r.uso.length, 2);
+});

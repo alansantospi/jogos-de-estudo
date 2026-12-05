@@ -3,7 +3,17 @@
 
 import { createClient } from "npm:@supabase/supabase-js@2.117.0";
 
-export const MODELO = "claude-opus-5-5";
+import type { Etapa } from "../_esteira/esteira.ts";
+
+/* O modelo de cada etapa, trocável sem deploy (`supabase secrets set`):
+   MODELO vale para todas; MODELO_LEITURA, MODELO_PLANO, MODELO_QUESTOES e
+   MODELO_LICAO trocam só a sua. */
+export const MODELO = Deno.env.get("MODELO") || "claude-opus-5-5";
+export const modeloDa = (etapa?: Etapa): string =>
+  (etapa && Deno.env.get("MODELO_" + etapa.toUpperCase())) || MODELO;
+/* Refaz, uma vez, o pedido que o modelo sem recuo do servidor (o Haiku)
+   devolveu vazio, fora do formato ou recusado. Ver `comReserva`. */
+export const MODELO_RESERVA = Deno.env.get("MODELO_RESERVA") || "claude-sonnet-5-5";
 
 /* As cercas, ajustáveis sem novo deploy: `supabase secrets set`.
    LIMITE_POR_DIA conta jogos; um jogo é o plano mais, por missão, uma parte
