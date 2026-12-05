@@ -1,6 +1,7 @@
-/* O cadastro do beta fechado, com o Supabase trocado por um dublê: criar
-   conta pede convite e aceite, e manda os dois para o gatilho do banco;
-   entrar não pede nenhum dos dois, e senha errada não vira cadastro. */
+/* O cadastro aberto, com o Supabase trocado por um dublê: criar conta pede
+   o aceite e manda a versão dos termos; entrar não pede, senha errada não
+   vira cadastro; Google e Apple nas duas portas; a tela única de entrar
+   devolve a quem veio da aba Criar jogo. */
 const falhas = [];
 localStorage.clear();
 await espere(() => typeof pintarConta === "function");
@@ -10,6 +11,7 @@ let respostaCadastro = {data: {user: {}, session: null}, error: null};
 window._cliente = async () => ({auth: {
   signUp: async x => { chamadas.push(["signUp", x]); return respostaCadastro; },
   signInWithPassword: async x => { chamadas.push(["signIn", x]); return {data: null, error: {message: "Invalid login credentials"}}; },
+  signInWithIdToken: async x => { chamadas.push(["idToken", x]); return {data: {session: {user: {id: "u1", email: "x@privaterelay.appleid.com"}}}, error: null}; },
 }});
 const recado = () => document.getElementById("contaRecado").textContent;
 const preencher = (email, senha) => { $c("contaEmail").value = email; $c("contaSenha").value = senha; };
@@ -17,23 +19,26 @@ const $c = id => document.getElementById(id);
 
 _sessao = null; _modoConta = "entrar"; pintarConta();
 
-/* 1. entrar: sem convite, e a senha errada não tenta cadastrar */
+/* 1. entrar: sem aceite, Google sempre, Apple só onde funciona; senha errada não tenta cadastrar */
 if ($c("contaConvite") || $c("contaAceite")) falhas.push("a porta de entrar pede convite ou aceite");
+if (!/Entrar com Google/.test($c("conta").innerText)) falhas.push("a porta de entrar não oferece o Google");
+if (/Entrar com Apple/.test($c("conta").innerText)) falhas.push("fora do iPhone e sem Services ID, o botão da Apple aparece");
 preencher("pai@exemplo.com", "senhaerrada");
 await entrarConta(null);
 if (chamadas.some(c => c[0] === "signUp")) falhas.push("senha errada virou tentativa de cadastro");
 if (!/Criar conta/.test(recado())) falhas.push("senha errada não aponta o caminho do cadastro: " + recado());
 
-/* 2. criar: convite e aceite, com links para os termos */
+/* 2. criar: sem convite, com aceite obrigatório e links para os termos */
 modoConta("criar");
-if (!$c("contaConvite") || !$c("contaAceite")?.required) falhas.push("criar conta sem campo de convite ou aceite obrigatório");
+if ($c("contaConvite")) falhas.push("criar conta ainda pede convite");
+if (!$c("contaAceite")?.required) falhas.push("criar conta sem aceite obrigatório");
+if (!/Entrar com Google/.test($c("conta").innerText)) falhas.push("a porta de criar não oferece o Google");
 if (!document.querySelector('#conta a[href="termos.html"]') || !document.querySelector('#conta a[href="privacidade.html"]'))
   falhas.push("o aceite não leva aos termos e à política");
 if ($c("contaSenha").autocomplete !== "new-password") falhas.push("a senha do cadastro não é new-password");
 
 chamadas.length = 0;
 preencher("mae@exemplo.com", "senhaboa123");
-$c("contaConvite").value = " abcd-12 34 56 ";
 await entrarConta(null);
 if (chamadas.length) falhas.push("cadastrou sem o aceite marcado");
 if (!/aceitar os termos/.test(recado())) falhas.push("sem aceite, não diz por quê: " + recado());
@@ -41,22 +46,42 @@ if (!/aceitar os termos/.test(recado())) falhas.push("sem aceite, não diz por q
 $c("contaAceite").checked = true;
 await entrarConta(null);
 const cad = chamadas.find(c => c[0] === "signUp");
-if (!cad) falhas.push("com convite e aceite, não chamou o cadastro");
+if (!cad) falhas.push("com aceite, não chamou o cadastro");
 else {
   const d = cad[1].options && cad[1].options.data || {};
-  if (d.convite !== "ABCD-123456") falhas.push("o convite não foi normalizado: " + JSON.stringify(d.convite));
+  if ("convite" in d) falhas.push("o cadastro ainda manda convite");
   if (d.aceite !== TERMOS_VERSAO) falhas.push("o aceite não leva a versão dos termos: " + d.aceite);
 }
 if (!/Conta criada/.test(recado())) falhas.push("sem sessão, não manda confirmar o e-mail: " + recado());
 if (_modoConta !== "entrar") falhas.push("depois de criar, a tela não volta para entrar");
 
-/* 3. o gatilho recusou: a mensagem do Supabase não diz o motivo, a tela diz */
+/* 3. o banco falhou: a mensagem do Supabase é técnica, a tela não fala mais em convite */
 modoConta("criar");
 preencher("tio@exemplo.com", "senhaboa123");
-$c("contaConvite").value = "ERRADO-0000"; $c("contaAceite").checked = true;
+$c("contaAceite").checked = true;
 respostaCadastro = {data: null, error: {message: "Database error saving new user"}};
 await entrarConta(null);
-if (!/código de convite/.test(recado())) falhas.push("convite recusado sem explicação: " + recado());
+if (/convite/.test(recado()) || !/Tente de novo/.test(recado())) falhas.push("erro do banco mal explicado: " + recado());
+
+/* 3b. Apple no iPhone: botão aparece, o token vai ao Supabase, e quem veio
+   da aba Criar jogo volta para lá */
+window.JOGOS_APPLE_NATIVO = true;
+window.flutter_inappwebview = {callHandler: async n => n === "entrarApple" ? {token: "tk", nonce: "nc"} : null};
+modoConta("entrar");
+if (!/Entrar com Apple/.test($c("conta").innerText)) falhas.push("no iPhone, o botão da Apple não aparece");
+const sincronizarDeVerdade = window.sincronizar;
+window.sincronizar = async () => {};
+let destino = null;
+const seguirDeVerdade = window._seguirDepoisDeEntrar;
+sessionStorage.setItem("jogos_depois_de_entrar", "gerar.html#material");
+window._seguirDepoisDeEntrar = () => { destino = sessionStorage.getItem("jogos_depois_de_entrar"); sessionStorage.removeItem("jogos_depois_de_entrar"); return true; };
+await entrarApple();
+const tok = chamadas.find(c => c[0] === "idToken");
+if (!tok || tok[1].provider !== "apple" || tok[1].token !== "tk" || tok[1].nonce !== "nc") falhas.push("o token da Apple não chegou ao Supabase: " + JSON.stringify(tok));
+if (destino !== "gerar.html#material") falhas.push("depois de entrar, não volta para a aba Criar jogo: " + destino);
+window._seguirDepoisDeEntrar = seguirDeVerdade; window.sincronizar = sincronizarDeVerdade;
+delete window.JOGOS_APPLE_NATIVO; delete window.flutter_inappwebview;
+_sessao = null; _modoConta = "entrar"; pintarConta();
 
 /* 4. os links para termos e privacidade no rodapé */
 if (!document.querySelector('footer a[href="termos.html"]')) falhas.push("o rodapé não leva aos termos");
@@ -103,4 +128,4 @@ document.querySelector('#listaConvites [data-mudar="AAAA-111111"]').click();
 await espere(() => rpcs.some(r => r[0] === "mudar_convite"));
 await espere(() => /Religar/.test(document.querySelector('#listaConvites [data-mudar="AAAA-111111"]').textContent));
 
-fim({ok: !falhas.length, resumo: falhas.length ? "" : "entrar, criar com convite e aceite, convite recusado, convites do admin", detalhes: falhas});
+fim({ok: !falhas.length, resumo: falhas.length ? "" : "entrar, criar com aceite e sem convite, Google e Apple, volta para Criar jogo, convites do admin", detalhes: falhas});

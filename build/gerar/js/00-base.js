@@ -57,14 +57,14 @@ function lerVolta(h){
 const VOLTA = lerVolta(location.hash);
 if(VOLTA) try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){}
 
-/* Pelo Google não há onde pôr o convite: conta nova cai no gatilho do beta,
-   e o Supabase devolve só um erro genérico de banco. */
+/* A volta de Google ou Apple com erro: o Supabase devolve um texto técnico. */
 function erroDoGoogle(m){
   if(/database error|unexpected_failure|server_error/i.test(m))
-    return "Conta nova só com código de convite. Crie a sua na página inicial, em Conta, com o código que recebeu; "
-      + "depois o Google entra com o mesmo e-mail.";
-  if(/access_denied/i.test(m)) return "O Google não liberou a entrada. Tente de novo ou entre com e-mail e senha.";
-  return "Não deu para entrar com o Google: " + m;
+    return "O servidor não conseguiu criar a conta agora. Tente de novo em instantes.";
+  if(/provider is not enabled|unsupported provider/i.test(m))
+    return "Esta forma de entrar ainda não foi ligada no servidor. Use e-mail e senha por enquanto.";
+  if(/access_denied/i.test(m)) return "A entrada não foi liberada. Tente de novo ou entre com e-mail e senha.";
+  return "Não deu para entrar: " + m;
 }
 let escolhidos = [], etapa = 1, filtro = "todas", lendo = false, gerando = false, editandoAgora = null;
 const $ = id => document.getElementById(id);

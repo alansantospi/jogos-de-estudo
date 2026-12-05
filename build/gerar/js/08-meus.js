@@ -79,7 +79,10 @@ function pintarMeus(lista){
 /* O link é para a criança jogar no aparelho dela sem a senha da conta, ou
    para mandar a um colega. Quem tem o link joga; não edita, e do
    material vê só os trechos que as questões citam. */
-const enderecoDoLink = link => new URL("jogar.html?l=" + link, location.href).href;
+/* No aplicativo de celular as páginas vêm de dentro do aparelho: o link
+   aponta para o site, que ele informa em window.JOGOS_ENDERECO_PUBLICO. */
+const enderecoDoLink = link =>
+  new URL("jogar.html?l=" + link, window.JOGOS_ENDERECO_PUBLICO || location.href).href;
 function linhaDoLink(j){
   const campo = el("input", {class: "campo-link", readonly: true, value: enderecoDoLink(j.link),
                              "aria-label": "Link de " + j.titulo, onfocus: e => e.target.select()});

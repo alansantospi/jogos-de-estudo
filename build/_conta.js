@@ -34,6 +34,12 @@ const _VOLTA = (function(){
           erro: p.get("error_description") || p.get("error_code") || p.get("error")};
 })();
 
+/* O endereço que vai para fora (convite, confirmação de e-mail). No site é
+   o da própria página; o aplicativo de celular serve as páginas de dentro
+   do aparelho e informa o do site em window.JOGOS_ENDERECO_PUBLICO, senão
+   o convite levaria a um endereço que só existe no telefone de quem mandou. */
+function enderecoPublico(){ return window.JOGOS_ENDERECO_PUBLICO || location.href; }
+
 function contaLigada(){ return !!(CONTA.url && CONTA.chave); }
 
 /* Os dois enganos que a interface do Supabase induz: colar a URL com
@@ -134,22 +140,20 @@ function _emPortugues(msg){
     return "Muitas tentativas seguidas. Espere um minuto.";
   if(/fetch|network/i.test(m))
     return "Sem resposta do servidor. Verifique a internet.";
-  /* O gatilho do convite (migração beta_fechado) derruba o cadastro, e o
-     Supabase devolve só isto, sem dizer qual regra foi. Pelo Google não há
-     onde pôr o código, então a conta nova pelo Google cai aqui também. */
   if(/database error saving new user|unexpected_failure|server_error/i.test(m))
-    return "Conta nova só com código de convite válido. Use Criar conta, com o código que você recebeu. "
-      + "Pelo Google dá para entrar depois, com o mesmo e-mail.";
+    return "O servidor não conseguiu criar a conta agora. Tente de novo em instantes.";
+  if(/provider is not enabled|unsupported provider/i.test(m))
+    return "Esta forma de entrar ainda não foi ligada no servidor. Use e-mail e senha por enquanto.";
   return m;
 }
 
 /* Muda quando o texto dos termos ou da política mudar de verdade; tem de
-   bater com termos_versao() na migração beta_fechado, que recusa o cadastro
-   com outra versão. */
-const TERMOS_VERSAO = "2026-10-27";
+   bater com termos_versao() da migração mais recente, que é a versão
+   gravada no cadastro. */
+const TERMOS_VERSAO = "2026-12-05";
 
-/* Entrar e criar conta são duas portas: no beta, criar pede o convite e o
-   aceite dos termos, e quem só errou a senha não deve ver nenhum dos dois. */
+/* Entrar e criar conta são duas portas: criar pede o aceite dos termos, e
+   quem só errou a senha não deve vê-lo. */
 let _modoConta = "entrar";
 function modoConta(m){ _modoConta = m; pintarConta(); }
 
@@ -165,11 +169,10 @@ async function entrarConta(ev){
 
   let data, error;
   if(criar){
-    const convite = document.getElementById("contaConvite").value.replace(/\s/g, "").toUpperCase();
     if(!document.getElementById("contaAceite").checked)
       return _recado("Para criar a conta, é preciso aceitar os termos e a política de privacidade.");
     ({data, error} = await sb.auth.signUp({email, password: senha,
-      options: {data: {convite, aceite: TERMOS_VERSAO}, emailRedirectTo: location.href.split("#")[0]}}));
+      options: {data: {aceite: TERMOS_VERSAO}, emailRedirectTo: enderecoPublico().split("#")[0]}}));
   }else{
     ({data, error} = await sb.auth.signInWithPassword({email, password: senha}));
   }
@@ -191,6 +194,7 @@ async function entrarConta(ev){
   _sessao = data.session;
   _modoConta = "entrar";
   await sincronizar();
+  if(_seguirDepoisDeEntrar()) return;
   const recado = document.getElementById("contaRecado");
   const texto = recado ? recado.textContent : "";
   desenhar();
@@ -198,7 +202,58 @@ async function entrarConta(ev){
 }
 async function entrarGoogle(){
   const sb = await _cliente();
-  await sb.auth.signInWithOAuth({provider: "google", options: {redirectTo: location.href}});
+  const {error} = await sb.auth.signInWithOAuth({provider: "google", options: {redirectTo: location.href}});
+  if(error) _recado(_emPortugues(error.message));
+}
+
+/* Apple: no aplicativo de iPhone, pelo login nativo (a folha da Apple, com
+   Face ID), que devolve um token para o Supabase; fora dele, pela página da
+   Apple, que só funciona com o Services ID configurado no Supabase
+   (APPLE_WEB). Sem nenhum dos dois, o botão nem aparece. */
+const APPLE_WEB = false;
+function temApple(){ return !!window.JOGOS_APPLE_NATIVO || APPLE_WEB; }
+async function entrarApple(){
+  let sb;
+  try{ sb = await _cliente(); }
+  catch(e){ return _recado("Não consegui carregar a biblioteca. Verifique a internet."); }
+  if(!window.JOGOS_APPLE_NATIVO){
+    const {error} = await sb.auth.signInWithOAuth({provider: "apple", options: {redirectTo: location.href}});
+    if(error) _recado(_emPortugues(error.message));
+    return;
+  }
+  _recado("Entrando com a Apple...");
+  let r;
+  try{ r = await window.flutter_inappwebview.callHandler("entrarApple"); }
+  catch(e){ return _recado("Não deu para abrir o login da Apple."); }
+  if(!r || r.cancelado) return _recado("");
+  if(r.erro) return _recado("Não deu para entrar com a Apple: " + r.erro);
+  const {data, error} = await sb.auth.signInWithIdToken({provider: "apple", token: r.token, nonce: r.nonce});
+  if(error) return _recado(_emPortugues(error.message));
+  _sessao = data.session;
+  _modoConta = "entrar";
+  await sincronizar();
+  if(_seguirDepoisDeEntrar()) return;
+  desenhar();
+  _recado("Entrou.");
+}
+
+/* A aba Criar jogo manda entrar aqui (tela única de entrar) e guarda para
+   onde voltar. Aberta a sessão, segue para lá. */
+function _seguirDepoisDeEntrar(){
+  let v = null;
+  try{ v = sessionStorage.getItem("jogos_depois_de_entrar"); sessionStorage.removeItem("jogos_depois_de_entrar"); }catch(e){}
+  if(v && /^[\w.-]+\.html(#[\w-]*)?$/.test(v)){ location.href = v; return true; }
+  return false;
+}
+
+/* Os botões de entrar com outra conta, iguais nas duas portas. */
+function _botoesOutraConta(){
+  return '<div class="outra-conta"><span>ou</span></div>'
+    + (temApple() ? '<button class="fantasma" type="button" onclick="entrarApple()">Entrar com Apple</button>' : '')
+    + '<button class="fantasma" type="button" onclick="entrarGoogle()">Entrar com Google</button>'
+    + '<p class="aviso-termos">Entrar com ' + (temApple() ? 'Apple ou Google' : 'Google')
+    + ' cria a conta, se ainda não houver, e vale como aceite dos '
+    + '<a href="termos.html" target="_blank">termos de uso</a> e da <a href="privacidade.html" target="_blank">política de privacidade</a>.</p>';
 }
 /* Sai só deste aparelho. O padrão do supabase-js é "global": derrubava a
    sessão do celular e do tablet junto, que continuavam parecendo dentro
@@ -266,23 +321,22 @@ function pintarConta(){
       + '<div id="convites"></div>'
     : _modoConta === "criar"
     ? '<form class="cartao" onsubmit="entrarConta(event)"><h2>Criar conta</h2>'
-      + '<p>Estamos em teste fechado: a conta nova precisa do código de convite que você recebeu.</p>'
-      + '<label class="campo"><span>Código de convite</span><input id="contaConvite" required autocomplete="off" '
-      + 'autocapitalize="characters" spellcheck="false" pattern="[A-Za-z0-9\\- ]{6,40}" placeholder="ABCD-123456"></label>'
+      + '<p>A conta é do adulto; cada aluno joga num perfil dentro dela.</p>'
       + '<label class="campo"><span>E-mail</span><input id="contaEmail" type="email" required autocomplete="email"></label>'
       + '<label class="campo"><span>Senha (pelo menos 8 caracteres)</span><input id="contaSenha" type="password" required autocomplete="new-password" minlength="8"></label>'
       + '<label class="aceite"><input id="contaAceite" type="checkbox" required> <span>Sou maior de idade e li e aceito os '
       + '<a href="termos.html" target="_blank">termos de uso</a> e a <a href="privacidade.html" target="_blank">política de privacidade</a>.</span></label>'
       + '<button class="primario" type="submit">Criar conta</button>'
       + '<button class="fantasma" type="button" onclick="modoConta(\'entrar\')">Já tenho conta</button>'
+      + _botoesOutraConta()
       + '<p id="contaRecado" class="recado" role="status"></p></form>'
     : '<form class="cartao" onsubmit="entrarConta(event)"><h2>Entrar na conta</h2>'
       + '<p>Para o progresso ser o mesmo no celular, no tablet e no notebook.</p>'
       + '<label class="campo"><span>E-mail</span><input id="contaEmail" type="email" required autocomplete="email"></label>'
       + '<label class="campo"><span>Senha</span><input id="contaSenha" type="password" required autocomplete="current-password"></label>'
       + '<button class="primario" type="submit">Entrar</button>'
-      + '<button class="fantasma" type="button" onclick="entrarGoogle()">Entrar com Google</button>'
-      + '<p class="trocar-modo">Recebeu um convite? <button class="link" type="button" onclick="modoConta(\'criar\')">Criar conta</button></p>'
+      + _botoesOutraConta()
+      + '<p class="trocar-modo">Ainda não tem conta? <button class="link" type="button" onclick="modoConta(\'criar\')">Criar conta</button></p>'
       + '<p id="contaRecado" class="recado" role="status"></p></form>';
   if(_sessao) pintarConvites().catch(() => {});
 }
@@ -300,7 +354,7 @@ const _erroConvite = e => { const m = String(e && e.message || e);
 /* O texto pronto para mandar: o endereço é o desta página, sem o fragmento. */
 function mensagemConvite(codigo){
   return "Você foi convidado para o teste do Jogos de Estudo. Abra "
-    + location.href.split("#")[0].split("?")[0] + "#conta, toque em Criar conta e use o código "
+    + enderecoPublico().split("#")[0].split("?")[0] + "#conta, toque em Criar conta e use o código "
     + codigo + ".";
 }
 
@@ -404,6 +458,7 @@ async function _retomarSessao(){
   }
   if(_sessao){
     await sincronizar();
+    if(_seguirDepoisDeEntrar()) return;
     desenhar();
     _recado("Conta confirmada e sincronizada.");
   }else if(_VOLTA && _VOLTA.token){
