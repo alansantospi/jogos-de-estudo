@@ -13,7 +13,7 @@
 
    Como `esteira.ts`, aqui não há rede nem chave: o modelo entra pronto. */
 
-import { ErroEsteira, type Modelo, type Pedido, type Uso } from "./esteira.ts";
+import { comReserva, ErroEsteira, type Modelo, type Pedido, type Uso } from "./esteira.ts";
 
 /* `pagina` existe quando o arquivo é uma página tirada de um PDF. */
 export type Arquivo = { nome: string; tipo: string; dados: string; pagina?: number };
@@ -114,7 +114,7 @@ export function pedidoLeitura(a: Arquivo): Pedido {
     : { type: "image", source: { type: "base64", media_type: a.tipo, data: a.dados } };
   // Transcrever é ler com cuidado, não inventar distrator: esforço baixo
   // basta, e é o que mantém a leitura dentro do teto de relógio.
-  return { sistema: SISTEMA, esquema: ESQUEMA, esforco: "low",
+  return { sistema: SISTEMA, esquema: ESQUEMA, esforco: "low", etapa: "leitura",
            usuario: [{ type: "text", text: `Arquivo: ${a.nome}` }, bloco,
                      { type: "text", text: "Transcreva as páginas deste arquivo." }] };
 }
@@ -171,11 +171,19 @@ export async function ler(arquivos: Arquivo[], modelo: Modelo): Promise<Leitura>
   const erros: ErroEsteira[] = [];
   const porArquivo = await Promise.all(arquivos.map(async (a, i) => {
     try {
-      const r = await modelo(pedidoLeitura(a));
-      uso.push(r.uso);
-      try { return paginasDoArquivo(r.saida, i, a); }
-      catch (err) { erros.push(err as ErroEsteira); return "A resposta da leitura veio fora do formato."; }
+      // Fora do formato ou recusada: uma tentativa a mais no modelo reserva.
+      return await comReserva(modelo, pedidoLeitura(a), async p => {
+        let r;
+        try { r = await modelo(p); }
+        catch (err) { if (err instanceof ErroEsteira) { uso.push(...err.uso); err.uso = []; } throw err; }
+        uso.push(r.uso);
+        return paginasDoArquivo(r.saida, i, a);
+      });
     } catch (err) {
+      if (err instanceof ErroEsteira && err.codigo === "formato") {
+        erros.push(err);
+        return "A resposta da leitura veio fora do formato.";
+      }
       const x = err instanceof ErroEsteira ? err : new ErroEsteira("modelo", "A leitura falhou no meio do caminho.");
       uso.push(...x.uso);
       erros.push(x);

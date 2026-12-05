@@ -8,7 +8,7 @@
    questão. Como `esteira.ts`, aqui não há rede nem chave. */
 
 import { citacaoNoMaterial, normalizar, type Problema } from "./conferir.ts";
-import { ErroEsteira, motivos, type Missao, type Modelo, type Pedido, type Uso } from "./esteira.ts";
+import { comReserva, ErroEsteira, motivos, type Missao, type Modelo, type Pedido, type Uso } from "./esteira.ts";
 
 /* O formato salvo em `conteudo.licao`, o mesmo que `build/_montar_jogo.js`
    desenha. `ideia`, `alerta`, `saida` e `nota` aceitam <b>; o resto é texto. */
@@ -47,7 +47,7 @@ function pedidoLicao(e: EntradaLicao, problemas?: string[]): Pedido {
   const outras = e.missoes.filter(m => m !== alvo);
   const texto = { type: "string" };
   return {
-    sistema: SISTEMA_LICAO, esforco: "medium",
+    sistema: SISTEMA_LICAO, esforco: "medium", etapa: "licao",
     usuario: `Matéria: ${e.materia}\nAno: ${e.ano || "não informado"}\n\n` +
       `Escreva os passos da lição só da missão "${alvo.nome}": ${alvo.descricao || ""}\n` +
       `Um passo, ou dois se a missão tem duas ideias que não cabem numa.\n` +
@@ -146,8 +146,11 @@ export async function escreverLicao(e: EntradaLicao, modelo: Modelo,
     arrumarPassos(saida, e.alvo).map(p => ({ ...p, problemas: conferirPasso(p, e.material) }));
 
   try {
-    let passos = conferidos(await chamar(pedidoLicao(e)));
-    if (!passos.length) throw new ErroEsteira("vazio", "O modelo não escreveu nenhum passo.");
+    let passos = await comReserva(modelo, pedidoLicao(e), async p => {
+      const ps = conferidos(await chamar(p));
+      if (!ps.length) throw new ErroEsteira("vazio", "O modelo não escreveu nenhum passo.");
+      return ps;
+    }, temTempo);
     const primeira = motivos(passos.map(p => p.problemas));
     let rodadas = 0, aviso: string | undefined;
     if (graves(passos)) {

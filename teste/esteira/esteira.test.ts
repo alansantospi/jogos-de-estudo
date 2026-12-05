@@ -224,3 +224,54 @@ test("sem quantidade escolhida, o material decide e o total é só o teto", asyn
   assert.doesNotMatch(u, /pelo menos \d+ missões/, "no automático não se exige o mínimo de missões do teto");
   assert.equal(r.total, 9);
 });
+
+/* Modelo reserva: o modelo pequeno (sem o recuo do servidor) às vezes
+   devolve vazio onde o maior acerta. A esteira refaz uma vez na reserva. */
+const comReservaNo = (m: Modelo) => Object.assign(m, { temReserva: () => true });
+
+test("questões vazias são refeitas uma vez no modelo reserva, e o gasto soma", async () => {
+  const { modelo, pedidos } = roteiro({ missoes: MISSOES, questoes: [] },
+                                      { missoes: MISSOES, questoes: [boa(1), boa(2), boa(3)] });
+  const r = await gerar(ENTRADA, comReservaNo(modelo), ICONES);
+  assert.equal(pedidos.length, 2);
+  assert.equal(pedidos[0].reserva, undefined);
+  assert.equal(pedidos[1].reserva, true, "a segunda tentativa pede a reserva");
+  assert.equal(pedidos[1].etapa, "questoes");
+  assert.equal(r.questoes.length, 3);
+  assert.equal(r.uso.length, 2, "as duas tentativas entram na conta");
+});
+
+test("sem reserva, a resposta vazia falha como antes; com reserva, só tenta uma vez", async () => {
+  const sem = roteiro({ missoes: MISSOES, questoes: [] });
+  await assert.rejects(gerar(ENTRADA, sem.modelo, ICONES), (e: ErroEsteira) => e.codigo === "vazio");
+  assert.equal(sem.pedidos.length, 1);
+
+  const duas = roteiro({ missoes: MISSOES, questoes: [] }, { missoes: MISSOES, questoes: [] });
+  await assert.rejects(gerar(ENTRADA, comReservaNo(duas.modelo), ICONES), (e: ErroEsteira) => {
+    assert.equal(e.codigo, "vazio");
+    assert.equal(e.uso.length, 2, "o gasto das duas tentativas vai junto");
+    return true;
+  });
+  assert.equal(duas.pedidos.length, 2);
+
+  // Falha de rede não é caso de reserva: a fila já tenta de novo.
+  const rede = roteiro(new Error("rede caiu"));
+  await assert.rejects(gerar(ENTRADA, comReservaNo(rede.modelo), ICONES), (e: ErroEsteira) => e.codigo === "modelo");
+  assert.equal(rede.pedidos.length, 1);
+
+  // Sem tempo para a segunda tentativa, não tenta.
+  const tarde = roteiro({ missoes: MISSOES, questoes: [] }, { missoes: MISSOES, questoes: [boa(1)] });
+  await assert.rejects(gerar(ENTRADA, comReservaNo(tarde.modelo), ICONES, 2, () => false), (e: ErroEsteira) => e.codigo === "vazio");
+  assert.equal(tarde.pedidos.length, 1);
+});
+
+test("plano fora do formato é refeito no modelo reserva", async () => {
+  const { modelo, pedidos } = roteiro({ titulo: "x", materia: "y", missoes: [] },
+    { titulo: "Setores", materia: "Geografia", missoes: [{ id: "setores", nome: "Setores", descricao: "", quantidade: 5 }] });
+  const r = await planejar({ material: MATERIAL, materia: "Geografia", ano: "4º ano", total: 5 }, comReservaNo(modelo));
+  assert.equal(pedidos.length, 2);
+  assert.equal(pedidos[1].reserva, true);
+  assert.equal(pedidos[1].etapa, "plano");
+  assert.equal(r.missoes.length, 1);
+  assert.equal(r.uso.length, 2);
+});

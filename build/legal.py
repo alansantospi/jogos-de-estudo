@@ -3,7 +3,7 @@
 
 Quem responde pelo serviço aparece nas duas páginas, e o cadastro registra
 o aceite de uma versão (`VERSAO`, igual a TERMOS_VERSAO em `_conta.js` e a
-termos_versao() na migração beta_fechado). Os dados do responsável moram
+termos_versao() da migração mais recente). Os dados do responsável moram
 AQUI, num lugar só: enquanto houver [colchetes], o build avisa.
 
 Este texto é um ponto de partida para o beta fechado, escrito para o que o
@@ -20,8 +20,8 @@ RESPONSAVEL = {
     "email": "[E-MAIL DE CONTATO]",
     "cidade": "[CIDADE/UF]",
 }
-VERSAO = "2026-10-27"
-VERSAO_TEXTO = "27 de outubro de 2026"
+VERSAO = "2026-12-05"
+VERSAO_TEXTO = "5 de dezembro de 2026"
 
 conta = io.open(os.path.join(RAIZ, "build", "_conta.js"), encoding="utf-8").read()
 if 'const TERMOS_VERSAO = "%s";' % VERSAO not in conta:
@@ -53,9 +53,9 @@ Fundamental. Os jogos prontos são abertos a qualquer pessoa, sem conta. A
 <b>criar jogos</b> a partir de material de estudo enviado por quem a usa.
 O serviço é oferecido por {quem}. Contato: {contato}.</p>
 
-<h2>2. Teste fechado</h2>
-<p>O cadastro está aberto só a quem recebeu um código de convite. É uma
-fase de teste: o serviço pode mudar, ficar fora do ar, ter limites diários
+<h2>2. Fase de teste</h2>
+<p>Qualquer adulto pode criar uma conta, com e-mail e senha ou entrando
+com a conta Google ou Apple. É uma fase de teste: o serviço pode mudar, ficar fora do ar, ter limites diários
 diferentes ou ser encerrado. Enquanto durar o teste, ele é gratuito. Se
 passar a ser pago, isso será avisado antes, e nada será cobrado sem a sua
 concordância.</p>
@@ -64,7 +64,8 @@ concordância.</p>
 <p>A conta é de um <b>adulto</b>: o responsável pela criança ou o
 professor. A criança joga dentro da conta, num perfil com o nome ou apelido
 que o adulto escolher, sem e-mail nem senha própria. Ao criar a conta, você
-declara ter 18 anos ou mais.</p>
+declara ter 18 anos ou mais. Entrar com Google ou Apple vale como criar
+a conta e aceitar estes termos e a política de privacidade.</p>
 
 <h2>4. O material que você envia</h2>
 <ul>
@@ -134,8 +135,8 @@ usamos cookies de publicidade nem ferramentas de rastreamento.</p>
 <table>
 <thead><tr><th>dado</th><th>para quê</th><th>base legal</th></tr></thead>
 <tbody>
-<tr><td>E-mail e senha (a senha guardada cifrada)</td><td>entrar na conta</td><td>execução do contrato</td></tr>
-<tr><td>Código de convite usado, versão e data do aceite destes termos</td><td>provar o aceite e controlar o teste</td><td>execução do contrato</td></tr>
+<tr><td>E-mail e senha (a senha guardada cifrada), ou o e-mail que o Google ou a Apple informam quando você entra por eles</td><td>entrar na conta</td><td>execução do contrato</td></tr>
+<tr><td>Versão e data do aceite destes termos, forma de entrada (e-mail, Google ou Apple) e o código de convite, se houver</td><td>provar o aceite</td><td>execução do contrato</td></tr>
 <tr><td>Nomes ou apelidos dos perfis, progresso e histórico de acertos e erros</td><td>sincronizar entre aparelhos</td><td>execução do contrato; para os dados da criança, o consentimento do responsável (art. 14 da LGPD)</td></tr>
 <tr><td>Material enviado (texto, fotos, PDF) e os jogos criados</td><td>gerar as questões, e reconferir a questão que você edita</td><td>execução do contrato</td></tr>
 <tr><td>Registro de cada geração: data, tamanho do material, custo, erro</td><td>aplicar os limites diários e cuidar do custo</td><td>legítimo interesse</td></tr>
@@ -158,7 +159,7 @@ Estados Unidos, só para gerar as questões. Pela política comercial dela,
 esse conteúdo não é usado para treinar modelos. É uma transferência
 internacional de dados (art. 33 da LGPD), feita para executar o serviço que
 você pediu.</li>
-<li><b>Google</b>, só se você escolher entrar com a conta Google.</li>
+<li><b>Google</b> e <b>Apple</b>, só se você escolher entrar com a conta de um deles. A Apple pode esconder o seu e-mail e nos passar um endereço de encaminhamento.</li>
 <li>Quem tiver o <b>link de compartilhar</b> de um jogo vê as questões e a
 lição daquele jogo, com os trechos do material que cada uma cita, e nada
 mais: nem o material inteiro, nem a conta.</li>

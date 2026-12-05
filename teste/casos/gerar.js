@@ -619,27 +619,27 @@ await espere(() => botaoDe("Compartilhar"));
   if (localStorage.getItem("jogos_ultima_conta")) falhas.push("sair não esqueceu a última conta");
   if (/expirou/.test($("recado").innerText)) falhas.push("quem saiu de propósito ouviu que a sessão expirou");
   localStorage.setItem("jogos_ultima_conta", "pai@exemplo.com");
-  $("email").value = "";
   await mostrarConta(null);
   if ($("entrar").hidden) falhas.push("sem sessão, o login não aparece");
   if (!/expirou/.test($("recado").innerText)) falhas.push("sessão que caiu não é explicada: " + $("recado").innerText);
-  if ($("email").value !== "pai@exemplo.com") falhas.push("o login não traz o e-mail de quem estava dentro");
 }
 
-/* 18. Google: volta lida do fragmento, ida sem fragmento, convite explicado */
+/* 18. Tela única de entrar: sem sessão, leva à aba Conta e guarda para onde voltar;
+   a volta antiga do Google ainda é lida e o erro do banco não fala em convite */
 {
   const v = lerVolta("#access_token=aaa&refresh_token=bbb&token_type=bearer");
   if (!v || v.token !== "aaa" || v.refresh !== "bbb") falhas.push("a volta do Google não é lida: " + JSON.stringify(v));
   if (lerVolta("#material") !== null) falhas.push("etapa comum lida como volta do Google");
-  if (!/convite/.test(erroDoGoogle(lerVolta("#error=server_error&error_description=Database+error+saving+new+user").erro)))
-    falhas.push("conta nova pelo Google não explica o convite");
-  let pedido = null;
-  _sb = {auth: {signInWithOAuth: async o => { pedido = o; return {error: null}; }}};
+  if (/convite/.test(erroDoGoogle(lerVolta("#error=server_error&error_description=Database+error+saving+new+user").erro)))
+    falhas.push("o erro do banco ainda fala em convite");
+  if ($("formEntrar") || $("botaoGoogle")) falhas.push("a aba Criar jogo ainda tem login próprio");
+  if (!/index\.html#conta$/.test($("irEntrar").getAttribute("href"))) falhas.push("o botão de entrar não leva à aba Conta");
   history.replaceState(null, "", location.pathname + "#material");
-  $("botaoGoogle").click();
-  await espere(() => pedido);
-  if (pedido.provider !== "google" || /#/.test(pedido.options.redirectTo))
-    falhas.push("ida para o Google: " + JSON.stringify(pedido));
+  sessionStorage.removeItem("jogos_depois_de_entrar");
+  irEntrar();
+  if (sessionStorage.getItem("jogos_depois_de_entrar") !== "gerar.html#material")
+    falhas.push("não guarda para onde voltar: " + sessionStorage.getItem("jogos_depois_de_entrar"));
+  sessionStorage.removeItem("jogos_depois_de_entrar");
 }
 
 /* tipos de questão: escolhidos antes, mostrados e editados cada um do seu jeito, e preservados ao reabrir */

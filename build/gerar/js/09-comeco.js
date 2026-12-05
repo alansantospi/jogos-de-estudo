@@ -15,7 +15,6 @@ async function mostrarConta(sessao){
   let ultima = "";
   try{ ultima = localStorage.getItem(ULTIMA_CONTA) || ""; }catch(e){}
   if(ultima){
-    if(!$("email").value) $("email").value = ultima;
     recado("Sua sessão expirou. Entre de novo para continuar: o que estava em andamento ficou guardado.", true);
   }
 }
@@ -31,35 +30,12 @@ function vigiarSessao(sb){
   });
 }
 
-async function entrar(ev){
-  ev.preventDefault();
-  const b = ev.submitter || ev.target.querySelector("button");
-  b.classList.add("ocupado"); b.disabled = true;
-  try{
-    const sb = await cliente();
-    const {data, error} = await sb.auth.signInWithPassword({email: $("email").value.trim(),
-                                                          password: $("senha").value});
-    if(error) return recado(/invalid login/i.test(error.message)
-      ? "E-mail ou senha não conferem." : error.message, true);
-    recado("");
-    mostrarConta(data.session);
-    irPara(etapa);
-  }catch(e){ recado("Não consegui falar com a conta. Verifique a internet.", true); }
-  finally{ b.classList.remove("ocupado"); b.disabled = false; }
-}
-
-async function entrarGoogle(){
-  const b = $("botaoGoogle");
-  b.classList.add("ocupado"); b.disabled = true;
-  try{
-    const sb = await cliente();
-    // Sem o fragmento: o Supabase acrescenta o dele, e dois # não se leem.
-    const {error} = await sb.auth.signInWithOAuth({provider: "google", options: {redirectTo: location.href.split("#")[0]}});
-    if(error) throw error;
-  }catch(e){
-    recado(erroDoGoogle(e.message || String(e)), true);
-    b.classList.remove("ocupado"); b.disabled = false;
-  }
+/* Uma tela só de entrar: a da aba Conta, no índice, que também cria conta e
+   entra com Google ou Apple. Esta guarda para onde voltar; o índice volta
+   assim que a sessão abrir, e a sessão é a mesma (mesma origem). */
+const DEPOIS_DE_ENTRAR = "jogos_depois_de_entrar";
+function irEntrar(){
+  try{ sessionStorage.setItem(DEPOIS_DE_ENTRAR, "gerar.html" + location.hash); }catch(e){}
 }
 
 async function sair(){
@@ -71,8 +47,7 @@ async function sair(){
 
 function ligar(){
   $("pedido").addEventListener("submit", pedir);
-  $("formEntrar").addEventListener("submit", entrar);
-  $("botaoGoogle").addEventListener("click", entrarGoogle);
+  $("irEntrar").addEventListener("click", irEntrar);
   $("sair").addEventListener("click", sair);
   ["material", "titulo", "materia", "ano"].forEach(k =>
     $(k).addEventListener("input", () => { contar(); guardarMaterial(); }));

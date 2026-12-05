@@ -21,9 +21,16 @@ export type Uso = { modelo: string; entrada: number; saida: number;
    pedidos de questões (e todos os de lição) de um jogo mandam o mesmo
    sistema, o mesmo esquema e o mesmo material, e só o fim muda. O que vem
    depois do material é o que varia de missão para missão. */
+/* `etapa` diz de onde vem o pedido: cada etapa pode rodar num modelo
+   diferente (MODELO_<ETAPA> no servidor), sem a esteira saber qual. */
+export type Etapa = "leitura" | "plano" | "questoes" | "licao";
 export type Pedido = { sistema: string; usuario: string | unknown[]; esquema: Record<string, unknown>;
-                       esforco?: "low" | "medium" | "high"; material?: string };
-export type Modelo = (p: Pedido) => Promise<{ saida: unknown; uso: Uso }>;
+                       esforco?: "low" | "medium" | "high"; material?: string; etapa?: Etapa;
+                       reserva?: boolean };
+/* `temReserva(etapa)`: a etapa roda num modelo sem o recuo do servidor (o
+   Haiku) e há um modelo reserva para refazer o pedido. Ver `comReserva`. */
+export type Modelo = ((p: Pedido) => Promise<{ saida: unknown; uso: Uso }>) &
+                     { temReserva?: (etapa?: Etapa) => boolean };
 
 /* `missoes` e `alvo` vêm do plano (ver `planejar`): o jogo grande é gerado
    uma missão por pedido, e cada pedido precisa saber quais são as outras
@@ -102,18 +109,43 @@ export const tiposDe = (t?: Tipo[]): Tipo[] =>
 
 /* Preço por milhão de tokens. Com o fallback ligado, outra família pode
    responder; modelo fora da tabela é cobrado pelo mais caro, para o teto de
-   gasto nunca subestimar. */
-const PRECOS: Record<string, [number, number, number, number]> = {
-  //                   entrada saída  lê cache  escreve cache
-  "claude-opus-5-5": [4, 20, 0.20, 5],
-  "claude-opus-5":   [5, 25, 0.50, 6.25],
-  "claude-opus-4-8": [5, 25, 0.50, 6.25],
+   gasto nunca subestimar. Cache: leitura a 0,1x e escrita a 1,25x da entrada. */
+type Preco = [number, number, number, number];
+const PRECOS: Record<string, Preco> = {
+  //                     entrada saída  lê cache  escreve cache
+  "claude-opus-5-5":   [4, 20, 0.20, 5],
+  "claude-opus-5":     [5, 25, 0.50, 6.25],
+  "claude-opus-4-8":   [5, 25, 0.50, 6.25],
+  "claude-sonnet-5-5": [2, 10, 0.10, 2.5],
+  "claude-sonnet-5":   [2, 10, 0.20, 2.5],
+  "claude-haiku-5-5":  [0.10, 0.50, 0.01, 0.125],
 };
-const MAIS_CARO: [number, number, number, number] = [10, 50, 1, 12.5];
+/* O Haiku 5.5 cobra cinco vezes mais quando o pedido passa de 100 mil tokens. */
+const HAIKU_LONGO: Preco = [0.50, 2.50, 0.05, 0.625];
+const MAIS_CARO: Preco = [10, 50, 1, 12.5];
+
+/* Resposta vazia, fora do formato ou recusada: o modelo pequeno às vezes
+   devolve isso onde o maior acerta (nos testes, missão de material curto
+   sem nenhuma questão). Uma tentativa a mais, no modelo reserva, sem a
+   pessoa ver nada além de alguns segundos. Só quando o modelo diz que tem
+   reserva para a etapa, e só uma vez. O gasto das duas tentativas é de
+   quem chama `tentar`, que já o acumula. */
+const VALE_RESERVA = new Set(["vazio", "formato", "recusa"]);
+export async function comReserva<T>(modelo: Modelo, p: Pedido, tentar: (p: Pedido) => Promise<T>,
+                                    temTempo = () => true): Promise<T> {
+  try {
+    return await tentar(p);
+  } catch (err) {
+    if (!(err instanceof ErroEsteira) || !VALE_RESERVA.has(err.codigo) || p.reserva ||
+        !modelo.temReserva?.(p.etapa) || !temTempo()) throw err;
+    return await tentar({ ...p, reserva: true });
+  }
+}
 
 export function custo(usos: Uso[]): number {
   return usos.reduce((s, u) => {
-    const [e, sa, cl, ce] = PRECOS[u.modelo] || MAIS_CARO;
+    const longo = u.modelo === "claude-haiku-5-5" && u.entrada + u.cacheLeitura + u.cacheEscrita > 100_000;
+    const [e, sa, cl, ce] = longo ? HAIKU_LONGO : PRECOS[u.modelo] || MAIS_CARO;
     return s + (u.entrada * e + u.saida * sa + u.cacheLeitura * cl + u.cacheEscrita * ce) / 1e6;
   }, 0);
 }
@@ -190,7 +222,7 @@ function instrucaoTipos(tipos: Tipo[]): string {
 function pedidoInicial(e: Entrada, icones: string[]): Pedido {
   if (e.missoes) return pedidoDaMissao(e, icones);
   return {
-    sistema: SISTEMA,
+    sistema: SISTEMA, etapa: "questoes",
     usuario: `Matéria: ${e.materia}\nAno: ${e.ano || "não informado"}\n` +
       `Escreva ${e.quantidade} questões sobre o material acima.\n${instrucaoTipos(tiposDe(e.tipos))}`,
     material: e.material.trim(),
@@ -211,7 +243,7 @@ function pedidoDaMissao(e: Entrada, icones: string[]): Pedido {
   const alvo = e.missoes!.find(m => m.id === e.alvo)!;
   const outras = e.missoes!.filter(m => m !== alvo);
   return {
-    sistema: SISTEMA,
+    sistema: SISTEMA, etapa: "questoes",
     usuario: `Matéria: ${e.materia}\nAno: ${e.ano || "não informado"}\n` +
       `Este pedido é uma parte de um jogo maior, escrito uma missão por vez.\n\n` +
       `Escreva ${e.quantidade} questões só da missão "${alvo.id}" (${alvo.nome}): ${alvo.descricao || ""}\n` +
@@ -241,7 +273,7 @@ function pedidoDeTroca(e: Entrada, missoes: Missao[], ruins: Gerada[], icones: s
       trecho: q.trecho }, null, 1) +
     "\nPor que reprovou:\n" + q.problemas.map(p => "- " + p.texto).join("\n")).join("\n\n");
   return {
-    sistema: SISTEMA,
+    sistema: SISTEMA, etapa: "questoes",
     usuario: `Matéria: ${e.materia}\nAno: ${e.ano || "não informado"}\n` +
       `Missões deste jogo (use só estes id): ${missoes.map(m => `${m.id} (${m.nome})`).join(", ")}\n\n` +
       `As ${ruins.length} questões abaixo reprovaram na conferência. Escreva uma substituta para ` +
@@ -322,37 +354,45 @@ export async function planejar(e: { material: string; materia: string; ano: stri
                                     automatico?: boolean },
                                modelo: Modelo): Promise<Plano & { uso: Uso[] }> {
   const minimo = Math.ceil(e.total / LIMITES.porMissaoMax);
-  let r;
-  try {
-    r = await modelo({
-      sistema: SISTEMA_PLANO, esforco: "medium",
-      usuario: `Matéria: ${e.materia.trim() || "não informada; sugira uma"}\nAno: ${e.ano || "não informado"}\n` +
-        (e.automatico
-          ? `Total de questões: você decide pelo material — quantas ele sustenta sem repetir nem inventar, ` +
-            `de ${LIMITES.totalMin} a ${e.total}. Não estique para chegar ao teto: material curto dá jogo curto. ` +
-            `Cada missão comporta no máximo ${LIMITES.porMissaoMax}.`
-          : `Total de questões: ${e.total}. Como cada missão comporta no máximo ${LIMITES.porMissaoMax}, ` +
-            `são pelo menos ${minimo} missões.`) +
-        `\n\n<material>\n${e.material.trim()}\n</material>`,
-      esquema: {
-        type: "object", additionalProperties: false, required: ["titulo", "materia", "missoes"],
-        properties: { titulo: { type: "string" }, materia: { type: "string" }, missoes: { type: "array", items: {
-          type: "object", additionalProperties: false, required: ["id", "nome", "descricao", "quantidade"],
-          properties: { id: { type: "string" }, nome: { type: "string" },
-                        descricao: { type: "string" }, quantidade: { type: "integer" } } } } },
-      },
-    });
-  } catch (err) {
-    if (err instanceof ErroEsteira) throw err;
-    throw new ErroEsteira("modelo", "O plano do jogo falhou no meio do caminho.");
-  }
-  try {
-    return { ...arrumarPlano(r.saida, e.total), uso: [r.uso] };
-  } catch (err) {
-    const x = err instanceof ErroEsteira ? err : new ErroEsteira("interno", "Erro inesperado no plano.");
-    x.uso = [r.uso];
-    throw x;
-  }
+  const uso: Uso[] = [];
+  const tentar = async (p: Pedido) => {
+    let r;
+    try {
+      r = await modelo(p);
+    } catch (err) {
+      const x = err instanceof ErroEsteira ? err : new ErroEsteira("modelo", "O plano do jogo falhou no meio do caminho.");
+      uso.push(...x.uso);
+      x.uso = [...uso];
+      throw x;
+    }
+    uso.push(r.uso);
+    try {
+      return arrumarPlano(r.saida, e.total);
+    } catch (err) {
+      const x = err instanceof ErroEsteira ? err : new ErroEsteira("interno", "Erro inesperado no plano.");
+      x.uso = [...uso];
+      throw x;
+    }
+  };
+  const plano = await comReserva(modelo, {
+    sistema: SISTEMA_PLANO, esforco: "medium", etapa: "plano",
+    usuario: `Matéria: ${e.materia.trim() || "não informada; sugira uma"}\nAno: ${e.ano || "não informado"}\n` +
+      (e.automatico
+        ? `Total de questões: você decide pelo material — quantas ele sustenta sem repetir nem inventar, ` +
+          `de ${LIMITES.totalMin} a ${e.total}. Não estique para chegar ao teto: material curto dá jogo curto. ` +
+          `Cada missão comporta no máximo ${LIMITES.porMissaoMax}.`
+        : `Total de questões: ${e.total}. Como cada missão comporta no máximo ${LIMITES.porMissaoMax}, ` +
+          `são pelo menos ${minimo} missões.`) +
+      `\n\n<material>\n${e.material.trim()}\n</material>`,
+    esquema: {
+      type: "object", additionalProperties: false, required: ["titulo", "materia", "missoes"],
+      properties: { titulo: { type: "string" }, materia: { type: "string" }, missoes: { type: "array", items: {
+        type: "object", additionalProperties: false, required: ["id", "nome", "descricao", "quantidade"],
+        properties: { id: { type: "string" }, nome: { type: "string" },
+                      descricao: { type: "string" }, quantidade: { type: "integer" } } } } },
+    },
+  }, tentar);
+  return { ...plano, uso };
 }
 
 /* ---------- a esteira ---------- */
@@ -408,24 +448,29 @@ export async function gerar(e: Entrada, modelo: Modelo, icones: string[],
   };
 
   try {
-    const inicial = await chamar(pedidoInicial(e, icones));
-    // Missões do plano já chegam com id arrumado; a parte só as repete.
-    const { missoes, mapa } = e.missoes
-      ? { missoes: e.missoes.map(({ id, nome }) => ({ id, nome })),
-          mapa: new Map(e.missoes.map(m => [m.id, m.id])) }
-      : idsDeMissao(((inicial as { missoes?: Missao[] })?.missoes || []).filter(m => m && (m.id || m.nome)));
-    const ids = new Set(missoes.map(m => m.id)), nomes = new Set(icones);
+    const abrir = async (p: Pedido) => {
+      const inicial = await chamar(p);
+      // Missões do plano já chegam com id arrumado; a parte só as repete.
+      const { missoes, mapa } = e.missoes
+        ? { missoes: e.missoes.map(({ id, nome }) => ({ id, nome })),
+            mapa: new Map(e.missoes.map(m => [m.id, m.id])) }
+        : idsDeMissao(((inicial as { missoes?: Missao[] })?.missoes || []).filter(m => m && (m.id || m.nome)));
+      const ids = new Set(missoes.map(m => m.id)), nomes = new Set(icones);
 
-    const avaliar = (q: Questao, rodada: number): Gerada => {
-      // Numa parte do jogo grande, toda questão é da missão-alvo, diga o
-      // modelo o que disser: a missão vizinha está sendo escrita em paralelo.
-      const limpa = limpar({ ...q, missao: e.alvo ?? mapa.get(q.missao) ?? q.missao });
-      return { ...limpa, rodada, problemas: conferir(q.tipo == null ? limpa : { ...limpa, tipo: q.tipo },
-                                                     e.material, ids, nomes, tiposDe(e.tipos)) };
+      const avaliar = (q: Questao, rodada: number): Gerada => {
+        // Numa parte do jogo grande, toda questão é da missão-alvo, diga o
+        // modelo o que disser: a missão vizinha está sendo escrita em paralelo.
+        const limpa = limpar({ ...q, missao: e.alvo ?? mapa.get(q.missao) ?? q.missao });
+        return { ...limpa, rodada, problemas: conferir(q.tipo == null ? limpa : { ...limpa, tipo: q.tipo },
+                                                       e.material, ids, nomes, tiposDe(e.tipos)) };
+      };
+      const questoes = lerQuestoes(inicial).slice(0, e.quantidade).map(q => avaliar(q, 0));
+      if (!questoes.length) throw new ErroEsteira("vazio", "O modelo não escreveu nenhuma questão.");
+      return { missoes, avaliar, questoes };
     };
-
-    let questoes = lerQuestoes(inicial).slice(0, e.quantidade).map(q => avaliar(q, 0));
-    if (!questoes.length) throw new ErroEsteira("vazio", "O modelo não escreveu nenhuma questão.");
+    const aberto = await comReserva(modelo, pedidoInicial(e, icones), abrir, temTempo);
+    const { missoes, avaliar } = aberto;
+    let questoes = aberto.questoes;
     const primeira = motivos(questoes.map(q => q.problemas));
 
     let feitas = 0, aviso: string | undefined;
