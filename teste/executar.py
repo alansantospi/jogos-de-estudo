@@ -33,6 +33,7 @@ ALVOS = {
     "fim": JOGOS,
     "perfis": ["index.html"],
     "conta": ["index.html"],
+    "agora": ["index.html"],
     "migracao": ["time-travel-english.html"],
     # Os jogos com lição em passos curtos. Quem entrar depois entra aqui.
     "licao": ["gramatica.html", "geografia.html", "restaurante.html",

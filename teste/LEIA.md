@@ -30,6 +30,7 @@ tenha o mesmo banco, nomes e trilhas que o build monta, sobre todo
 | `fim` | 4 jogos | caixa de revisão, ícones nela, patente da matéria certa |
 | `conta` | índice | entrar não pede convite e senha errada não vira cadastro; criar pede convite e aceite e os manda ao banco; convite recusado explicado |
 | `perfis` | índice | isolamento entre alunos, histórico a partir do progresso, lixeira, restauração |
+| `agora` | índice | o cartão "Agora": nada para quem nunca jogou; terminar a missão começada, buscar a 2ª estrela, a próxima missão, o tudo misturado |
 | `gerar` | gerar.html | aprovar, editar, descartar; problema grave não se aprova; texto do modelo nunca vira HTML; o arquivo baixado no esquema; Meus jogos e o link de compartilhar |
 
 **Mutação** (`teste/mutacao.py`) — reinjeta quatro defeitos que este projeto

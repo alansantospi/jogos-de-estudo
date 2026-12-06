@@ -121,6 +121,16 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
 - **Perfil sem aluno** é o desenho de uma pessoa, com o peso dos outros
   botões da faixa (o "?" azul parecia ajuda); na página inicial, "+" em
   traço. "Apagar progresso salvo" só aparece quando há o que apagar.
+- **A página inicial é a entrada, não só a lista.** Em cima, o bichinho com
+  uma frase (dias seguidos e a figurinha que falta, no lugar de dois blocos)
+  e o cartão **Agora**: um próximo passo só, o único elemento grande e
+  colorido da tela. Ordem: jogo em criação > jogo criado e não jogado (só com
+  a conta aberta) > missão começada e não terminada > missão com 1 estrela >
+  a próxima missão por fazer > tudo misturado, sempre no jogo da última
+  partida. Quem nunca jogou não vê cartão. Ele substitui o "Continuar de onde
+  parou". Depois, **Meus jogos** (quando existem) e **Jogos da escola**,
+  ordenados por matéria; títulos por matéria só quando houver muitos jogos.
+  `sugestaoAgora`, com teste em `teste/casos/agora.js`.
 - **Cartões de jogo com cara de figurinha** na página inicial: a arte é a
   cor da matéria (sólida nos dois temas, `--<matéria>-s`) com os raios das
   figurinhas e o desenho grande em branco; duas colunas no celular.
