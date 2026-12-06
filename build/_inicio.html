@@ -35,12 +35,17 @@
   <section id="v-jogos" class="vista">
     <div id="saudacao"></div>
     <div id="agora"></div>
-    <section id="meusJogos" hidden>
-      <div class="titulo-meus"><h2>Meus jogos</h2><a href="gerar.html#meus">Editar ou apagar</a></div>
-      <ul class="grade" id="gradeMeus"></ul>
+    <section id="secContinuar" class="secao-fila" hidden>
+      <div class="fila-topo"><h2>Continuar</h2><span class="setas"><button type="button" class="seta" data-dir="-1" aria-label="Anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" class="seta" data-dir="1" aria-label="Próximos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></span></div>
+      <ul class="grade fila" id="filaContinuar"></ul>
     </section>
-    <h2 class="titulo-grade" id="tituloGrade" hidden>Jogos da escola</h2>
-    <ul class="grade">
+    <section id="meusJogos" class="secao-fila" hidden>
+      <div class="fila-topo"><h2>Meus jogos</h2><a class="fila-link" href="gerar.html#meus">Editar ou apagar</a><span class="setas"><button type="button" class="seta" data-dir="-1" aria-label="Anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" class="seta" data-dir="1" aria-label="Próximos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></span></div>
+      <ul class="grade fila" id="gradeMeus"></ul>
+    </section>
+    <section id="secComecar" class="secao-fila">
+      <div class="fila-topo"><h2>Para começar</h2><span class="setas"><button type="button" class="seta" data-dir="-1" aria-label="Anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" class="seta" data-dir="1" aria-label="Próximos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></span></div>
+      <ul class="grade fila" id="filaComecar">
       <li class="arte"><a class="jogo" href="artes.html">
         <svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-nota"/></svg>
         <span class="materia">Arte</span>
@@ -104,7 +109,8 @@
         <span class="desc">Retas e ângulos, polígonos, simetria e os sólidos geométricos.</span></span>
         <span class="mini" data-jogo="mat"></span>
       </a></li>
-    </ul>
+      </ul>
+    </section>
     <footer><span class="legal"><a href="termos.html">Termos de uso</a> · <a href="privacidade.html">Privacidade</a></span></footer>
   </section>
 

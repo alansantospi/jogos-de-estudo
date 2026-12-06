@@ -129,12 +129,18 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
   a próxima missão por fazer > tudo misturado, sempre no jogo da última
   partida. Quem nunca jogou não vê cartão. Ele substitui o "Continuar de onde
   parou"; o que este tinha e o cartão não cobre (missão começada em outro
-  jogo) vira uma linha discreta embaixo, "Também começou: …", com até duas. Depois, **Meus jogos** (quando existem) e **Jogos da escola**,
-  ordenados por matéria; títulos por matéria só quando houver muitos jogos.
-  `sugestaoAgora`, com teste em `teste/casos/agora.js`.
+  jogo) vira uma linha discreta embaixo, "Também começou: …", com até duas.
+  Depois, **fileiras como num streaming**, que correm para o lado: Continuar
+  (o que ela já jogou, o mais recente primeiro), Meus jogos (quando existem)
+  e Para começar (o que ainda não abriu, por matéria). Fileira vazia não
+  aparece. No celular o próximo cartão fica cortado na borda e o encaixe para
+  cada cartão; no desktop, setas no título, só quando a fileira não cabe.
+  Por situação, e não por matéria: com 9 jogos seriam 7 fileiras, 5 com um
+  cartão só. Uma matéria ganha fileira própria quando passar de uns 3 jogos.
+  `sugestaoAgora` e `pintarFileiras`, com teste em `teste/casos/agora.js`.
 - **Cartões de jogo com cara de figurinha** na página inicial: a arte é a
   cor da matéria (sólida nos dois temas, `--<matéria>-s`) com os raios das
-  figurinhas e o desenho grande em branco; duas colunas no celular.
+  figurinhas e o desenho grande em branco; em pé, nas fileiras.
 - **Próximo passo** no fim: o botão principal sugere uma coisa só (tentar
   de novo, buscar as 3 estrelas, a próxima missão sem 90% ou a próxima
   trilha); escolher outra missão fica como secundário. `proximoPasso`, com
