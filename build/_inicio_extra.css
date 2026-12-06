@@ -44,9 +44,9 @@ h3{font-family:var(--display);font-size:1.125rem;margin:var(--s-6) 0 var(--s-3)}
 .cartao h2,.cartao p{margin:0}
 .cartao p{color:var(--texto-2);font-size:0.9375rem}
 .campo{display:grid;gap:4px;font-size:0.875rem;font-weight:700;color:var(--texto-2)}
-.campo input{min-height:2.75rem;padding:var(--s-2) var(--s-3);background:var(--fundo);color:var(--texto);
+.campo :is(input,select){min-height:2.75rem;padding:var(--s-2) var(--s-3);background:var(--fundo);color:var(--texto);
   border:2px solid var(--risco);border-radius:var(--r);font-family:var(--corpo);font-size:1rem;font-weight:600}
-.campo input:focus-visible{outline:3px solid var(--ingles);outline-offset:2px}
+.campo :is(input,select):focus-visible{outline:3px solid var(--ingles);outline-offset:2px}
 .primario,.fantasma{min-height:2.75rem;border-radius:999px;cursor:pointer;
   font-family:var(--display);font-size:1rem;font-weight:600;padding:0 var(--s-5)}
 .primario{background:var(--ingles);color:#fff;border:0;box-shadow:0 var(--labio) 0 color-mix(in oklch,var(--ingles) 70%,black)}
@@ -97,7 +97,6 @@ footer .legal a{color:var(--texto-2)}
 .apagar{background:none;border:0;color:var(--texto-2);font-size:0.75rem;cursor:pointer;text-decoration:underline}
 .vazio{color:var(--texto-2);font-size:0.9375rem}
 
-.mini{grid-column:1/-1;font-size:0.8125rem;color:var(--texto-2);font-weight:700}
 
 /* ---------- histórico ---------- */
 .filtro{display:flex;gap:var(--s-2);margin-bottom:var(--s-4);flex-wrap:wrap}
@@ -130,7 +129,7 @@ footer .legal a{color:var(--texto-2)}
 .tabela small{color:var(--texto-2)}
 
 @media print{
-  .abas,.filtro,.agora-lista,.tambem,.secao-fila,footer,.chip-perfil,.grade{display:none!important}
+  .abas,.filtro,.agora-lista,.tambem,.provas,.secao-fila,footer,.chip-perfil,.grade{display:none!important}
   .vista{display:block!important}
   body{background:#fff;color:#000}
   .cartao-resumo,.grafico,.fraco{border-color:#999;background:#fff}
@@ -320,3 +319,39 @@ html,body{overflow-x:clip}           /* a fileira sangra até a borda da janela 
   .grade.fila a.jogo .desc{display:none}
   .secao-fila{margin-bottom:var(--s-4)}
 }
+
+/* ---------- selo, barra e prova ----------
+   Como num streaming: um selo no canto da arte (no máximo um por cartão) e
+   a barra de progresso na base do cartão, de ponta a ponta. */
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+a.jogo{position:relative}
+.selo{position:absolute;top:calc(var(--s-3) + .45rem);right:calc(var(--s-3) + .45rem);max-width:calc(100% - 2 * var(--s-3) - .9rem);
+  padding:.2rem .55rem;border-radius:.4rem;background:#fff;color:oklch(27% 0.03 265);
+  font-family:var(--display);font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.2;
+  box-shadow:0 2px 0 rgb(0 0 0 / .18);text-wrap:balance;text-align:center}
+@media (max-width:40rem){.selo{font-size:.6875rem;letter-spacing:.02em;padding:.2rem .45rem}}
+.selo.prova{background:oklch(27% 0.03 265);color:#fff}
+.mini{position:absolute;left:0;right:0;bottom:0;height:.375rem;background:color-mix(in oklch,var(--sol) 22%,var(--risco))}
+.mini:empty{display:none}
+.mini::before{content:"";display:block;height:100%;width:var(--p,0%);background:var(--sol)}
+.agora-prova{justify-self:start;margin-bottom:var(--s-1);padding:.2rem .6rem;border-radius:.4rem;
+  background:#fff;color:oklch(27% 0.03 265);font-family:var(--display);font-size:.8125rem!important;font-weight:700;
+  letter-spacing:.04em;text-transform:uppercase}
+.provas{margin:calc(var(--s-6) * -1 + var(--s-2)) 0 var(--s-6);color:var(--texto-2);font-size:.9375rem;line-height:1.6}
+#agora > .provas:first-child{margin-top:0}
+.provas b{color:var(--texto)}
+.provas .junto{white-space:nowrap}
+.provas .link{min-height:2.75rem;color:var(--texto);font-weight:700;text-underline-offset:3px}
+.dlg-provas{width:min(30rem,calc(100vw - 2rem));border:0;border-radius:var(--r-g);padding:var(--s-5);
+  background:var(--carta);color:var(--texto);box-shadow:0 1rem 3rem rgb(0 0 0 / .3)}
+.dlg-provas::backdrop{background:rgb(0 0 0 / .45)}
+.dlg-provas h2{margin:0 0 var(--s-2)}
+.dlg-provas > p:not(.recado){margin:0 0 var(--s-4);color:var(--texto-2);font-size:.9375rem}
+.lista-provas{list-style:none;margin:0 0 var(--s-4);padding:0;display:grid;gap:var(--s-2)}
+.lista-provas:empty{display:none}
+.lista-provas li{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);
+  padding:var(--s-2) var(--s-2) var(--s-2) var(--s-3);border:2px solid var(--risco);border-radius:var(--r)}
+.lista-provas .fantasma{min-height:2.75rem;padding:0 var(--s-4)}
+.nova-prova{display:grid;gap:var(--s-3)}
+.nova-prova .primario{justify-self:start}
+.fechar-prova{display:block;margin-left:auto}

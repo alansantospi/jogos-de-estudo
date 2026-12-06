@@ -311,6 +311,12 @@ button{font:inherit;font-weight:800;cursor:pointer}
 .pode-fechar{margin:.25rem 0 0;color:var(--texto-2)}
 #criando .jogar{display:flex;width:100%;justify-content:center;background:var(--tom);margin:.25rem 0 .75rem}
 #criando .acoes{display:flex;flex-wrap:wrap;gap:.5rem}
+.data-prova{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;margin:0 0 1rem;font-weight:800}
+.data-prova input{min-height:2.75rem;padding:.4rem .75rem;border:2px solid var(--risco);border-radius:var(--r);
+ background:var(--carta);color:var(--texto);font:inherit;font-weight:700}
+.data-prova input:focus-visible{outline:3px solid var(--tom);outline-offset:2px}
+.prova-ok{flex-basis:100%;color:var(--texto-2);font-weight:600}
+.prova-ok:empty{display:none}
 .falta-pronto{margin:1rem 0 0;padding:.75rem 1rem;border-radius:var(--r);background:var(--cuidado-tinta)}
 .falta-pronto button{margin-left:.5rem}
 .voltar-pronto{margin:0 0 .5rem}

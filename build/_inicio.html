@@ -159,6 +159,19 @@
     <div id="conta"></div>
   </section>
 </div>
+<!-- marcar a prova: aberta pela linha embaixo do cartão "Agora" -->
+<dialog id="dlgProvas" class="dlg-provas" aria-labelledby="tituloProvas">
+  <h2 id="tituloProvas">Datas de prova</h2>
+  <p>Com a prova a uma semana ou menos, o cartão do topo leva a revisar aquele jogo.</p>
+  <ul id="listaProvas" class="lista-provas"></ul>
+  <div class="nova-prova">
+    <label class="campo"><span>Jogo</span><select id="provaJogo"></select></label>
+    <label class="campo"><span>Dia da prova</span><input id="provaData" type="date"></label>
+    <button class="primario" type="button" onclick="salvarProva()">Marcar</button>
+  </div>
+  <p id="provaRecado" class="recado" role="status" aria-live="polite"></p>
+  <button class="fantasma fechar-prova" type="button" onclick="this.closest('dialog').close()">Fechar</button>
+</dialog>
 <script>/*MISSOES*/</script>
 <script>/*JS*/</script>
 </body>

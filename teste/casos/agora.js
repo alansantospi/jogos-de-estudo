@@ -78,4 +78,46 @@ else {
 }
 localStorage.clear();
 
-fim({ ok: falhas.length === 0, detalhes: falhas, resumo: "cartão Agora, \"também começou\" e fileiras conferidos" });
+/* Prova: a datas e os rótulos, e a prova perto passando na frente. */
+if (quandoProva("2026-12-07", "2026-12-07") !== "hoje" || quandoProva("2026-12-08", "2026-12-07") !== "amanhã"
+    || quandoProva("2026-12-11", "2026-12-07") !== "sexta" || quandoProva("2026-12-25", "2026-12-07") !== "25/12")
+  falhas.push("rótulo da prova: " + ["2026-12-07", "2026-12-08", "2026-12-11", "2026-12-25"].map(d => quandoProva(d, "2026-12-07")).join(","));
+if (diasAte("2027-01-02", "2026-12-30") !== 3) falhas.push("dias até a prova na virada do ano: " + diasAte("2027-01-02", "2026-12-30"));
+const daqui = n => hojeIso(new Date(Date.now() + n * 864e5));
+localStorage.setItem("jogos_provas_v1", JSON.stringify({geo: daqui(-1)}));
+if (Object.keys(lerProvas()).length) falhas.push("prova que já passou continuou valendo");
+com({[nomes[0]]: {iniciada: true, concluidas: 1, melhorAcc: 95}});
+marcarProva("hist", daqui(10));
+if (sugestaoAgora().j !== "cien") falhas.push("prova a 10 dias já tomou o cartão");
+marcarProva("hist", daqui(2));
+s = sugestaoAgora();
+if (!s || s.j !== "hist" || s.prova !== daqui(2) || !/^historia\.html#missao\//.test(s.href))
+  falhas.push("a prova perto não passou na frente: " + JSON.stringify(s));
+pintarJogos();
+const agoraTxt = document.querySelector("#agora a.agora").innerText;
+if (!/prova/i.test(agoraTxt) || !/faltam 2 dias/i.test(agoraTxt)) falhas.push("o cartão não mostra a prova: " + agoraTxt);
+if (!/Linhas do Tempo/.test(document.querySelector("#agora .provas").innerText)) falhas.push("a linha das provas não diz o jogo");
+/* Selos: um por cartão; a prova vence o "falta 1 missão". */
+const selo = h => { const e = document.querySelector('a.jogo[href="' + h + '"] .selo'); return e ? e.textContent : ""; };
+if (!/^Prova /.test(selo("historia.html"))) falhas.push("o cartão do jogo com prova sem selo: " + selo("historia.html"));
+const quase = {}; nomes.slice(0, -1).forEach(m => quase[m] = {iniciada: true, concluidas: 1, melhorAcc: 95});
+com(quase); pintarJogos();
+if (selo("exploradores-do-ceu.html") !== "Falta 1 missão") falhas.push("a uma missão do fim, sem selo: " + selo("exploradores-do-ceu.html"));
+if (document.querySelectorAll('a.jogo[href="historia.html"] .selo').length > 1) falhas.push("mais de um selo no cartão");
+/* A barra: só no que começou, com o texto para quem ouve a tela. */
+const mini = document.querySelector('a.jogo[href="exploradores-do-ceu.html"] .mini');
+if (!/\d+ de \d+ missões/.test(mini.textContent)) falhas.push("a barra sem texto: " + mini.textContent);
+if (document.querySelector('a.jogo[href="matematica.html"] .mini').textContent) falhas.push("barra em jogo que nem começou");
+/* Marcar e tirar pela janela. */
+abrirProvas();
+if (!document.getElementById("dlgProvas").open) falhas.push("a janela de provas não abriu");
+document.getElementById("provaJogo").value = "mat";
+document.getElementById("provaData").value = daqui(5);
+salvarProva();
+if (lerProvas().mat !== daqui(5)) falhas.push("marcar pela janela não guardou");
+tirarProva("mat");
+if (lerProvas().mat) falhas.push("tirar pela janela não tirou");
+document.getElementById("dlgProvas").close();
+localStorage.clear(); pintarJogos();
+
+fim({ ok: falhas.length === 0, detalhes: falhas, resumo: "cartão Agora, prova, selos, \"também começou\" e fileiras conferidos" });
