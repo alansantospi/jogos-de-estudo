@@ -53,12 +53,13 @@ localStorage.setItem(HIST_CHAVE + ":" + ana.id, JSON.stringify([
   {id: "11111111-1111-4111-8111-111111111111", q: Date.now() - 2000, j: "cien", m: m0, a: 4, n: 5},
   {q: Date.now() - 1000, j: "cien", m: m0, a: 5, n: 5}]));   // antiga, sem id: o id é calculado
 marcarProva("cien", daqui(3));
+guardarProva({id: "pcien", materia: "Ciências", conteudos: {cien: [m0], micro: []}, nota: "capítulo 3", dia: daqui(5)});
 await sincronizar();
 if (rpcs !== 1) falhas.push("o bloco antigo não foi aberto uma vez: " + rpcs);
 if (db.alunos.length !== 1 || db.alunos[0].nome !== "Ana") falhas.push("o aluno não subiu: " + JSON.stringify(db.alunos));
 if (db.partidas.length !== 2) falhas.push("as partidas não subiram: " + db.partidas.length);
 if (db.progresso.length !== 1 || db.progresso[0].dados.items.q1.h !== 3) falhas.push("o progresso não subiu: " + JSON.stringify(db.progresso));
-if (!db.provas.some(p => p.jogo === "cien" && p.dia === daqui(3))) falhas.push("a prova não subiu: " + JSON.stringify(db.provas));
+if (!db.provas.some(p => p.id === "jogo:cien" && p.dia === daqui(3) && p.conteudos.jogos.cien)) falhas.push("a prova não subiu: " + JSON.stringify(db.provas));
 if (!/^Tudo salvo na conta/.test(textoDoStatus())) falhas.push("status depois de salvar: " + textoDoStatus());
 await sincronizar();
 if (db.partidas.length !== 2) falhas.push("salvar de novo duplicou partidas: " + db.partidas.length);
@@ -73,6 +74,9 @@ else {
   if (hist(ana.id).length !== 2) falhas.push("as partidas não chegaram ao celular: " + hist(ana.id).length);
   if (!progCeu(ana.id) || progCeu(ana.id).items.q1.h !== 3) falhas.push("o progresso não chegou ao celular: " + JSON.stringify(progCeu(ana.id)));
   if (lerProvas().cien !== daqui(3)) falhas.push("a prova não chegou ao celular: " + JSON.stringify(lerProvas()));
+  const pc = lerTodasProvas().find(x => x.id === "pcien");
+  if (!pc || pc.materia !== "Ciências" || pc.nota !== "capítulo 3" || !pc.conteudos.cien || pc.conteudos.cien[0] !== m0 || !pc.conteudos.micro)
+    falhas.push("a prova com matéria e conteúdos não chegou inteira ao celular: " + JSON.stringify(pc));
 }
 /* No celular ela joga: mais uma partida, 2 acertos a mais na q1, a missão de novo. */
 const p = progCeu(ana.id);
@@ -119,10 +123,11 @@ else if (hist(ana.id).length !== 3 || progCeu(ana.id).items.q1.h !== 5)
 /* ---- a prova tirada no tablet sai do celular ---- */
 marcarProva("cien", null);
 await sincronizar();
-if (db.provas.some(p => p.jogo === "cien" && p.dia)) falhas.push("tirar a prova não chegou ao banco");
+if (db.provas.some(p => p.id === "jogo:cien" && p.dia)) falhas.push("tirar a prova não chegou ao banco");
 usar(celular);
 await sincronizar();
-if (lerProvas().cien) falhas.push("a prova tirada no tablet continua no celular");
+if (lerTodasProvas().some(p => p.id === "jogo:cien")) falhas.push("a prova tirada no tablet continua no celular");
+if (!lerTodasProvas().some(p => p.id === "pcien")) falhas.push("tirar uma prova levou a outra junto");
 
 /* ---- sem rede: a partida espera, e o estado diz ---- */
 localStorage.setItem(HIST_CHAVE + ":" + ana.id, JSON.stringify([...hist(ana.id),

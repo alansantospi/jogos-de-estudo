@@ -487,19 +487,15 @@ function _pintarFila(secId, ulId, rota, itens){
   _setas(sec);
 }
 function pintarMissoes(){
-  /* Para a prova: os jogos com prova marcada, a mais perto primeiro. */
-  const provas = Object.entries(lerProvas()).filter(([j]) => jogoDe(j)).sort((a, b) => a[1] < b[1] ? -1 : 1);
-  _pintarFila("secProvas", "filaProvas", "provas", provas.length < 2 ? [] : provas.map(([j, d]) => {
-    // O cartão é do jogo (a próxima missão já está em Continuar e no Agora).
-    let feitas = 0, total = 0, href = jogoDe(j).pagina;
-    if(PAGINA[j]){
-      const st = progressoDe(j).missions || {};
-      const ms = Object.keys(MISSOES[j] || {}).filter(m => !_ATALHO(m));
-      total = ms.length; feitas = ms.filter(m => st[m] && st[m].concluidas).length;
-      href = _passoNoJogo(j).href;
-    }
-    return cartaoMissao(j, _vistaDoJogo(j).nome, faltamDias(d) + (total ? " · " + feitas + " de " + total + " missões" : ""),
-                        href, total ? feitas / total * 100 : null, "Prova " + quandoProva(d));
+  /* Para a prova: uma por cartão, com o preparo (conteúdos prontos). Com
+     uma só, o cartão Agora já cuida dela. */
+  const provas = lerTodasProvas().filter(p => conteudosDaProva(p).length);
+  _pintarFila("secProvas", "filaProvas", "provas", provas.length < 2 ? [] : provas.map(p => {
+    const conts = conteudosDaProva(p), plano = planoDaProva(p.dia, conts), c = plano.proximo || conts[0];
+    const titulo = materiaDaProva(p);
+    return cartaoMissao(c.j, titulo, faltamDias(p.dia) + " · " + plano.prontos + " de " + plano.total + " prontos",
+                        plano.proximo ? c.href : jogoDe(c.j).pagina + "#missao/all", plano.total ? plano.prontos / plano.total * 100 : null,
+                        "Prova " + quandoProva(p.dia));
   }));
   /* Missões dos jogos prontos (os criados ainda não guardam o andamento aqui). */
   const fracas = [], quase = [];
@@ -630,20 +626,49 @@ addEventListener("resize", fecharPrevia);
 const _ATALHO = m => m === "all" || m === "review";
 const _estrelas = acc => acc >= 90 ? 3 : acc >= 70 ? 2 : 1;
 const _idHist = chaveDoCriado;
-/* A prova mais perto, até uma semana: [jogo, data] ou null. Jogo que não se
-   acha mais (apagado, de outra conta) não conta. */
+/* ---------- provas: o que cai, como está, o que estudar ---------- */
+/* As missões de um jogo e como ela foi em cada uma (prontos e criados). */
+function _missoesDoJogo(j){
+  const g = jogoDe(j); if(!g) return null;
+  const st = PAGINA[j] ? (progressoDe(j).missions || {}) : ((ler(chaveDoJogoCriado(j, (perfilAtual() || {}).id || "")) || ler("gerado_" + j.slice(2) + "_progress_v1") || {}).missions || {});
+  return {g, st, todas: Object.keys(g.missoes).filter(m => !_ATALHO(m))};
+}
+/* O que cai na prova, missão por missão (lista vazia = o jogo todo). */
+function conteudosDaProva(p){
+  const out = [];
+  Object.entries(p.conteudos || {}).forEach(([j, ms]) => {
+    const x = _missoesDoJogo(j); if(!x) return;
+    (ms && ms.length ? ms.filter(m => x.g.missoes[m]) : x.todas).forEach(m => {
+      const d = x.st[m] || {};
+      out.push({j, m, nome: x.g.missoes[m] || m, acc: d.concluidas ? d.melhorAcc || 0 : 0, comecou: !!d.iniciada,
+                href: x.g.pagina + "#missao/" + encodeURIComponent(m)});
+    });
+  });
+  return out;
+}
+/* "Prova de Ciências". A prova antiga (só o jogo) fica com a matéria do jogo. */
+function materiaDaProva(p){
+  if(p.materia) return p.materia;
+  const j = jogosDaProva(p)[0], mat = _jogosPorMateria(), g = Object.keys(mat).find(k => mat[k].includes(j));
+  return g ? GRUPOS[g].nome : _nomeDoJogo(j || "");
+}
+const tituloDaProva = p => "Prova de " + materiaDaProva(p);
+/* A prova mais perto, até uma semana, que tenha o que estudar. */
 function provaPerto(){
-  return Object.entries(lerProvas()).filter(([j, d]) => jogoDe(j) && diasAte(d) <= 7)
-    .sort((a, b) => a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0)[0] || null;
+  return lerTodasProvas().filter(p => diasAte(p.dia) <= 7 && conteudosDaProva(p).length)[0] || null;
 }
 function sugestaoAgora(){
-  /* Prova chegando passa na frente de tudo: o cartão leva àquele jogo. */
+  /* Prova chegando passa na frente de tudo: o cartão leva ao próximo
+     conteúdo dela que ainda não está bom (o começado primeiro). */
   const pv = provaPerto();
   if(pv){
-    const [j, d] = pv, g = jogoDe(j);
-    if(!PAGINA[j]) return {acao: "Revisar " + g.materia, jogo: "Feito com o seu material", href: g.pagina, prova: d,
-                           gerado: (ler(CRIADOS) || []).find(c => _idHist(c.id) === j)};
-    return {..._passoNoJogo(j), prova: d};
+    const conts = conteudosDaProva(pv), plano = planoDaProva(pv.dia, conts), c = plano.proximo || conts[0];
+    const base = {prova: pv.dia, provaTitulo: tituloDaProva(pv), prontos: plano.prontos, total: plano.total, j: c.j,
+                  gerado: PAGINA[c.j] ? undefined : (ler(CRIADOS) || []).find(x => _idHist(x.id) === c.j)};
+    if(!plano.proximo) return {...base, acao: "Revisar tudo para a prova", jogo: jogoDe(c.j).materia,
+                               motivo: "Tudo pronto", href: jogoDe(c.j).pagina + "#missao/all"};
+    return {...base, acao: (c.comecou ? "Estudar " : "Começar ") + c.nome, jogo: _nomeDoJogo(c.j),
+            motivo: c.comecou ? "Você parou no meio" : plano.faltam.length === 1 ? "o último que falta" : "", href: c.href};
   }
   if(emCriacao && !contaSemSessao)
     return {acao: "Seu jogo está ficando pronto", jogo: emCriacao.titulo || "Jogo novo",
@@ -705,7 +730,7 @@ function pintarAgora(){
   const s = sugestaoAgora();
   const linha = linhaDasProvas();
   // Quem nunca jogou e não marcou prova fica só com a lista (e a saudação).
-  if(!s){ c.innerHTML = Object.keys(lerProvas()).length ? linha : ""; return; }
+  if(!s){ c.innerHTML = lerTodasProvas().length ? linha : ""; return; }
   const outras = tambemComecou(s.href);
   const sd = _saudacao();
   const nomeJogo = j => { const a = document.querySelector('.grade a.jogo[href="' + PAGINA[j] + '"] .nome');
@@ -720,7 +745,11 @@ function pintarAgora(){
   const li = cartao ? cartao.parentElement.className : "gerado" + (s.gerado ? " " + padraoDe(s.gerado.id) : "");
   // O andamento do jogo, no destaque: só para os prontos, que guardam as missões.
   let prog = "";
-  if(s.j && PAGINA[s.j]){
+  if(s.prova && s.total){
+    // Com prova: o preparo dela (conteúdos com 2 estrelas ou mais).
+    prog = '<span class="agora-prog"><span class="agora-barra" style="--p:' + Math.round(s.prontos / s.total * 100) + '%"></span>'
+      + s.prontos + " de " + s.total + " prontos para a prova</span>";
+  }else if(s.j && PAGINA[s.j]){
     const ms = progressoDe(s.j).missions || {}, lista = Object.keys(MISSOES[s.j] || {}).filter(m => !_ATALHO(m));
     const feitas = lista.filter(m => ms[m] && ms[m].concluidas).length;
     if(feitas) prog = '<span class="agora-prog"><span class="agora-barra" style="--p:' + Math.round(feitas / lista.length * 100) + '%"></span>'
@@ -737,7 +766,7 @@ function pintarAgora(){
     + '<span class="agora-fala">' + esc(sd.fala) + "</span>"
     + '<svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><use href="' + ic + '"/></svg>'
     + '<span class="agora-txt">'
-    + (s.prova ? '<span class="agora-prova">Prova ' + quandoProva(s.prova) + " · " + faltamDias(s.prova) + "</span>" : "")
+    + (s.prova ? '<span class="agora-prova">' + esc(s.provaTitulo || "Prova") + " · " + quandoProva(s.prova) + " · " + faltamDias(s.prova) + "</span>" : "")
     + "<b>" + esc(s.acao) + "</b>"
     + "<span>" + esc(jogo) + (s.motivo ? " · " + esc(s.motivo) : "") + "</span>" + prog + "</span>"
     + '<span class="agora-ir">' + (s.criando ? "Ver" : "Jogar") + " →</span></a></li></ul>" + tambem + linha;
@@ -751,10 +780,10 @@ function _nomeDoJogo(j){
   const g = jogoDe(j); return g ? g.materia : "";
 }
 function linhaDasProvas(){
-  const l = Object.entries(lerProvas()).filter(([j]) => jogoDe(j)).sort((a, b) => a[1] < b[1] ? -1 : 1);
+  const l = lerTodasProvas().filter(p => conteudosDaProva(p).length);
   if(!l.length) return '<p class="provas"><button type="button" class="link" onclick="abrirProvas()">Tem prova chegando? Marque a data</button></p>';
-  return '<p class="provas">Prova: ' + l.map(([j, d]) => '<span class="junto"><b>' + esc(_nomeDoJogo(j)) + "</b> " + quandoProva(d) + "</span>").join(" · ")
-    + ' <button type="button" class="link" onclick="abrirProvas()">Mudar</button></p>';
+  return '<p class="provas">' + l.map(p => '<span class="junto"><b>' + esc(tituloDaProva(p)) + "</b> " + quandoProva(p.dia) + "</span>").join(" · ")
+    + ' <button type="button" class="link" onclick="abrirProvas()">Ver provas</button></p>';
 }
 /* Os jogos para escolher: os que ela já joga primeiro (a ordem de
    Continuar), depois os criados, depois os outros por nome. */
@@ -776,79 +805,183 @@ function _arteDoJogo(j){
 const _miniArte = (j, cls) => { const v = _arteDoJogo(j);
   return '<span class="' + cls + '" style="' + v.estilo + '"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-' + v.ic + '"/></svg></span>'; };
 
-let _provaJogo = "", _provaDia = "";
-function pintarListaProvas(){
-  const marcadas = Object.entries(lerProvas()).filter(([j]) => jogoDe(j)).sort((a, b) => a[1] < b[1] ? -1 : 1);
-  document.getElementById("listaProvas").innerHTML = marcadas.map(([j, d]) =>
-    '<li class="prova-marcada">'
-    + '<button type="button" class="prova-editar" onclick="editarProva(\'' + j + '\')" aria-label="Mudar a prova de ' + esc(_nomeDoJogo(j)) + '">'
-    + _miniArte(j, "prova-arte") + '<span class="prova-txt"><b>' + esc(_nomeDoJogo(j)) + "</b>"
-    + "<span>Prova " + quandoProva(d) + " · " + faltamDias(d).toLowerCase() + "</span></span></button>"
-    + '<button type="button" class="prova-tirar" onclick="tirarProva(\'' + j + '\')" aria-label="Tirar a prova de ' + esc(_nomeDoJogo(j)) + '">'
-    + '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-xis"/></svg></button></li>').join("");
-  document.getElementById("provaJogos").innerHTML = _jogosParaProva().map(j =>
-    '<button type="button" class="prova-jogo" role="radio" aria-checked="' + (j === _provaJogo) + '" data-jogo="' + esc(j) + '" onclick="escolherJogoDaProva(\'' + j + '\')">'
-    + _miniArte(j, "prova-jogo-arte") + '<span class="prova-jogo-nome">' + esc(_nomeDoJogo(j)) + "</span></button>").join("");
-  const dias = diasProximos(8);
-  const outro = _provaDia && !dias.some(d => d.iso === _provaDia);
-  document.getElementById("provaDias").innerHTML = dias.map(d =>
-    '<button type="button" class="prova-dia" role="radio" aria-checked="' + (d.iso === _provaDia) + '" onclick="escolherDiaDaProva(\'' + d.iso + '\')">' + d.rotulo + "</button>").join("")
-    + '<button type="button" class="prova-dia" role="radio" aria-checked="' + outro + '" onclick="outroDiaDaProva()">Outro dia</button>';
-  document.getElementById("outroDia").hidden = !outro && document.getElementById("outroDia").hidden;
-  const d = document.getElementById("provaData");
-  d.min = hojeIso(); d.value = _provaDia;
-  document.getElementById("provaJogo").value = _provaJogo;
-  pintarPreviaProva();
-  // O jogo escolhido à vista na faixa, mesmo que esteja no fim dela.
-  const sel = document.querySelector('.prova-jogo[aria-checked="true"]');
-  if(sel) sel.scrollIntoView({block: "nearest", inline: "nearest"});
+/* ---------- a janela das provas ----------
+   As marcadas em cartões (o preparo de cada uma; tocar muda, × tira) e
+   "Nova prova" em três passos que vão aparecendo: a matéria, o que cai (as
+   missões de cada jogo dela, com "Tudo" e o sinal das que já estão boas) e
+   quando (atalhos do jeito que se fala, cada um com o dia que dá). No fim,
+   o plano: quantos conteúdos, quantos já estão bons, quanto por dia. */
+let _pv = null;                 // a prova em edição: {id, grupo, sel: {j: Set|"tudo"}, nota, dia, outro}
+function _jogosPorMateria(){
+  const r = {};
+  _todosOsCartoes().forEach(li => {
+    const href = li.querySelector("a.jogo").getAttribute("href");
+    const j = Object.keys(PAGINA).find(k => PAGINA[k] === href)
+      || (/jogar\.html\?id=/.test(href) ? _idHist(decodeURIComponent(href.split("id=")[1])) : null);
+    if(j && jogoDe(j)){ const g = _grupoDoCartao(li); (r[g] = r[g] || []).includes(j) || r[g].push(j); }
+  });
+  return r;
 }
-function pintarPreviaProva(){
-  const j = document.getElementById("provaJogo").value, dia = document.getElementById("provaData").value;
-  const ok = j && /^\d{4}-\d{2}-\d{2}$/.test(dia) && diasAte(dia) >= 0;
-  document.getElementById("botaoMarcar").disabled = !ok;
-  document.getElementById("provaPrevia").innerHTML = ok
-    ? _miniArte(j, "previa-prova-arte") + '<span class="previa-prova-txt"><span class="selo-prova">Prova ' + quandoProva(dia) + " · " + faltamDias(dia) + "</span>"
-      + "<b>" + esc(_nomeDoJogo(j)) + "</b><span>" + oQueAcontece(dia) + "</span></span>" : "";
+const _grupoDoNome = nome => Object.keys(GRUPOS).find(k => GRUPOS[k].nome === nome) || (nome ? grupoDe(nome) : "");
+function _conteudosDoPv(){
+  const c = {};
+  Object.entries(_pv.sel).forEach(([j, v]) => { if(v === "tudo") c[j] = []; else if(v.size) c[j] = [...v]; });
+  return c;
 }
-function escolherJogoDaProva(j){
-  _provaJogo = j;
-  const atual = lerProvas()[j];
-  if(atual) _provaDia = atual;
-  pintarListaProvas();
-  const b = document.querySelector('.prova-jogo[data-jogo="' + j + '"]'); if(b) b.focus({preventScroll: true});
+function _pvCompleto(){ return _pv && _pv.grupo && Object.keys(_conteudosDoPv()).length && /^\d{4}-\d{2}-\d{2}$/.test(_pv.dia || "") && diasAte(_pv.dia) >= 0; }
+
+function pintarProvas(){
+  const marcadas = lerTodasProvas();
+  const lista = document.getElementById("provasMarcadas");
+  lista.innerHTML = marcadas.length && !_pv ? '<ul class="provas-marcadas" id="listaProvas" aria-label="Provas marcadas">' + marcadas.map(p => {
+    const conts = conteudosDaProva(p), plano = planoDaProva(p.dia, conts), j0 = jogosDaProva(p)[0];
+    return '<li class="prova-marcada">'
+      + '<button type="button" class="prova-editar" onclick="editarProva(\'' + esc(p.id) + '\')" aria-label="Mudar a ' + esc(tituloDaProva(p)) + '">'
+      + _miniArte(j0, "prova-arte") + '<span class="prova-txt"><b>' + esc(tituloDaProva(p)) + "</b>"
+      + "<span>" + diaPorExtenso(p.dia) + " · " + faltamDias(p.dia).toLowerCase() + "</span>"
+      + (plano.total ? '<span class="prova-preparo"><span class="agora-barra" style="--p:' + Math.round(plano.prontos / plano.total * 100) + '%"></span>'
+        + plano.prontos + " de " + plano.total + " prontos</span>" : "")
+      + (p.nota ? '<span class="prova-nota-txt">' + esc(p.nota) + "</span>" : "") + "</span></button>"
+      + '<button type="button" class="prova-tirar" onclick="tirarProvaDaJanela(\'' + esc(p.id) + '\')" aria-label="Tirar a ' + esc(tituloDaProva(p)) + '">'
+      + '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-xis"/></svg></button></li>';
+  }).join("") + "</ul>" : "";
+  document.getElementById("formProva").hidden = !_pv;
+  document.getElementById("tituloProvas").textContent = _pv ? (_pv.id ? "Mudar a prova" : "Nova prova") : (marcadas.length ? "Provas" : "Nova prova");
+  if(_pv) pintarFormProva();
+  const ac = document.getElementById("provaAcoes");
+  ac.innerHTML = _pv
+    ? (_pv.id ? '<button type="button" class="fantasma prova-excluir" onclick="tirarProvaDaJanela(\'' + esc(_pv.id) + '\')">Tirar a prova</button>' : "")
+      + '<button type="button" class="fantasma" onclick="cancelarProva()">' + (marcadas.length ? "Voltar" : "Fechar") + "</button>"
+      + '<button type="button" class="primario" id="botaoMarcar" onclick="salvarProva()"' + (_pvCompleto() ? "" : " disabled") + ">"
+      + (_pv.id ? "Salvar" : "Marcar prova") + "</button>"
+    : '<button type="button" class="fantasma" onclick="this.closest(\'dialog\').close()">Fechar</button>'
+      + '<button type="button" class="primario" onclick="novaProva()"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mais"/></svg>Nova prova</button>';
 }
-function escolherDiaDaProva(iso){ _provaDia = iso; document.getElementById("outroDia").hidden = true; pintarListaProvas(); }
+function pintarFormProva(){
+  const porMateria = _jogosPorMateria();
+  const grupos = Object.keys(porMateria).sort((a, b) => a === "outras" ? 1 : b === "outras" ? -1 : GRUPOS[a].nome.localeCompare(GRUPOS[b].nome, "pt-BR"));
+  document.getElementById("provaMaterias").innerHTML = grupos.map(g =>
+    '<button type="button" class="prova-materia ' + GRUPOS[g].cls + '" role="radio" aria-checked="' + (g === _pv.grupo) + '" onclick="escolherMateriaDaProva(\'' + g + '\')">'
+    + '<span class="ponto" aria-hidden="true"></span>' + GRUPOS[g].nome + "</button>").join("");
+  const temMateria = !!_pv.grupo;
+  document.getElementById("passoConteudos").hidden = !temMateria;
+  if(temMateria){
+    const jogos = porMateria[_pv.grupo] || [];
+    document.getElementById("provaConteudos").innerHTML = jogos.map(j => {
+      const x = _missoesDoJogo(j), sel = _pv.sel[j], tudo = sel === "tudo";
+      return '<section class="prova-bloco' + (tudo || (sel && sel.size) ? " com" : "") + '">'
+        + '<header>' + _miniArte(j, "prova-bloco-arte") + '<b>' + esc(_nomeDoJogo(j)) + "</b>"
+        + '<button type="button" class="prova-tudo" aria-pressed="' + tudo + '" onclick="alternarTudoDaProva(\'' + j + '\')">Tudo</button></header>'
+        + '<div class="prova-missoes">' + x.todas.map(m => {
+            const d = x.st[m] || {}, boa = d.concluidas && (d.melhorAcc || 0) >= 70, on = tudo || (sel && sel !== "tudo" && sel.has(m));
+            return '<button type="button" class="prova-missao' + (boa ? " boa" : "") + '" aria-pressed="' + !!on + '" data-j="' + j + '" data-m="' + esc(m) + '"'
+              + ' onclick="alternarMissaoDaProva(\'' + j + '\',\'' + esc(m) + '\')">'
+              + (boa ? '<svg viewBox="0 0 24 24" aria-label="já está bom"><use href="#i-check"/></svg>' : "") + esc(x.g.missoes[m]) + "</button>";
+          }).join("") + "</div></section>";
+    }).join("");
+    const n = conteudosDaProva({conteudos: _conteudosDoPv()}).length;
+    document.getElementById("contaConteudos").textContent = n ? (n === 1 ? "1 conteúdo" : n + " conteúdos") : "";
+    document.getElementById("provaNota").value = _pv.nota || "";
+  }
+  const temConteudo = temMateria && Object.keys(_conteudosDoPv()).length;
+  document.getElementById("passoData").hidden = !temConteudo;
+  if(temConteudo){
+    const rapidas = datasRapidas();
+    _pv.outro = _pv.outro || (!!_pv.dia && !rapidas.some(d => d.iso === _pv.dia));
+    document.getElementById("provaDatas").innerHTML = rapidas.map(d =>
+      '<button type="button" class="prova-data" role="radio" aria-checked="' + (!_pv.outro && d.iso === _pv.dia) + '" onclick="escolherDataDaProva(\'' + d.iso + '\')">'
+      + "<b>" + d.rotulo + "</b><small>" + d.dia + "</small></button>").join("")
+      + '<button type="button" class="prova-data" role="radio" aria-checked="' + !!_pv.outro + '" onclick="outroDiaDaProva()">'
+      + "<b>No calendário</b><small>" + (_pv.outro && _pv.dia ? diaPorExtenso(_pv.dia) : "outro dia") + "</small></button>";
+    document.getElementById("outroDia").hidden = !_pv.outro;
+    const d = document.getElementById("provaData"); d.min = hojeIso(); d.value = _pv.dia || "";
+  }
+  pintarPlanoDaProva();
+}
+function pintarPlanoDaProva(){
+  const el = document.getElementById("provaPlano");
+  if(!_pvCompleto()){ el.innerHTML = ""; const b = document.getElementById("botaoMarcar"); if(b) b.disabled = true; return; }
+  const conts = conteudosDaProva({conteudos: _conteudosDoPv()}), plano = planoDaProva(_pv.dia, conts);
+  const j0 = Object.keys(_conteudosDoPv())[0];
+  el.innerHTML = _miniArte(j0, "previa-prova-arte")
+    + '<span class="previa-prova-txt"><span class="selo-prova">Prova de ' + esc(GRUPOS[_pv.grupo].nome) + " · " + quandoProva(_pv.dia) + " · " + faltamDias(_pv.dia) + "</span>"
+    + "<b>" + (conts.length === 1 ? "1 conteúdo" : conts.length + " conteúdos") + (plano.prontos ? " · " + plano.prontos + " já " + (plano.prontos === 1 ? "está bom" : "estão bons") : "") + "</b>"
+    + "<span>" + plano.frase + " " + oQueAcontece(_pv.dia) + "</span></span>";
+  const b = document.getElementById("botaoMarcar"); if(b) b.disabled = false;
+}
+
+function abrirProvas(){
+  _pv = lerTodasProvas().length ? null : {id: "", grupo: "", sel: {}, nota: "", dia: ""};
+  document.getElementById("provaRecado").textContent = "";
+  pintarProvas();
+  document.getElementById("dlgProvas").showModal();
+}
+function novaProva(){
+  // A matéria do jogo que ela está jogando já vem escolhida.
+  const ult = historico().filter(x => jogoDe(x.j)).pop(), mat = _jogosPorMateria();
+  const g = ult ? Object.keys(mat).find(k => mat[k].includes(ult.j)) : "";
+  _pv = {id: "", grupo: "", sel: {}, nota: "", dia: ""};
+  document.getElementById("provaRecado").textContent = "";
+  if(g) escolherMateriaDaProva(g); else pintarProvas();
+}
+function editarProva(id){
+  const p = lerTodasProvas().find(x => x.id === id); if(!p) return;
+  const mat = _jogosPorMateria(), j0 = jogosDaProva(p)[0];
+  const grupo = _grupoDoNome(p.materia) || Object.keys(mat).find(k => mat[k].includes(j0)) || "";
+  const sel = {};
+  Object.entries(p.conteudos || {}).forEach(([j, ms]) => { sel[j] = ms && ms.length ? new Set(ms) : "tudo"; });
+  _pv = {id: p.id, grupo, sel, nota: p.nota || "", dia: p.dia, outro: false};
+  document.getElementById("provaRecado").textContent = "";
+  pintarProvas();
+}
+function cancelarProva(){
+  if(!lerTodasProvas().length) return document.getElementById("dlgProvas").close();
+  _pv = null; pintarProvas();
+}
+function escolherMateriaDaProva(g){
+  if(_pv.grupo !== g){
+    _pv.grupo = g; _pv.sel = {};
+    const jogos = _jogosPorMateria()[g] || [];
+    if(jogos.length === 1) _pv.sel[jogos[0]] = "tudo";       // um jogo só: já vem tudo
+  }
+  pintarProvas();
+}
+function alternarTudoDaProva(j){ _pv.sel[j] = _pv.sel[j] === "tudo" ? new Set() : "tudo"; pintarProvas(); }
+function alternarMissaoDaProva(j, m){
+  const x = _missoesDoJogo(j);
+  let s = _pv.sel[j] === "tudo" ? new Set(x.todas) : new Set(_pv.sel[j] || []);
+  s.has(m) ? s.delete(m) : s.add(m);
+  _pv.sel[j] = s.size === x.todas.length ? "tudo" : s;
+  pintarProvas();
+  const b = document.querySelector('.prova-missao[data-j="' + j + '"][data-m="' + m + '"]'); if(b) b.focus({preventScroll: true});
+}
+function escolherDataDaProva(iso){ _pv.dia = iso; _pv.outro = false; pintarProvas(); }
 function outroDiaDaProva(){
-  const o = document.getElementById("outroDia"); o.hidden = false;
+  _pv.outro = true; pintarProvas();
   const d = document.getElementById("provaData"); d.focus();
   try{ d.showPicker && d.showPicker(); }catch(e){}
 }
-function editarProva(j){ _provaJogo = j; _provaDia = lerProvas()[j] || ""; pintarListaProvas();
-  const b = document.querySelector('.prova-jogo[data-jogo="' + j + '"]'); if(b) b.scrollIntoView({block: "nearest"}); }
-function abrirProvas(){
-  _provaJogo = ""; _provaDia = "";
-  document.getElementById("outroDia").hidden = true;
-  pintarListaProvas();
-  document.getElementById("provaRecado").textContent = "";
-  document.getElementById("dlgProvas").showModal();
-}
-function _depoisDaProva(){ pintarListaProvas(); pintarJogos(); pintarMeusJogos(); }
+function _depoisDaProva(){ pintarProvas(); pintarJogos(); pintarMeusJogos(); }
 function salvarProva(){
-  const j = document.getElementById("provaJogo").value, d = document.getElementById("provaData");
+  if(!_pvCompleto()) return;
+  const p = guardarProva({id: _pv.id || undefined, materia: GRUPOS[_pv.grupo].nome, conteudos: _conteudosDoPv(),
+                          nota: (document.getElementById("provaNota").value || "").trim(), dia: _pv.dia});
   const r = document.getElementById("provaRecado");
-  if(!j){ r.textContent = "Escolha o jogo da prova."; return; }
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(d.value) || diasAte(d.value) < 0){ r.textContent = "Escolha um dia de hoje em diante."; return d.focus(); }
-  marcarProva(j, d.value);
-  r.textContent = "Marcada: " + _nomeDoJogo(j) + ", prova " + quandoProva(d.value) + ".";
-  _provaJogo = ""; _provaDia = ""; document.getElementById("outroDia").hidden = true;
+  r.textContent = tituloDaProva(p) + (_pv.id ? " salva: " : " marcada para ") + diaPorExtenso(p.dia) + ".";
+  _pv = null;
   _depoisDaProva();
 }
-function tirarProva(j){ marcarProva(j, null); if(_provaJogo === j){ _provaJogo = ""; _provaDia = ""; } _depoisDaProva(); }
+function tirarProvaDaJanela(id){ tirarProvaPorId(id); _pv = null; document.getElementById("provaRecado").textContent = ""; _depoisDaProva(); }
+/* Pelo jogo, como antes (a tela de jogo pronto e quem só tem o jogo). */
+function tirarProva(j){ marcarProva(j, null); _depoisDaProva(); }
 addEventListener("DOMContentLoaded", () => {
   const d = document.getElementById("provaData");
-  if(d) d.addEventListener("input", () => { _provaDia = d.value; pintarPreviaProva();
-    document.querySelectorAll(".prova-dia").forEach(b => b.setAttribute("aria-checked", b.textContent === "Outro dia" ? "true" : "false")); });
+  if(d) d.addEventListener("input", () => { if(!_pv) return; _pv.dia = d.value; _pv.outro = true;
+    document.querySelectorAll(".prova-data").forEach(b => b.setAttribute("aria-checked", String(b.textContent.startsWith("No calendário"))));
+    const s = document.querySelector('.prova-data[aria-checked="true"] small'); if(s && d.value) s.textContent = diaPorExtenso(d.value);
+    pintarPlanoDaProva(); });
+  const n = document.getElementById("provaNota");
+  if(n) n.addEventListener("input", () => { if(_pv) _pv.nota = n.value; });
 });
 
 function pintarHistorico(){

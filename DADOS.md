@@ -77,7 +77,9 @@ create table progresso (
   foreign key (conta, aluno) references alunos (conta, id) on delete cascade
 );
 
--- A data da prova (hoje só no aparelho).
+-- A prova (hoje só no aparelho). Depois: chave (conta, aluno, id), com
+-- matéria e `conteudos` {jogos: {jogo: [missões]}, nota} — migração
+-- 20261206010000_provas_com_conteudos.sql.
 create table provas (
   conta      uuid not null references auth.users on delete cascade,
   aluno      text not null,

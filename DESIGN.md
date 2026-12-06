@@ -259,15 +259,24 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
   Mudar" abre a janela de marcar e tirar; sem provas, "Tem prova chegando?
   Marque a data". Também se marca na tela de jogo pronto da criação ("É
   para a prova de quando?"). A prova que já passou some sozinha.
-- **Marcar a prova, premium.** A janela "Tem prova chegando?" mostra as
-  provas marcadas como cartões (a arte do jogo, "Prova quarta · faltam 3
-  dias"; tocar abre para mudar, × tira), e marca em dois passos: **1. de qual
-  jogo** (cartões com a cor, o padrão e o desenho de cada um, os que ela já
-  joga primeiro) e **2. quando** (fichas "Amanhã", "ter 8"… e "Outro dia",
-  que abre o calendário). Antes de marcar, a prévia: o selo da prova e o que
-  vai acontecer ("Até lá, o cartão do topo leva a revisar este jogo", ou a
-  partir de quando, se faltar mais de uma semana). No celular, gaveta. No
-  jogo pronto da criação, as mesmas fichas (na cor do jogo) e "Sem prova".
+- **A prova tem matéria, o que cai e quando** (`build/_provas.js`). Na
+  janela "Provas", as marcadas são cartões com o preparo ("2 de 6 prontos",
+  barra verde; a anotação embaixo; tocar muda, × tira). **Nova prova** em
+  três passos que vão aparecendo: **1. Matéria** (fichas com a cor dela; já
+  vem a do último jogo jogado), **2. O que cai** (cada jogo da matéria, com
+  as missões em fichas, "Tudo" por jogo e o sinal de "já está bom" nas que
+  têm 2 estrelas; com um jogo só, já vem tudo; anotação opcional, "capítulo
+  3") e **3. Quando** (atalhos do jeito que se fala: Amanhã, Depois de
+  amanhã, Sexta, Daqui a uma semana, Daqui a 15 dias, Daqui a um mês, cada
+  um com o dia que dá, e o calendário). No fim, o **plano**: quantos
+  conteúdos, quantos já estão bons e quanto por dia até lá ("Faltam 8
+  conteúdos: 2 por dia"). Na semana da prova, o **cartão do topo** leva ao
+  próximo conteúdo que falta (o começado primeiro) com o selo "Prova de
+  Ciências · sexta · faltam 3 dias" e a barra "1 de 6 prontos para a prova";
+  tudo pronto, "Revisar tudo para a prova". A fileira Para a prova tem um
+  cartão por prova, com o preparo. No jogo pronto da criação, os mesmos
+  atalhos de data (a prova é daquele jogo todo, com a matéria dele). As
+  provas antigas (um jogo e um dia) viram "Prova de <matéria do jogo>".
 - **Selo no canto da arte**, como num streaming, no máximo um por cartão:
   "Prova sexta" (escuro) > "Falta 1 missão" > "Novo" (jogo criado ainda não
   aberto). "Criado por você" ficou de fora: a fileira Meus jogos já diz.

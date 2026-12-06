@@ -461,7 +461,9 @@ if (!$("criando").classList.contains("pronto")) falhas.push("pronto, a tela não
     campo.value = ""; campo.dispatchEvent(new Event("change"));
     if (Object.keys(lerProvas()).length) falhas.push("apagar a data não tirou a prova");
     const fichas = [...$("andamento").querySelectorAll(".ficha-dia")];
-    if (fichas[0].textContent !== "Amanhã") falhas.push("pronto, sem as fichas de dia: " + fichas.map(f => f.textContent).join());
+    const rot = f => (f.querySelector("b") || f).textContent;
+    if (rot(fichas[0]) !== "Amanhã" || !fichas.some(f => rot(f) === "Daqui a uma semana") || !fichas.some(f => rot(f) === "Daqui a um mês"))
+      falhas.push("pronto, sem os atalhos de data: " + fichas.map(rot).join());
     fichas[0].click();
     if (lerProvas()[chaveDoCriado("jogo-srv")] !== diasProximos(1)[0].iso) falhas.push("a ficha Amanhã não marcou a prova");
     const sem = [...$("andamento").querySelectorAll(".ficha-dia")].find(b => b.textContent === "Sem prova");
