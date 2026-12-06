@@ -147,6 +147,17 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
 - **Cartões de jogo com cara de figurinha** na página inicial: a arte é a
   cor da matéria (sólida nos dois temas, `--<matéria>-s`) com os raios das
   figurinhas e o desenho grande em branco; em pé, nas fileiras.
+- **Até 8 cartões por fileira.** Passando disso, "Ver todos (N)" no título
+  e um último cartão tracejado levam à página inteira (`#ver/continuar`,
+  `#ver/meus`, `#ver/comecar`): os mesmos cartões, copiados das fileiras,
+  numa grade com a descrição (2 colunas no celular, sem descrição).
+- **Fileira Matérias**, depois de Continuar: um cartão por matéria, com
+  quantos jogos e quantas missões feitas, e a barra. Com 2 jogos ganha uma
+  carta atrás, com 3 ou mais, duas, como uma pilha. Tocar abre `#materia/<id>`
+  na mesma página em grade, com os jogos prontos e os criados juntos. A
+  matéria do jogo criado é texto livre: `grupoDe` junta as grafias ("Língua
+  Portuguesa", "Gramática" e "Português" viram Português) e o resto vai para
+  Outras. Com menos de 2 matérias a fileira não aparece.
 - **Data da prova.** Cada jogo pode ter uma data de prova, guardada no
   aparelho por aluno (`_provas.js`, chave `jogos_provas_v1:<aluno>`; o jogo é
   a mesma chave do histórico). Com a prova a 7 dias ou menos, ela passa na

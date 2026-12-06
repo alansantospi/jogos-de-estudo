@@ -120,4 +120,33 @@ if (lerProvas().mat) falhas.push("tirar pela janela não tirou");
 document.getElementById("dlgProvas").close();
 localStorage.clear(); pintarJogos();
 
-fim({ ok: falhas.length === 0, detalhes: falhas, resumo: "cartão Agora, prova, selos, \"também começou\" e fileiras conferidos" });
+/* Matérias: grafias parecidas se juntam, o resto vai para Outras. */
+const grupos = ["Língua Portuguesa", "Gramática", "Português", "Inglês", "english", "Ciências", "Matemática", "Filosofia", ""].map(grupoDe);
+if (grupos.join() !== "portugues,portugues,portugues,ingles,ingles,ciencias,matematica,outras,outras")
+  falhas.push("grupos de matéria: " + grupos.join());
+/* Até 8 por fileira: com os 9 jogados, 8 à vista, "Ver todos (9)" e o cartão do fim. */
+const todos = Object.keys(PAGINA).map((j, i) => ({j, m: "x", a: 8, n: 10, q: Date.now() - i * 1000}));
+localStorage.setItem("jogos_historico_v1", JSON.stringify(todos));
+pintarJogos();
+const fila = document.getElementById("filaContinuar");
+const vistos = [...fila.children].filter(li => li.querySelector("a.jogo") && !li.classList.contains("alem")).length;
+if (vistos !== 8) falhas.push("Continuar mostra " + vistos + " cartões em vez de 8");
+if (!fila.querySelector(".ver-todos a[href='#ver/continuar']")) falhas.push("sem o cartão Ver todos no fim da fileira");
+const link = document.querySelector("#secContinuar .ver-link");
+if (link.hidden || link.textContent !== "Ver todos (9)") falhas.push("link do título: " + link.hidden + " " + link.textContent);
+if (!document.querySelector("#secComecar").hidden) falhas.push("Para começar apareceu com tudo jogado");
+/* A fileira de matérias e a página de cada uma. */
+const mats = [...document.querySelectorAll("#filaMaterias .nome")].map(e => e.textContent);
+if (mats.join() !== "Arte,Ciências,Geografia,História,Inglês,Matemática,Português") falhas.push("matérias: " + mats.join());
+ir("materia/ciencias");
+if (document.getElementById("v-ver").hidden || !document.getElementById("v-jogos").hidden) falhas.push("a matéria não abriu a página");
+const naMateria = [...document.querySelectorAll("#verGrade .nome")].map(e => e.textContent).sort();
+if (naMateria.join() !== "Exploradores do Céu,Mundo Microscópico") falhas.push("jogos de Ciências: " + naMateria.join());
+ir("ver/continuar");
+if (document.querySelectorAll("#verGrade a.jogo").length !== 9) falhas.push("Ver todos não mostra os 9");
+if (document.getElementById("verTitulo").textContent !== "Continuar") falhas.push("título do Ver todos: " + document.getElementById("verTitulo").textContent);
+ir("jogos");
+localStorage.clear(); pintarJogos();
+if (fila.querySelector(".ver-todos")) falhas.push("o Ver todos ficou sem ter o que ver");
+
+fim({ ok: falhas.length === 0, detalhes: falhas, resumo: "cartão Agora, prova, selos, matérias, ver todos, \"também começou\" e fileiras conferidos" });
