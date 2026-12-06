@@ -682,3 +682,4 @@ a.jogo .marca,a.agora .marca,.previa .marca{color:var(--acento)}
 .mais-bichos a{color:var(--texto);font-weight:700}
 .dlg-bicho{max-height:calc(100dvh - 2rem);overflow:auto}
 .dlg-bicho .bichos{grid-template-columns:repeat(auto-fill,minmax(5.6rem,1fr));gap:var(--s-2)}
+.status-conta{margin:0;color:var(--texto-2);font-weight:700}

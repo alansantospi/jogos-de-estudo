@@ -16,6 +16,12 @@ público.
    e guarde a senha do banco.
 3. Espere o projeto subir (uns 2 minutos).
 
+> **Mudou (dezembro de 2026):** o progresso agora fica em tabelas próprias
+> (alunos, partidas, progresso, provas), criadas pela migração
+> `supabase/migrations/20261206000000_dados_no_banco.sql` (`supabase db push`).
+> Veja DADOS.md. A tabela `familias` abaixo ficou só como cópia, para leitura,
+> e sai depois de 90 dias.
+
 ## 2. Criar a tabela e as regras de acesso
 
 Em **SQL Editor**, cole isto e rode:

@@ -166,6 +166,13 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
 - **Cartões de jogo com cara de figurinha** na página inicial: a arte é a
   cor da matéria (sólida nos dois temas, `--<matéria>-s`) com os raios das
   figurinhas e o desenho grande em branco; em pé, nas fileiras.
+- **Salvo na conta, sem botão** (DADOS.md): com conta, a página inicial salva
+  e lê sozinha (ao abrir, ao voltar para ela, ao entrar e uns segundos
+  depois de cada mudança), e o jogo manda a partida assim que ela termina.
+  A tela Conta mostra só o estado: "Tudo salvo na conta · há 2 min", "1
+  partida esperando a internet voltar". Apagar um aluno vale em todos os
+  aparelhos. "Recuperar progresso" saiu do menu do aluno (a página continua,
+  com o link na tela de alunos).
 - **Menu do aluno**, aberto pelo rosto no topo, como num streaming: à
   esquerda "Quem está jogando" (os rostos; trocar é um toque e não sai da
   página; Adicionar e Gerenciar alunos levam à tela de antes), à direita "Sua

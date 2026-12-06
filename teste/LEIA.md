@@ -31,6 +31,8 @@ tenha o mesmo banco, nomes e trilhas que o build monta, sobre todo
 | `conta` | índice | entrar não pede convite e senha errada não vira cadastro; criar pede convite e aceite e os manda ao banco; convite recusado explicado |
 | `perfis` | índice | isolamento entre alunos, histórico a partir do progresso, lixeira, restauração |
 | `agora` | índice | o cartão "Agora": nada para quem nunca jogou; terminar a missão começada, buscar a 2ª estrela, a próxima missão, o tudo misturado |
+| `dados` | índice | dados no banco (DADOS.md), com um banco de mentira e dois aparelhos: o aluno, as partidas e a prova chegam ao outro; o progresso soma sem contar duas vezes; apagar e trazer de volta valem nos dois; sem rede a partida espera e o estado diz; o menu não tem mais "Recuperar progresso" |
+| `envio` | jogos | a partida sobe ao terminar (motor/envio.js): sem sessão nada vai para a rede; com sessão vai a partida, e o progresso só depois de a página inicial ter lido os outros aparelhos; sessão vencida espera |
 | `gerar` | gerar.html | aprovar, editar, descartar; problema grave não se aprova; texto do modelo nunca vira HTML; o arquivo baixado no esquema; Meus jogos e o link de compartilhar |
 
 **Mutação** (`teste/mutacao.py`) — reinjeta quatro defeitos que este projeto
