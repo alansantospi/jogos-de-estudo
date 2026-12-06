@@ -147,6 +147,23 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
 - **Cartões de jogo com cara de figurinha** na página inicial: a arte é a
   cor da matéria (sólida nos dois temas, `--<matéria>-s`) com os raios das
   figurinhas e o desenho grande em branco; em pé, nas fileiras.
+- **Menu do aluno**, aberto pelo rosto no topo, como num streaming: à
+  esquerda "Quem está jogando" (os rostos; trocar é um toque e não sai da
+  página; Adicionar e Gerenciar alunos levam à tela de antes), à direita "Sua
+  conta" (Conta e login, Recuperar progresso, Sair quando há sessão). No
+  celular sobe de baixo, como gaveta, com fundo escurecido. Fecha com Esc,
+  tocando fora ou trocando de vista. A aba Conta saiu das abas, que ficam
+  Jogos, Histórico, Álbum e Criar jogo.
+- **Som, tema e tela cheia na página inicial**: os mesmos três botões dos
+  jogos, no topo a partir de 64rem; abaixo disso viram chaves no menu do
+  aluno. O som virou um ajuste só (`jogos_som_mudo`) para a página inicial e
+  todos os jogos; o jogo que ainda não viu o ajuste usa o que lembrava. O
+  tema escolhido vale por cima do sistema também na página inicial
+  (`_tema` em `build/inicio.py` reescreve os blocos escuros, com o mesmo
+  peso de antes). A tela cheia vale só nesta página: o navegador sai dela
+  ao abrir um jogo.
+- **Topo preso** no computador (≥56rem): ao rolar vira uma barra flutuante
+  translúcida, com desfoque e um contorno fino.
 - **Perfis com rosto.** O aluno aparece como o bichinho dele (o mesmo que
   escolhe no Álbum, com os acessórios das figurinhas dele), num círculo claro
   na cor do perfil, com aro na cor cheia: no seletor "Quem está jogando?",

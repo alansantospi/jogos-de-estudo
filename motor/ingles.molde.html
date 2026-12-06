@@ -1526,9 +1526,16 @@ const sfx={
 function setMudo(v){
   mudo=!!v;
   progress.mudo=mudo;
+  // O som é um ajuste só para todos os jogos e a página inicial.
+  try{ localStorage.setItem("jogos_som_mudo", mudo ? "1" : "0"); }catch(e){}
   saveProgress();
   const b=document.getElementById("btnSom");
   if(b){ b.innerHTML=mudo?SVG_MUDO:SVG_SOM; b.setAttribute("aria-label",mudo?"Ativar som":"Desativar som"); }
+}
+/* O ajuste único, se já existe; senão o que este jogo lembrava (antes
+   cada jogo guardava o seu). */
+function _somMudo(padrao){
+  try{ const v = localStorage.getItem("jogos_som_mudo"); return v === null ? padrao : v === "1"; }catch(e){ return padrao; }
 }
 function alternarSom(){ setMudo(!mudo); if(!mudo) sfx.toque(); }
 
@@ -3088,7 +3095,7 @@ function endGame(){
 /* ---------- Inicializacao ---------- */
 progress=loadProgress();
 practiceMode=progress.practice;
-mudo=!!progress.mudo;setMudo(mudo);
+mudo=_somMudo(!!progress.mudo);setMudo(mudo);
 renderModeToggle();
 renderLives();
 renderStartStats();

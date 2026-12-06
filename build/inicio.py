@@ -10,7 +10,7 @@ sys.path.insert(0, "build")
 import icons, diversao
 
 USADOS = ["livro", "terra", "prensa", "nota", "regua", "letras", "globo", "comida", "lupa", "mais",
-          "controle", "relogio", "pessoa"]
+          "controle", "relogio", "pessoa", "som", "mudo", "tema", "sol", "lua", "expandir", "encolher", "check", "porta", "remendo"]
 # O álbum e o aviso de dias seguidos: os desenhos das figurinhas.
 USADOS += sorted(diversao.icones() - set(USADOS))
 
@@ -63,7 +63,40 @@ def _selos(tokens):
         raise SystemExit("selo de matéria abaixo de 4,5:1 — " + "; ".join(ruins))
 
 _selos(tokens)
-html = html.replace("/*TOKENS*/", tokens + extra + diversao.bicho_css())
+
+def _tema(css):
+    """O tema escolhido vale por cima do sistema, como nos jogos: cada bloco
+    `@media (prefers-color-scheme:dark){…}` vira o mesmo, valendo só sem
+    "claro" escolhido, mais uma cópia que vale com "escuro" escolhido."""
+    def prefixar(corpo, pre):
+        saida, i = [], 0
+        while True:
+            a = corpo.find("{", i)
+            if a < 0: break
+            f = corpo.index("}", a)
+            sels = [x.strip() for x in corpo[i:a].split(",")]
+            # :root ganha o peso do prefixo (vence o claro); o resto fica com o
+            # peso de antes, dentro de :where, para não passar por cima do que
+            # já vencia (o branco dos desenhos nos cartões).
+            sels = [pre + x[5:] if x.startswith(":root") else ":where(" + pre + ") " + x for x in sels if x]
+            saida.append(",".join(sels) + corpo[a:f + 1])
+            i = f + 1
+        return "".join(saida)
+    marca, saida, i = "@media (prefers-color-scheme:dark){", [], 0
+    while True:
+        a = css.find(marca, i)
+        if a < 0:
+            saida.append(css[i:]); break
+        n, j = 1, a + len(marca)
+        while n:
+            n += {"{": 1, "}": -1}.get(css[j], 0); j += 1
+        corpo = css[a + len(marca):j - 1]
+        saida.append(css[i:a] + marca + prefixar(corpo, ':root:not([data-tema="claro"])') + "}"
+                     + prefixar(corpo, ':root[data-tema="escuro"]'))
+        i = j
+    return "".join(saida) + ':root[data-tema="escuro"]{color-scheme:dark}:root[data-tema="claro"]{color-scheme:light}'
+
+html = html.replace("/*TOKENS*/", _tema(tokens + extra) + diversao.bicho_css())
 html = html.replace("/*SPRITE*/", sprite)
 html = html.replace("/*MISSOES*/", "const MISSOES = " + json.dumps(missoes, ensure_ascii=False) + ";")
 # As cores dos jogos criados: as mesmas com que `_montar_jogo.js` os monta.

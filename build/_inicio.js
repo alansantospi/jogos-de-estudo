@@ -165,6 +165,7 @@ function desenhar(){
   chip.classList.toggle("com-rosto", !!p);
   chip.classList.toggle("vazio-perfil", !p);
   chip.title = p ? p.nome : "Escolher aluno";
+  chip.setAttribute("aria-label", p ? p.nome + ": trocar de aluno e conta" : "Escolher aluno e conta");
   document.getElementById("subtitulo").textContent = p ? "Jogando como " + p.nome : "";
   pintarPerfis(); pintarDias(); pintarJogos(); pintarHistorico(); pintarAlbum(); pintarConta();
 }
@@ -839,11 +840,106 @@ async function buscarMeusJogos(){
   }catch(e){}
 }
 
+/* ---------- som, tema e tela cheia ----------
+   Os mesmos três botões dos jogos. O som virou um ajuste só para todos os
+   jogos (antes cada jogo lembrava o seu); o tema já era um só. A tela cheia
+   vale enquanto se está nesta página: o navegador sai dela ao abrir outra. */
+const SOM_CHAVE = "jogos_som_mudo";
+const TEMAS_INICIO = ["sistema", "claro", "escuro"];
+const NOME_TEMA = {sistema: "Automático", claro: "Claro", escuro: "Escuro"};
+function somMudo(){ try{ return localStorage.getItem(SOM_CHAVE) === "1"; }catch(e){ return false; } }
+function alternarSomInicio(){ try{ localStorage.setItem(SOM_CHAVE, somMudo() ? "0" : "1"); }catch(e){} pintarControles(); }
+function temaInicio(){ try{ return localStorage.getItem("tema") || "sistema"; }catch(e){ return "sistema"; } }
+function alternarTemaInicio(){
+  const t = TEMAS_INICIO[(TEMAS_INICIO.indexOf(temaInicio()) + 1) % TEMAS_INICIO.length];
+  try{ localStorage.setItem("tema", t); }catch(e){}
+  if(t === "sistema") delete document.documentElement.dataset.tema; else document.documentElement.dataset.tema = t;
+  pintarControles();
+}
+const _temTelaCheia = () => !!document.documentElement.requestFullscreen;
+function alternarTelaInicio(){
+  try{ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }catch(e){}
+}
+function pintarControles(){
+  const mudo = somMudo(), t = temaInicio(), cheia = !!document.fullscreenElement;
+  const rot = (b, ic, txt) => { if(!b) return; b.innerHTML = _ic(ic); b.setAttribute("aria-label", txt); b.title = txt; };
+  rot(document.getElementById("btnSom"), mudo ? "mudo" : "som", mudo ? "Ligar o som dos jogos" : "Desligar o som dos jogos");
+  rot(document.getElementById("btnTema"), {sistema: "tema", claro: "sol", escuro: "lua"}[t], "Tema: " + NOME_TEMA[t].toLowerCase() + " (trocar)");
+  const tl = document.getElementById("btnTela");
+  if(tl){ tl.hidden = !_temTelaCheia(); rot(tl, cheia ? "encolher" : "expandir", cheia ? "Sair da tela cheia" : "Tela cheia"); }
+  const m = document.getElementById("menuAluno");
+  if(m && !m.hidden){
+    const k = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.k;
+    pintarMenuAluno();
+    if(k){ const e = m.querySelector('[data-k="' + k + '"]'); if(e) e.focus(); }
+  }
+}
+document.addEventListener("fullscreenchange", pintarControles);
+
+/* ---------- o menu do aluno ----------
+   Tocar no rosto abre perfis e conta juntos, como num streaming: trocar de
+   aluno é um toque, sem sair da página. No celular sobe de baixo, como uma
+   gaveta. "Gerenciar alunos" é a tela de antes (renomear, remover, lixeira). */
+function pintarMenuAluno(){
+  const m = document.getElementById("menuAluno"), atual = perfilAtual(), l = lerPerfis();
+  const mudo = somMudo(), t = temaInicio(), cheia = !!document.fullscreenElement;
+  const chave = (k, rot, on, fn) => '<button type="button" class="menu-chave" data-k="' + k + '" role="switch" aria-checked="' + on + '" onclick="' + fn + '">'
+    + "<span>" + rot + '</span><span class="interruptor" aria-hidden="true"></span></button>';
+  const eu = p => atual && atual.id === p.id;
+  m.innerHTML = '<div class="menu-col"><h3>Quem está jogando</h3>'
+    + (l.length ? '<ul class="menu-perfis">' + l.map(p =>
+        '<li><button type="button" class="menu-perfil"' + (eu(p) ? ' aria-current="true"' : "") + ' onclick="escolherNoMenu(\'' + p.id + '\')">'
+        + '<span class="rosto-mini com-rosto" style="--cor-perfil:var(' + p.cor + ')">' + rostoDoPerfil(p, "rostoMenu-" + p.id) + "</span>"
+        + '<span class="menu-nome">' + esc(p.nome) + "</span>" + (eu(p) ? _ic("check") : "") + "</button></li>").join("") + "</ul>"
+      : '<p class="menu-vazio">Nenhum aluno ainda.</p>')
+    + '<button type="button" class="menu-link" onclick="irDoMenu(\'perfis\', true)">' + _ic("mais") + "Adicionar aluno</button>"
+    + (l.length ? '<button type="button" class="menu-link" onclick="irDoMenu(\'perfis\')">' + _ic("pessoa") + "Gerenciar alunos</button>" : "")
+    + '</div><div class="menu-col"><h3>Sua conta</h3>'
+    + '<button type="button" class="menu-link" onclick="irDoMenu(\'conta\')">' + _ic("pessoa") + "Conta e login</button>"
+    + '<div class="menu-ajustes">' + chave("som", "Som dos jogos", !mudo, "alternarSomInicio()")
+    + '<button type="button" class="menu-chave" data-k="tema" onclick="alternarTemaInicio()"><span>Tema</span><span class="menu-valor">' + NOME_TEMA[t] + "</span></button>"
+    + (_temTelaCheia() ? chave("tela", "Tela cheia", cheia, "alternarTelaInicio()") : "") + "</div>"
+    + '<a class="menu-link" href="recuperar.html">' + _ic("remendo") + "Recuperar progresso</a>"
+    + (typeof _sessao !== "undefined" && _sessao ? '<button type="button" class="menu-link" onclick="fecharMenuAluno();sairConta()">' + _ic("porta") + "Sair da conta</button>" : "")
+    + "</div>";
+}
+function abrirMenuAluno(){
+  const m = document.getElementById("menuAluno"), chip = document.getElementById("chipPerfil");
+  fecharPrevia();
+  pintarMenuAluno();
+  m.hidden = false; chip.setAttribute("aria-expanded", "true");
+  document.body.classList.add("menu-aberto");
+  const primeiro = m.querySelector('[aria-current="true"]') || m.querySelector("button,a");
+  if(primeiro) primeiro.focus({preventScroll: true});
+}
+function fecharMenuAluno(voltar){
+  const m = document.getElementById("menuAluno"); if(!m || m.hidden) return;
+  m.hidden = true;
+  document.getElementById("chipPerfil").setAttribute("aria-expanded", "false");
+  document.body.classList.remove("menu-aberto");
+  if(voltar) document.getElementById("chipPerfil").focus();
+}
+function alternarMenuAluno(){ document.getElementById("menuAluno").hidden ? abrirMenuAluno() : fecharMenuAluno(); }
+function escolherNoMenu(id){ fecharMenuAluno(true); trocarPerfil(id); }
+function irDoMenu(v, novo){
+  fecharMenuAluno(); ir(v);
+  if(novo) setTimeout(() => { const c = document.getElementById("novoNome"); if(c) c.focus(); }, 50);
+}
+document.addEventListener("keydown", e => { if(e.key === "Escape") fecharMenuAluno(true); });
+document.addEventListener("click", e => {
+  // O menu se redesenha ao ligar uma chave: o botão clicado já saiu da página.
+  if(!e.target.isConnected || e.target.closest(".ancora-aluno")) return;
+  fecharMenuAluno();
+});
+
+/* No computador o topo fica preso ao rolar, e ganha fundo translúcido. */
+addEventListener("scroll", () => document.body.classList.toggle("rolou", scrollY > 8), {passive: true});
+
 /* ---------- navegação por aba ---------- */
 const _ehVer = v => /^(ver|materia)\//.test(v);
 function ir(v){
   location.hash = v;
-  fecharPrevia();
+  fecharPrevia(); fecharMenuAluno();
   const ver = _ehVer(v), vista = ver ? "ver" : v;
   _vendo = null;
   if(ver) pintarVer(v);
@@ -855,6 +951,7 @@ function ir(v){
 addEventListener("hashchange", () => ir((location.hash || "#jogos").slice(1)));
 addEventListener("DOMContentLoaded", () => {
   desenhar();
+  pintarControles();
   const v = (typeof _VOLTA !== "undefined" && _VOLTA) ? "conta"
           : (location.hash || "#jogos").slice(1);
   ir(document.getElementById("v-" + v) || _ehVer(v) ? v : "jogos");
