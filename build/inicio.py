@@ -10,7 +10,7 @@ sys.path.insert(0, "build")
 import icons, diversao, tema_css
 
 USADOS = ["livro", "terra", "prensa", "nota", "regua", "letras", "globo", "comida", "lupa", "mais",
-          "controle", "relogio", "pessoa", "som", "mudo", "tema", "sol", "lua", "expandir", "encolher", "check", "porta", "remendo"]
+          "controle", "relogio", "pessoa", "som", "mudo", "tema", "sol", "lua", "expandir", "encolher", "check", "porta", "remendo", "carta"]
 # O álbum e o aviso de dias seguidos: os desenhos das figurinhas.
 USADOS += sorted(diversao.icones() - set(USADOS))
 
