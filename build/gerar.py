@@ -40,7 +40,9 @@ if not cores:
     raise SystemExit("build/_montar_jogo.js: não achei o bloco /*CORES>*/ ... /*<CORES*/")
 if "/*%CORES%*/" not in html:
     raise SystemExit("build/gerar/: falta a fenda /*%CORES%*/")
-html = html.replace("/*%CORES%*/", cores.group(0) + "\n" + diversao.tempo_js())
+# A data da prova: o mesmo guardado que a página inicial lê (`_provas.js`).
+provas = io.open(os.path.join(RAIZ, "build", "_provas.js"), encoding="utf-8").read()
+html = html.replace("/*%CORES%*/", cores.group(0) + "\n" + diversao.tempo_js() + provas)
 
 # O jogo montado a partir da revisão é o mesmo que a fila monta no servidor.
 esteira = io.open(os.path.join(RAIZ, "supabase", "functions", "_esteira", "conteudo.js"), encoding="utf-8").read()

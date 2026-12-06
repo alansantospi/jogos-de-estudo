@@ -34,6 +34,7 @@ tokens = io.open("build/_inicio_tokens.css", encoding="utf-8").read()
 extra = io.open("build/_inicio_extra.css", encoding="utf-8").read()
 js = io.open("build/_inicio.js", encoding="utf-8").read()
 conta = io.open("build/_conta.js", encoding="utf-8").read()
+provas = io.open("build/_provas.js", encoding="utf-8").read()
 missoes = json.load(io.open("build/missoes.json", encoding="utf-8"))
 
 for n in USADOS:
@@ -70,7 +71,7 @@ montar = io.open("build/_montar_jogo.js", encoding="utf-8").read()
 cores = re.search(r"/\*CORES>\*/.*?/\*<CORES\*/", montar, re.S)
 if not cores:
     raise SystemExit("build/_montar_jogo.js: não achei o bloco /*CORES>*/ ... /*<CORES*/")
-html = html.replace("/*JS*/", cores.group(0) + "\n" + diversao.conquistas_js() + diversao.tempo_js() + diversao.bicho_js() + js + conta)
+html = html.replace("/*JS*/", cores.group(0) + "\n" + diversao.conquistas_js() + diversao.tempo_js() + diversao.bicho_js() + provas + js + conta)
 
 io.open("index.html", "w", encoding="utf-8").write(html)
 print("  %-24s perfis, historico e conta (%d KB)" % ("index", len(html) // 1024))

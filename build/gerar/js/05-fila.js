@@ -155,6 +155,7 @@ function pintarCriando(){
   caixa.replaceChildren(...[
     e.jogoId ? el("a", {class: "botao primario grande jogar", href: "jogar.html?id=" + encodeURIComponent(e.jogoId)}, "Jogar")
       : el("p", {class: "nota"}, e.filaErro || "Nenhuma questão passou sem aviso. Revise para montar o jogo."),
+    e.jogoId ? linhaDaProva(e.jogoId) : null,
     el("div", {class: "acoes"}, compartilhar,
       el("button", {class: "botao " + (e.jogoId ? "secundario" : "primario"), type: "button", onclick: () => irPara(3)},
         comAviso ? "Revisar · " + comAviso + " com aviso" : "Revisar"),
@@ -166,6 +167,22 @@ function pintarCriando(){
       nMissoes ? plural(nMissoes, "missão não veio", "missões não vieram") + "." : "A lição de " + plural(naoVieram.length, "missão", "missões") + " não veio.",
       el("button", {class: "botao secundario", type: "button", onclick: tentarFaltas}, "Tentar de novo")) : null]
     .filter(Boolean));
+}
+
+/* A data da prova, no pronto: o jogo já tem id, e a página inicial passa a
+   sugerir revisar este jogo quando a prova estiver a uma semana. Guardada no
+   aparelho, para o aluno de agora (`_provas.js`). */
+function linhaDaProva(id){
+  const j = chaveDoCriado(id);
+  const campo = el("input", {type: "date", id: "dataProva", min: hojeIso(), value: lerProvas()[j] || null});
+  const ok = el("span", {class: "prova-ok", role: "status", "aria-live": "polite"});
+  campo.addEventListener("change", () => {
+    const v = /^\d{4}-\d{2}-\d{2}$/.test(campo.value) && diasAte(campo.value) >= 0 ? campo.value : null;
+    marcarProva(j, v);
+    ok.textContent = v ? "Prova " + quandoProva(v) + ". O jogo aparece em destaque na semana da prova." : "";
+  });
+  return el("div", {class: "data-prova"},
+    el("label", {for: "dataProva"}, "É para a prova de quando?"), campo, ok);
 }
 
 async function tentarFaltas(){

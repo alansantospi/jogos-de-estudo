@@ -249,15 +249,39 @@ function escolherBicho(id){ guardarBicho(id); pintarBichos(figurinhasDe(historic
 
 function pintarJogos(){
   /* Selo por matéria: quantas missões já foram concluídas. */
+  /* A barra na base do cartão, de ponta a ponta, como num streaming: só
+     para o que já começou. O texto fica para quem ouve a tela. */
+  const provas = lerProvas();
   document.querySelectorAll(".mini").forEach(e => {
-    const g = e.dataset.jogo, pr = progressoDe(g);
-    const feitas = Object.values(pr.missions || {}).filter(m => m.concluidas).length;
-    const total = Object.keys(MISSOES[g] || {}).length;
-    e.textContent = feitas ? feitas + " de " + total + " missões" : "";
+    const g = e.dataset.jogo, ms = progressoDe(g).missions || {};
+    const lista = Object.keys(MISSOES[g] || {}).filter(m => !_ATALHO(m));
+    const feitas = lista.filter(m => ms[m] && ms[m].concluidas).length;
+    const comecou = feitas || lista.some(m => ms[m] && ms[m].iniciada);
+    e.innerHTML = comecou ? '<span class="so-leitor">' + feitas + " de " + lista.length + " missões</span>" : "";
+    e.style.setProperty("--p", Math.max(feitas / (lista.length || 1) * 100, 4) + "%");
+    porSelo(e.closest("a.jogo"), seloDoJogo(g, provas, feitas, lista.length));
   });
 
   pintarFileiras();
   pintarAgora();
+}
+
+/* ---------- selo no canto do cartão ----------
+   No máximo um, para não poluir: a prova marcada; o jogo a uma missão do
+   fim; o jogo criado que ainda não foi aberto. */
+function seloDoJogo(j, provas, feitas, total, novo){
+  if(provas[j]) return {cls: "prova", txt: "Prova " + quandoProva(provas[j])};
+  if(total > 1 && feitas === total - 1) return {cls: "quase", txt: "Falta 1 missão"};
+  if(novo) return {cls: "novo", txt: "Novo"};
+  return null;
+}
+function porSelo(a, selo){
+  if(!a) return;
+  const velho = a.querySelector(".selo"); if(velho) velho.remove();
+  if(!selo) return;
+  const s = document.createElement("span");
+  s.className = "selo " + selo.cls; s.textContent = selo.txt;
+  a.querySelector(".marca").after(s);
 }
 
 /* ---------- fileiras, como num streaming ----------
@@ -313,8 +337,22 @@ function _setas(sec){
    misturado. Quem nunca jogou não vê cartão: escolhe pela lista. */
 const _ATALHO = m => m === "all" || m === "review";
 const _estrelas = acc => acc >= 90 ? 3 : acc >= 70 ? 2 : 1;
-const _idHist = id => "g_" + String(id).replace(/[^a-z0-9]/gi, "").slice(0, 12).toLowerCase();
+const _idHist = chaveDoCriado;
+/* A prova mais perto, até uma semana: [jogo, data] ou null. Jogo que não se
+   acha mais (apagado, de outra conta) não conta. */
+function provaPerto(){
+  return Object.entries(lerProvas()).filter(([j, d]) => jogoDe(j) && diasAte(d) <= 7)
+    .sort((a, b) => a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0)[0] || null;
+}
 function sugestaoAgora(){
+  /* Prova chegando passa na frente de tudo: o cartão leva àquele jogo. */
+  const pv = provaPerto();
+  if(pv){
+    const [j, d] = pv, g = jogoDe(j);
+    if(!PAGINA[j]) return {acao: "Revisar " + g.materia, jogo: "Feito com o seu material", href: g.pagina, prova: d,
+                           gerado: (ler(CRIADOS) || []).find(c => _idHist(c.id) === j)};
+    return {..._passoNoJogo(j), prova: d};
+  }
   if(emCriacao && !contaSemSessao)
     return {acao: "Seu jogo está ficando pronto", jogo: emCriacao.titulo || "Jogo novo",
             href: "gerar.html#criando", gerado: emCriacao, criando: true};
@@ -332,6 +370,11 @@ function sugestaoAgora(){
   const g = jogoDe(j);
   if(!PAGINA[j]) return {acao: "Jogar de novo: " + g.materia, jogo: "Feito com o seu material", href: g.pagina,
                          gerado: (ler(CRIADOS) || []).find(c => _idHist(c.id) === j)};
+  return _passoNoJogo(j);
+}
+/* O próximo passo dentro de um jogo pronto. */
+function _passoNoJogo(j){
+  const g = jogoDe(j);
   const ms = Object.keys(MISSOES[j] || {}).filter(m => !_ATALHO(m));
   const st = progressoDe(j).missions || {};
   const nome = m => MISSOES[j][m] || m;
@@ -368,7 +411,9 @@ function tambemComecou(evitar){
 function pintarAgora(){
   const c = document.getElementById("agora"); if(!c) return;
   const s = sugestaoAgora();
-  if(!s){ c.innerHTML = ""; return; }
+  const linha = linhaDasProvas();
+  // Quem nunca jogou e não marcou prova fica só com a lista (e a saudação).
+  if(!s){ c.innerHTML = Object.keys(lerProvas()).length ? linha : ""; return; }
   const outras = tambemComecou(s.href);
   const sd = _saudacao();
   const nomeJogo = j => { const a = document.querySelector('.grade a.jogo[href="' + PAGINA[j] + '"] .nome');
@@ -391,10 +436,57 @@ function pintarAgora(){
     + '<span class="agora-bicho" aria-hidden="true">' + bichoSvg("mascoteAgora", bichoEscolhido(sd.n), nivelDoMascote(sd.n), "feliz") + "</span>"
     + '<span class="agora-fala">' + esc(sd.fala) + "</span>"
     + '<svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><use href="' + ic + '"/></svg>'
-    + '<span class="agora-txt"><b>' + esc(s.acao) + "</b>"
+    + '<span class="agora-txt">'
+    + (s.prova ? '<span class="agora-prova">Prova ' + quandoProva(s.prova) + " · " + faltamDias(s.prova) + "</span>" : "")
+    + "<b>" + esc(s.acao) + "</b>"
     + "<span>" + esc(jogo) + (s.motivo ? " · " + esc(s.motivo) : "") + "</span></span>"
-    + '<span class="agora-ir">' + (s.criando ? "Ver" : "Jogar") + " →</span></a></li></ul>" + tambem;
+    + '<span class="agora-ir">' + (s.criando ? "Ver" : "Jogar") + " →</span></a></li></ul>" + tambem + linha;
 }
+
+/* ---------- marcar a prova ----------
+   A linha embaixo do cartão mostra as provas marcadas e abre a janela de
+   marcar. Ela também se marca ao criar o jogo (gerar.html). */
+function _nomeDoJogo(j){
+  if(PAGINA[j]){ const a = document.querySelector('a.jogo[href="' + PAGINA[j] + '"] .nome'); return a ? a.textContent : MATERIA[j]; }
+  const g = jogoDe(j); return g ? g.materia : "";
+}
+function linhaDasProvas(){
+  const l = Object.entries(lerProvas()).filter(([j]) => jogoDe(j)).sort((a, b) => a[1] < b[1] ? -1 : 1);
+  if(!l.length) return '<p class="provas"><button type="button" class="link" onclick="abrirProvas()">Tem prova chegando? Marque a data</button></p>';
+  return '<p class="provas">Prova: ' + l.map(([j, d]) => '<span class="junto"><b>' + esc(_nomeDoJogo(j)) + "</b> " + quandoProva(d) + "</span>").join(" · ")
+    + ' <button type="button" class="link" onclick="abrirProvas()">Mudar</button></p>';
+}
+function _jogosParaProva(){
+  const prontos = Object.keys(PAGINA).map(j => [j, _nomeDoJogo(j)]);
+  const criados = contaSemSessao ? [] : (ler(CRIADOS) || []).map(c => [_idHist(c.id), c.titulo || c.materia || "Meu jogo"]);
+  return [...criados, ...prontos.sort((a, b) => a[1].localeCompare(b[1], "pt-BR"))];
+}
+function pintarListaProvas(){
+  const l = Object.entries(lerProvas()).filter(([j]) => jogoDe(j)).sort((a, b) => a[1] < b[1] ? -1 : 1);
+  document.getElementById("listaProvas").innerHTML = l.map(([j, d]) =>
+    "<li><span><b>" + esc(_nomeDoJogo(j)) + "</b> " + quandoProva(d) + " · " + faltamDias(d).toLowerCase() + "</span>"
+    + '<button type="button" class="fantasma" onclick="tirarProva(\'' + j + '\')" aria-label="Tirar a prova de '
+    + esc(_nomeDoJogo(j)) + '">Tirar</button></li>').join("");
+  const sel = document.getElementById("provaJogo");
+  sel.innerHTML = _jogosParaProva().map(([j, n]) => '<option value="' + esc(j) + '">' + esc(n) + "</option>").join("");
+  const d = document.getElementById("provaData");
+  d.min = hojeIso();
+}
+function abrirProvas(){
+  pintarListaProvas();
+  document.getElementById("provaRecado").textContent = "";
+  document.getElementById("dlgProvas").showModal();
+}
+function _depoisDaProva(){ pintarListaProvas(); pintarJogos(); pintarMeusJogos(); }
+function salvarProva(){
+  const j = document.getElementById("provaJogo").value, d = document.getElementById("provaData");
+  const r = document.getElementById("provaRecado");
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d.value) || diasAte(d.value) < 0){ r.textContent = "Escolha um dia de hoje em diante."; return d.focus(); }
+  marcarProva(j, d.value); d.value = "";
+  r.textContent = "Marcada.";
+  _depoisDaProva();
+}
+function tirarProva(j){ marcarProva(j, null); _depoisDaProva(); }
 
 function pintarHistorico(){
   /* Duas fontes, com papéis diferentes:
@@ -516,6 +608,7 @@ let emCriacao = null, vigiaCriacao = null;
 
 function pintarMeusJogos(){
   const l = ler(CRIADOS) || [];
+  const provas = lerProvas(), jogados = new Set(historico().map(x => x.j));
   const s = document.getElementById("meusJogos");
   const c = contaSemSessao ? null : emCriacao;
   s.hidden = !l.length && !c;
@@ -535,6 +628,8 @@ function pintarMeusJogos(){
     '<li class="gerado" style="--cor-jogo:' + CORES_JOGO[corDoJogo(j)].valor + '">'
     + '<a class="jogo" href="jogar.html?id=' + encodeURIComponent(j.id) + '">'
     + '<svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-livro"/></svg>'
+    + (selo => selo ? '<span class="selo ' + selo.cls + '">' + esc(selo.txt) + "</span>" : "")(
+        seloDoJogo(_idHist(j.id), provas, 0, 0, !jogados.has(_idHist(j.id))))
     + '<span class="materia">' + esc(j.materia) + '</span>'
     + '<span><span class="nome">' + esc(j.titulo) + '</span>'
     + '<span class="desc">Criado ' + haQuanto(j.criado).replace("agora há pouco", "há pouco") + '.</span></span></a></li>').join("");

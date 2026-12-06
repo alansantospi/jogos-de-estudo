@@ -147,6 +147,19 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
 - **Cartões de jogo com cara de figurinha** na página inicial: a arte é a
   cor da matéria (sólida nos dois temas, `--<matéria>-s`) com os raios das
   figurinhas e o desenho grande em branco; em pé, nas fileiras.
+- **Data da prova.** Cada jogo pode ter uma data de prova, guardada no
+  aparelho por aluno (`_provas.js`, chave `jogos_provas_v1:<aluno>`; o jogo é
+  a mesma chave do histórico). Com a prova a 7 dias ou menos, ela passa na
+  frente de tudo no cartão **Agora**, com o selo "Prova sexta · Faltam 2
+  dias" e o próximo passo naquele jogo. Embaixo do cartão, a linha "Prova: …
+  Mudar" abre a janela de marcar e tirar; sem provas, "Tem prova chegando?
+  Marque a data". Também se marca na tela de jogo pronto da criação ("É
+  para a prova de quando?"). A prova que já passou some sozinha.
+- **Selo no canto da arte**, como num streaming, no máximo um por cartão:
+  "Prova sexta" (escuro) > "Falta 1 missão" > "Novo" (jogo criado ainda não
+  aberto). "Criado por você" ficou de fora: a fileira Meus jogos já diz.
+  **Barra de progresso** na base do cartão, de ponta a ponta, só para o que
+  já começou; o "2 de 5 missões" fica em texto só para leitor de tela.
 - **Próximo passo** no fim: o botão principal sugere uma coisa só (tentar
   de novo, buscar as 3 estrelas, a próxima missão sem 90% ou a próxima
   trilha); escolher outra missão fica como secundário. `proximoPasso`, com

@@ -388,6 +388,19 @@ if (!jogarPronto || !/jogar\.html\?id=jogo-srv$/.test(jogarPronto.getAttribute("
 if ($("prontaNome").textContent !== "Jogo grande" || $("prontaMateria").textContent !== "Geografia")
   falhas.push("a capa pronta: " + $("prontaNome").textContent + " / " + $("prontaMateria").textContent);
 if (!/1 missão não veio/.test($("andamento").innerText)) falhas.push("pronto, não diz o que não veio: " + $("andamento").innerText);
+/* A data da prova no pronto: guardada para o jogo salvo, com a chave que a
+   página inicial lê. */
+{
+  const campo = $("dataProva");
+  if (!campo) falhas.push("pronto, não pergunta a data da prova");
+  else {
+    const d = hojeIso(new Date(Date.now() + 3 * 864e5));
+    campo.value = d; campo.dispatchEvent(new Event("change"));
+    if (lerProvas()[chaveDoCriado("jogo-srv")] !== d) falhas.push("a data da prova não ficou guardada: " + JSON.stringify(lerProvas()));
+    campo.value = ""; campo.dispatchEvent(new Event("change"));
+    if (Object.keys(lerProvas()).length) falhas.push("apagar a data não tirou a prova");
+  }
+}
 {
   const ligados = [];
   const antesLink = window.mudarLinkConta;
