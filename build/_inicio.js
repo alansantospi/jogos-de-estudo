@@ -305,6 +305,14 @@ function pintarFileiras(){
     .sort((a, b) => (quando[jogoDe_(b)] || 0) - (quando[jogoDe_(a)] || 0));
   const nao = _ordemEscola.filter(li => !jogou(jogoDe_(li)));
   cont.replaceChildren(...ja); com.replaceChildren(...nao);
+  /* Em Continuar, o cartão diz o próximo passo naquele jogo. */
+  _ordemEscola.forEach(li => {
+    const velho = li.querySelector(".prox"); if(velho) velho.remove();
+    if(!ja.includes(li)) return;
+    const p = document.createElement("span");
+    p.className = "prox"; p.textContent = _passoNoJogo(jogoDe_(li)).acao;
+    li.querySelector(".nome").after(p);
+  });
   document.getElementById("secContinuar").hidden = !ja.length;
   document.getElementById("secComecar").hidden = !nao.length;
   limitar(document.getElementById("secContinuar"), "continuar");
@@ -426,6 +434,61 @@ function _setas(sec){
   requestAnimationFrame(atualizar);
 }
 
+/* ---------- prévia ao passar o mouse (só no computador) ----------
+   O cartão da fileira é curto: arte, matéria e nome. Parado em cima dele,
+   abre por cima uma prévia maior, como num streaming: a descrição, o
+   andamento, o próximo passo e Jogar. No toque não existe "passar por cima":
+   o cartão leva direto ao jogo, e a descrição está na página da matéria. */
+const _comMouse = () => matchMedia("(hover:hover) and (pointer:fine)").matches;
+let _previaTimer = null, _previa = null;
+function fecharPrevia(){ clearTimeout(_previaTimer); if(_previa){ _previa.remove(); _previa = null; } }
+function abrirPrevia(a){
+  fecharPrevia();
+  const r = a.getBoundingClientRect(); if(!r.width) return;
+  const css = getComputedStyle(a), mini = a.querySelector(".mini[data-jogo]"), j = mini && mini.dataset.jogo;
+  let href = a.getAttribute("href"), passo = "", prog = "";
+  if(j){
+    const ms = progressoDe(j).missions || {}, lista = Object.keys(MISSOES[j] || {}).filter(m => !_ATALHO(m));
+    const feitas = lista.filter(m => ms[m] && ms[m].concluidas).length;
+    const p = _passoNoJogo(j); passo = p.acao; href = p.href;
+    prog = '<span class="previa-prog"><span class="agora-barra" style="--p:' + Math.round(feitas / (lista.length || 1) * 100) + '%"></span>'
+      + (feitas ? feitas + " de " + lista.length + " missões" : lista.length + " missões") + "</span>";
+  }
+  const txt = sel => { const e = a.querySelector(sel); return e ? esc(e.textContent) : ""; };
+  const v = document.createElement("a");
+  v.className = "previa"; v.href = href; v.tabIndex = -1; v.setAttribute("aria-hidden", "true");
+  v.style.cssText = "--sol:" + css.getPropertyValue("--sol") + ";--cor:" + css.getPropertyValue("--cor");
+  v.innerHTML = '<span class="previa-arte">' + a.querySelector(".marca").outerHTML + (a.querySelector(".selo") ? a.querySelector(".selo").outerHTML : "") + "</span>"
+    + '<span class="materia">' + txt(".materia") + "</span>"
+    + '<span class="nome">' + txt(".nome") + "</span>"
+    + (txt(".desc") ? '<span class="desc">' + txt(".desc") + "</span>" : "") + prog
+    + '<span class="previa-pe">' + (passo ? '<span class="previa-passo">' + esc(passo) + "</span>" : "<span></span>")
+    + '<span class="agora-ir">Jogar →</span></span>';
+  const w = Math.max(r.width * 1.35, 16 * 18);
+  v.style.width = w + "px";
+  v.style.left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8) + "px";
+  v.style.top = Math.max(8, r.top - 16) + "px";
+  document.body.append(v);
+  const h = v.offsetHeight;
+  if(r.top - 16 + h > innerHeight - 8) v.style.top = Math.max(8, innerHeight - h - 8) + "px";
+  v.addEventListener("mouseleave", fecharPrevia);
+  _previa = v;
+}
+document.addEventListener("mouseover", e => {
+  if(!_comMouse()) return;
+  const a = e.target.closest && e.target.closest(".grade.fila a.jogo:not(.cartao-materia)");
+  if(!a || a.contains(e.relatedTarget)) return;
+  clearTimeout(_previaTimer);
+  _previaTimer = setTimeout(() => abrirPrevia(a), 380);
+});
+document.addEventListener("mouseout", e => {
+  const a = e.target.closest && e.target.closest(".grade.fila a.jogo");
+  if(!a || a.contains(e.relatedTarget) || (_previa && _previa.contains(e.relatedTarget))) return;
+  fecharPrevia();
+});
+addEventListener("scroll", fecharPrevia, {capture: true, passive: true});
+addEventListener("resize", fecharPrevia);
+
 /* ---------- agora: o próximo passo, um só ----------
    A página inicial era uma lista de jogos; a pergunta de quem abre é "o que
    eu faço agora?". O cartão responde com uma coisa só, olhando para onde
@@ -524,6 +587,14 @@ function pintarAgora(){
   const cartao = s.j && document.querySelector('.grade a.jogo[href="' + PAGINA[s.j] + '"]');
   const jogo = cartao ? cartao.querySelector(".nome").textContent : s.jogo;
   const li = cartao ? cartao.parentElement.className : "gerado";
+  // O andamento do jogo, no destaque: só para os prontos, que guardam as missões.
+  let prog = "";
+  if(s.j && PAGINA[s.j]){
+    const ms = progressoDe(s.j).missions || {}, lista = Object.keys(MISSOES[s.j] || {}).filter(m => !_ATALHO(m));
+    const feitas = lista.filter(m => ms[m] && ms[m].concluidas).length;
+    if(feitas) prog = '<span class="agora-prog"><span class="agora-barra" style="--p:' + Math.round(feitas / lista.length * 100) + '%"></span>'
+      + feitas + " de " + lista.length + " missões</span>";
+  }
   const ic = cartao ? cartao.querySelector(".marca use").getAttribute("href") : "#i-livro";
   const cor = s.gerado && typeof CORES_JOGO !== "undefined" && typeof corDoJogo === "function"
     ? ' style="--cor-jogo:' + CORES_JOGO[corDoJogo(s.gerado)].valor + '"' : "";
@@ -537,7 +608,7 @@ function pintarAgora(){
     + '<span class="agora-txt">'
     + (s.prova ? '<span class="agora-prova">Prova ' + quandoProva(s.prova) + " · " + faltamDias(s.prova) + "</span>" : "")
     + "<b>" + esc(s.acao) + "</b>"
-    + "<span>" + esc(jogo) + (s.motivo ? " · " + esc(s.motivo) : "") + "</span></span>"
+    + "<span>" + esc(jogo) + (s.motivo ? " · " + esc(s.motivo) : "") + "</span>" + prog + "</span>"
     + '<span class="agora-ir">' + (s.criando ? "Ver" : "Jogar") + " →</span></a></li></ul>" + tambem + linha;
 }
 
@@ -768,6 +839,7 @@ async function buscarMeusJogos(){
 const _ehVer = v => /^(ver|materia)\//.test(v);
 function ir(v){
   location.hash = v;
+  fecharPrevia();
   const ver = _ehVer(v), vista = ver ? "ver" : v;
   _vendo = null;
   if(ver) pintarVer(v);

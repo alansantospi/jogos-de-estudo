@@ -279,7 +279,6 @@ html,body{overflow-x:clip}           /* a fileira sangra até a borda da janela 
 @media (max-width:34rem){:root{--pad:var(--s-3)}}
 @media (min-width:64rem){:root{--max:74rem}}
 .grade.fila{--gut:calc(max(0px, (100vw - var(--max)) / 2) + var(--pad))}
-.agora-bicho,.agora-fala{display:none}
 
 /* Cartões das fileiras mais baixos: a arte e o nome reconhecem o jogo. */
 .grade.fila a.jogo .desc{-webkit-line-clamp:2}
@@ -297,25 +296,11 @@ html,body{overflow-x:clip}           /* a fileira sangra até a borda da janela 
   .wrap{max-width:var(--max)}
   /* Fora dos jogos, as telas são de ler: ficam na largura de antes. */
   .vista:not(#v-jogos):not(#v-album):not(#v-ver){max-width:52rem}
-  /* O bichinho ao lado do cartão "Agora", não numa linha própria. */
-  #v-jogos:not([hidden]){display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:var(--s-5);align-items:start}
-  #v-jogos > *{grid-column:1 / -1}
-  #v-jogos > #agora{grid-column:1;grid-row:1}
-  #v-jogos > #saudacao{grid-column:2;grid-row:1;align-self:center}
-  #v-jogos:has(#agora:empty) > #saudacao{grid-column:1 / -1}
-  #v-jogos:not(:has(#agora:empty)) .saudacao{margin:0}
 }
 @media (max-width:40rem){
   h1{font-size:1.625rem}
   header{margin-bottom:var(--s-4)}
-  /* O bichinho entra no cartão: espia pelo canto e a fala vira a 1ª linha. */
-  #v-jogos:has(a.agora) #saudacao{display:none}
   .agora-lista{margin-top:var(--s-5)}
-  a.agora{position:relative;grid-template-areas:"fala fala" "arte txt" "arte ir"}
-  .agora-fala{display:block;grid-area:fala;padding-right:4rem;font-family:var(--display);font-weight:600;
-    font-size:.9375rem;line-height:1.3}
-  .agora-bicho{display:block;position:absolute;top:-1.6rem;right:var(--s-3);width:3.5rem;height:3.5rem}
-  .agora-bicho .mascote{width:100%;height:100%}
   .grade.fila a.jogo .desc{display:none}
   .secao-fila{margin-bottom:var(--s-4)}
 }
@@ -366,8 +351,6 @@ a.jogo{position:relative}
 .ver-todos a:hover{border-color:var(--texto)}
 .ver-todos a:focus-visible{outline:3px solid var(--texto);outline-offset:3px}
 li.outras a{--sol:oklch(50% 0.03 265);--cor:oklch(50% 0.03 265)}
-.cartao-materia{grid-template-rows:auto auto 1fr}
-.cartao-materia .nome{font-size:1.375rem}
 .conta-materia{font-size:.875rem;font-weight:700;color:var(--texto-2)}
 .voltar{display:inline-flex;align-items:center;min-height:2.75rem;color:var(--texto-2);font-weight:700;text-decoration:none}
 .voltar:hover{color:var(--texto)}
@@ -377,17 +360,133 @@ li.outras a{--sol:oklch(50% 0.03 265);--cor:oklch(50% 0.03 265)}
 .grade-ver a.jogo .desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 @media (max-width:40rem){
   .grade-ver{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .grade-ver a.jogo .desc{display:none}
+  .grade-ver a.jogo .desc{font-size:.8125rem}
   #v-ver h2{font-size:1.625rem}
 }
 /* A matéria é um grupo: cartas atrás, uma com 2 jogos, duas com 3 ou mais. */
-a.jogo.cartao-materia{overflow:visible}
 .cartao-materia .mini{display:block;overflow:hidden;border-radius:0 0 calc(var(--r-g) - 2px) calc(var(--r-g) - 2px)}
-a.jogo.pilha,a.jogo.pilha:active{box-shadow:0 var(--labio) 0 var(--risco),5px -5px 0 -2px var(--carta),5px -5px 0 0 var(--risco)}
-a.jogo.pilha:hover{box-shadow:0 calc(var(--labio) + 3px) 0 color-mix(in oklch,var(--cor) 45%,var(--carta)),5px -5px 0 -2px var(--carta),5px -5px 0 0 var(--cor)}
-a.jogo.pilha.pilha-2,a.jogo.pilha.pilha-2:active{box-shadow:0 var(--labio) 0 var(--risco),5px -5px 0 -2px var(--carta),5px -5px 0 0 var(--risco),
-  10px -10px 0 -2px var(--carta),10px -10px 0 0 color-mix(in oklch,var(--risco) 60%,transparent)}
-a.jogo.pilha.pilha-2:hover{box-shadow:0 calc(var(--labio) + 3px) 0 color-mix(in oklch,var(--cor) 45%,var(--carta)),
-  5px -5px 0 -2px var(--carta),5px -5px 0 0 var(--cor),10px -10px 0 -2px var(--carta),10px -10px 0 0 color-mix(in oklch,var(--cor) 50%,transparent)}
 .grade.fila:has(.cartao-materia){padding-top:calc(var(--s-2) + 10px);padding-right:calc(var(--gut) + 10px)}
 .grade.fila:has(.cartao-materia) > li{margin-right:10px}
+
+/* ================= premium =================
+   Cada fileira com um formato, como num streaming: Continuar deitado, com a
+   arte inteira e o próximo passo; Matérias em blocos de cor; Para começar
+   em pé. Em cima, o cartão "Agora" vira o destaque, com o bichinho dentro. */
+
+/* ---------- o destaque ---------- */
+#v-jogos:has(a.agora) #saudacao{display:none}
+a.agora{position:relative;grid-template-columns:auto 1fr;grid-template-areas:"fala fala" "arte txt" "arte ir"}
+.agora-fala{display:block;grid-area:fala;padding-right:4rem;font-family:var(--display);font-weight:600;
+  font-size:.9375rem;line-height:1.3}
+.agora-bicho{display:block;position:absolute;top:-1.6rem;right:var(--s-3);width:3.5rem;height:3.5rem}
+.agora-bicho .mascote{width:100%;height:100%}
+.agora-prog{display:flex!important;align-items:center;gap:.6rem;margin-top:var(--s-2);font-size:.8125rem!important;font-weight:700}
+.agora-barra{flex:none;width:7rem;height:.4rem;border-radius:999px;background:rgb(255 255 255 / .3);overflow:hidden}
+.agora-barra::before{content:"";display:block;height:100%;width:var(--p,0%);border-radius:inherit;background:#fff}
+@media (min-width:48rem){
+  a.agora{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"fala arte" "txt arte" "ir arte";
+    align-content:center;gap:var(--s-3) var(--s-6);min-height:16rem;padding:var(--s-6) var(--s-6) var(--s-6) calc(var(--s-6) + .5rem);
+    background:
+      repeating-conic-gradient(from 0deg at calc(100% - 9.5rem) 50%,rgb(255 255 255 / .07) 0 9deg,transparent 9deg 18deg),
+      radial-gradient(circle at calc(100% - 9.5rem) 50%,color-mix(in oklch,var(--sol) 72%,white),var(--sol) 22rem)}
+  a.agora .marca{width:12rem;height:12rem;padding:2.75rem;border-radius:var(--r-g);
+    box-shadow:0 .75rem 2rem rgb(0 0 0 / .18);transition:transform 260ms cubic-bezier(.3,1.5,.5,1)}
+  a.agora:hover .marca{transform:rotate(-3deg) scale(1.03)}
+  .agora-fala{justify-self:start;padding:.35rem .9rem;border-radius:999px;background:rgb(0 0 0 / .16);font-size:1rem}
+  .agora-bicho{top:auto;bottom:calc(var(--s-6) - .75rem);right:calc(var(--s-6) + 9.5rem);width:5rem;height:5rem;z-index:1}
+  .agora-txt{align-self:center}
+  .agora-txt b{font-size:2.25rem;max-width:22ch}
+  .agora-txt span{font-size:1.0625rem}
+  .agora-ir{padding:.55rem var(--s-5);font-size:1.0625rem;box-shadow:0 3px 0 rgb(0 0 0 / .15)}
+  .agora-barra{width:10rem}
+}
+@media (min-width:48rem) and (prefers-reduced-motion:reduce){a.agora .marca{transition:none}a.agora:hover .marca{transform:none}}
+
+/* ---------- Continuar: deitado, a arte inteira ---------- */
+.prox{display:none}
+#filaContinuar{grid-auto-columns:17rem}
+@media (max-width:30rem){#filaContinuar{grid-auto-columns:15.5rem}
+  #filaContinuar a.jogo .marca{width:3.75rem;height:3.75rem}
+  #filaContinuar a.jogo > span:not([class]){max-width:9.75rem}}
+#filaContinuar a.jogo{display:flex;flex-direction:column;justify-content:flex-end;gap:3px;min-height:9.5rem;
+  padding:var(--s-4) var(--s-4) calc(var(--s-4) + .25rem);border:0;color:#fff;
+  background:
+    linear-gradient(90deg,rgb(0 0 0 / .3),rgb(0 0 0 / .08) 60%,transparent),
+    repeating-conic-gradient(from 0deg at 80% 55%,rgb(255 255 255 / .12) 0 9deg,transparent 9deg 18deg),
+    radial-gradient(circle at 80% 55%,color-mix(in oklch,var(--sol) 78%,white),var(--sol) 70%);
+  box-shadow:0 var(--labio) 0 color-mix(in oklch,var(--sol) 55%,black)}
+#filaContinuar a.jogo:hover{box-shadow:0 calc(var(--labio) + 3px) 0 color-mix(in oklch,var(--sol) 55%,black)}
+#filaContinuar a.jogo:active{box-shadow:0 0 0 transparent}
+#filaContinuar a.jogo:focus-visible{outline-color:var(--texto)}
+#filaContinuar a.jogo .marca{position:absolute;right:var(--s-4);bottom:var(--s-5);width:4.75rem;height:4.75rem;
+  margin:0;padding:0;aspect-ratio:auto;border-radius:0;background:none;opacity:.95}
+#filaContinuar a.jogo > span:not([class]){display:grid;gap:3px;max-width:10.25rem}
+#filaContinuar a.jogo .materia{order:-1;margin:0;padding:0;background:none;color:#fff;opacity:.9;
+  font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
+#filaContinuar a.jogo .nome{margin:0;color:#fff;font-size:1.25rem;line-height:1.15}
+#filaContinuar a.jogo .desc{display:none}
+#filaContinuar .prox{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  font-size:.8125rem;font-weight:700;line-height:1.3;opacity:.95}
+#filaContinuar .selo{top:var(--s-3);right:var(--s-3)}
+#filaContinuar .mini{height:.3125rem;background:rgb(255 255 255 / .28)}
+#filaContinuar .mini::before{background:#fff}
+
+/* ---------- Matérias: blocos de cor ---------- */
+#filaMaterias{grid-auto-columns:10.5rem}
+a.jogo.cartao-materia{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;min-height:8.5rem;
+  padding:var(--s-4);border:0;color:#fff;
+  background:
+    linear-gradient(0deg,rgb(0 0 0 / .38),transparent 65%),
+    repeating-conic-gradient(from 0deg at 72% 28%,rgb(255 255 255 / .12) 0 9deg,transparent 9deg 18deg),
+    radial-gradient(circle at 72% 28%,color-mix(in oklch,var(--sol) 78%,white),var(--sol) 75%)}
+a.jogo.cartao-materia .marca{position:absolute;top:var(--s-3);right:var(--s-3);width:3.25rem;height:3.25rem;
+  margin:0;padding:0;aspect-ratio:auto;border-radius:0;background:none}
+a.jogo.cartao-materia .nome{margin:0;color:#fff;font-size:1.375rem}
+a.jogo.cartao-materia .conta-materia{color:#fff;opacity:.95;font-size:.8125rem}
+a.jogo.cartao-materia .mini{background:rgb(255 255 255 / .28)}
+a.jogo.cartao-materia .mini::before{background:#fff}
+a.jogo.cartao-materia,a.jogo.cartao-materia:active,a.jogo.cartao-materia:hover{box-shadow:0 var(--labio) 0 color-mix(in oklch,var(--sol) 55%,black)}
+a.jogo.pilha,a.jogo.pilha:active,a.jogo.pilha:hover{box-shadow:0 var(--labio) 0 color-mix(in oklch,var(--sol) 55%,black),
+  5px -5px 0 0 color-mix(in oklch,var(--sol) 55%,var(--fundo))}
+a.jogo.pilha.pilha-2,a.jogo.pilha.pilha-2:active,a.jogo.pilha.pilha-2:hover{box-shadow:0 var(--labio) 0 color-mix(in oklch,var(--sol) 55%,black),
+  5px -5px 0 0 color-mix(in oklch,var(--sol) 55%,var(--fundo)),10px -10px 0 0 color-mix(in oklch,var(--sol) 28%,var(--fundo))}
+a.jogo.cartao-materia:focus-visible{outline-color:var(--texto)}
+
+/* ---------- a prévia ---------- */
+.previa{position:fixed;z-index:50;display:grid;gap:var(--s-1);padding:var(--s-3) var(--s-3) var(--s-4);
+  background:var(--carta);color:var(--texto);text-decoration:none;border:2px solid var(--risco);border-radius:var(--r-g);
+  box-shadow:0 1.5rem 3.5rem rgb(0 0 0 / .28),0 var(--labio) 0 var(--risco);
+  transform-origin:50% 30%;animation:previa 180ms var(--saida) both}
+@keyframes previa{from{opacity:0;transform:scale(.86)}}
+.previa-arte{position:relative;display:block}
+.previa .marca{width:100%;height:auto;aspect-ratio:16/9;padding:1.6rem;margin:0 0 var(--s-1);
+  border-radius:calc(var(--r-g) - var(--s-3) + 2px);color:#fff;stroke-width:1.75;
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%,rgb(255 255 255 / .14) 0 9deg,transparent 9deg 18deg),
+    radial-gradient(circle at 50% 45%,color-mix(in oklch,var(--sol) 78%,white),var(--sol) 70%)}
+.previa .selo{top:.6rem;right:.6rem}
+.previa .materia{margin-top:var(--s-1)}
+.previa .nome{margin:0;font-size:1.375rem}
+.previa .desc{font-size:.9375rem}
+.previa-prog{white-space:nowrap;display:flex;align-items:center;gap:.6rem;margin-top:var(--s-1);color:var(--texto-2);font-size:.8125rem;font-weight:700}
+.previa-prog .agora-barra{background:color-mix(in oklch,var(--sol) 22%,var(--risco))}
+.previa-prog .agora-barra::before{background:var(--sol)}
+.previa-pe{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);margin-top:var(--s-2)}
+.previa-passo{font-weight:800;font-size:.875rem;line-height:1.3}
+.previa .agora-ir{flex:none;background:var(--sol);color:#fff;box-shadow:0 3px 0 color-mix(in oklch,var(--sol) 55%,black)}
+@media (prefers-reduced-motion:reduce){.previa{animation:none}}
+
+/* ---------- entrada e rodapé ---------- */
+@keyframes subir{from{opacity:0;transform:translateY(.75rem)}}
+#v-jogos:not([hidden]) > #agora,#v-jogos:not([hidden]) > .secao-fila{animation:subir 420ms var(--saida) both}
+#v-jogos > .secao-fila:nth-of-type(1){animation-delay:60ms}
+#v-jogos > .secao-fila:nth-of-type(2){animation-delay:120ms}
+#v-jogos > .secao-fila:nth-of-type(3){animation-delay:180ms}
+#v-jogos > .secao-fila:nth-of-type(4){animation-delay:240ms}
+@media (prefers-reduced-motion:reduce){#v-jogos > #agora,#v-jogos > .secao-fila{animation:none}}
+#v-jogos > footer{max-width:none;margin-top:var(--s-6);padding:var(--s-4) 0 0;background:none;border:0;border-top:1px solid var(--risco);border-radius:0}
+.fila-topo h2{font-size:1.5rem;letter-spacing:-.01em}
+/* Quem ainda não jogou: sem destaque, o bichinho recebe maior. */
+#v-jogos:not(:has(a.agora)) .saudacao{margin:var(--s-2) 0 var(--s-6)}
+#v-jogos:not(:has(a.agora)) .saudacao .mascote{width:5rem;height:5rem}
+#v-jogos:not(:has(a.agora)) .saudacao .fala{font-size:1.25rem;padding:var(--s-3) var(--s-5)}
