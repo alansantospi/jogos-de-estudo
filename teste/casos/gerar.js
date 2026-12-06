@@ -381,6 +381,7 @@ $("continuarTexto").click();
 await espere(() => estado && estado.filaEstado === "pronta" && !gerando, 4000);
 if (!vistas.some(t => /Pode fechar/.test(t))) falhas.push("enquanto a fila trabalha, a tela não diz que pode fechar: " + vistas.join(" | "));
 if (!vistas.some(t => /\d de 3 missões/.test(t))) falhas.push("o andamento não conta as missões: " + vistas.join(" | "));
+if (!vistas.some(t => /Escrevendo…|Na fila/.test(t) && /Pronta/.test(t))) falhas.push("criando, a lista não mostra a situação de cada missão: " + vistas.join(" | "));
 /* Pronto: Jogar à frente, o resto como opção */
 if (etapa !== 5 || location.hash !== "#criando") falhas.push("pronto, a tela não ficou no jogo: " + location.hash);
 const jogarPronto = $("andamento").querySelector("a.jogar");
@@ -388,6 +389,11 @@ if (!jogarPronto || !/jogar\.html\?id=jogo-srv$/.test(jogarPronto.getAttribute("
 if ($("prontaNome").textContent !== "Jogo grande" || $("prontaMateria").textContent !== "Geografia")
   falhas.push("a capa pronta: " + $("prontaNome").textContent + " / " + $("prontaMateria").textContent);
 if (!/1 missão não veio/.test($("andamento").innerText)) falhas.push("pronto, não diz o que não veio: " + $("andamento").innerText);
+if ($("tituloCriando").textContent !== "Jogo pronto!" || $("tituloCriando").classList.contains("so-leitor"))
+  falhas.push("pronto, o título não aparece: " + $("tituloCriando").textContent);
+if (!/\d+ missões? · \d+ questões?/.test(($("andamento").querySelector(".resumo-pronto") || {}).textContent || ""))
+  falhas.push("pronto, sem o resumo de missões e questões");
+if (!$("criando").classList.contains("pronto")) falhas.push("pronto, a tela não ganhou a classe pronto");
 /* A data da prova no pronto: guardada para o jogo salvo, com a chave que a
    página inicial lê. */
 {

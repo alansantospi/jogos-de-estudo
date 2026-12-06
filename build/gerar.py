@@ -42,7 +42,7 @@ if "/*%CORES%*/" not in html:
     raise SystemExit("build/gerar/: falta a fenda /*%CORES%*/")
 # A data da prova: o mesmo guardado que a página inicial lê (`_provas.js`).
 provas = io.open(os.path.join(RAIZ, "build", "_provas.js"), encoding="utf-8").read()
-html = html.replace("/*%CORES%*/", cores.group(0) + "\n" + diversao.tempo_js() + provas)
+html = html.replace("/*%CORES%*/", cores.group(0) + "\n" + diversao.tempo_js() + provas + diversao.bicho_js())
 
 # O jogo montado a partir da revisão é o mesmo que a fila monta no servidor.
 esteira = io.open(os.path.join(RAIZ, "supabase", "functions", "_esteira", "conteudo.js"), encoding="utf-8").read()
@@ -63,5 +63,12 @@ if "/*SPRITE*/" not in html:
 html = html.replace("/*SPRITE*/", "".join(
     '<symbol id="i-%s" viewBox="0 0 24 24">%s</symbol>' % (n, _P[n]) for n in USADOS))
 
+# O bichinho (que acompanha a criação) com o visual dos jogos.
+html = html.replace("</style>", diversao.bicho_css() + "</style>", 1)
+# O tema escolhido vale aqui também (antes só o do sistema).
+import tema_css
+ini, fim = html.index("<style>") + len("<style>"), html.index("</style>")
+html = html[:ini] + tema_css.aplicar(html[ini:fim]) + html[fim:]
+html = html.replace("</title>", "</title>\n" + tema_css.LER, 1)
 io.open(os.path.join(RAIZ, "gerar.html"), "w", encoding="utf-8").write(html)
 print("  %-24s ler, conferir, revisar e baixar (%d KB)" % ("gerar", len(html) // 1024))

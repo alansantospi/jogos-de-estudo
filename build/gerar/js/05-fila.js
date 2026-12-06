@@ -116,6 +116,30 @@ function acompanhar(parar){
   return olhando;
 }
 
+/* O bichinho do aluno de agora acompanha a criação: espia da capa
+   enquanto cria e pula quando fica pronto. */
+function bichoDoAluno(){
+  try{
+    const l = JSON.parse(localStorage.getItem("jogos_perfis_v1")) || [];
+    const p = l.find(x => x.id === localStorage.getItem("jogos_perfil_atual")) || l[0];
+    return p && p.bicho || "bolinha";
+  }catch(e){ return "bolinha"; }
+}
+/* Cada missão do plano com a situação dela: a criação deixa de ser só uma
+   barra e vira o jogo se montando, missão por missão. */
+const SITUACAO_MISSAO = {pronta: ["pronta", "Pronta"], falhou: ["falhou", "Não veio"], aguardando: ["fila", "Na fila"]};
+function listaDeMissoes(e){
+  if(!e || !e.plano || !e.plano.length) return null;
+  return el("ol", {class: "missoes-andamento", "aria-label": "Missões"}, e.plano.map(m => {
+    const st = (e.partes || {})[m.id] || {}, [cls, txt] = SITUACAO_MISSAO[st.estado] || ["fazendo", "Escrevendo…"];
+    return el("li", {class: cls},
+      el("span", {class: "marca-missao", "aria-hidden": "true"}, cls === "pronta" ? icone("check") : cls === "falhou" ? icone("alerta") : null),
+      el("span", {class: "nome-missao"}, m.nome || m.id),
+      el("span", {class: "situacao-missao"}, txt + (cls === "pronta" && st.n ? " · " + plural(st.n, "questão", "questões") : "")));
+  }));
+}
+let _comemorado = null;
+
 /* Criando: a capa do jogo e o andamento. Pronto: Jogar, e o resto como
    opção — compartilhar, revisar, tentar de novo o que não veio. */
 function pintarCriando(){
@@ -125,13 +149,16 @@ function pintarCriando(){
   $("criando").style.setProperty("--tom", CORES_JOGO[k].valor);
   $("prontaMateria").textContent = p.materia || "";
   $("prontaNome").textContent = p.titulo || "Seu jogo";
+  const bicho = $("bichoCriando");
+  if(bicho && typeof bichoSvg === "function" && !bicho.firstChild) bicho.innerHTML = bichoSvg("mascoteCriando", bichoDoAluno(), 0, "feliz");
   const caixa = $("andamento");
   const missoes = e ? Object.entries(e.partes || {}) : [], licoes = e ? Object.entries(e.licao || {}) : [];
   if(!e || !filaTerminou()){
     const feitas = missoes.filter(([, x]) => x.estado === "pronta").length;
     const licoesFeitas = licoes.filter(([, x]) => x.estado === "pronta").length;
     const total = missoes.length + licoes.length, pronto = feitas + licoesFeitas;
-    $("tituloCriando").textContent = "Criando o jogo";
+    $("tituloCriando").textContent = "Criando o seu jogo";
+    $("criando").classList.remove("pronto");
     return caixa.replaceChildren(
       el("div", {class: "andamento" + (total ? "" : " indeterminado"), role: "progressbar", "aria-label": "Andamento",
                  "aria-valuemin": "0", "aria-valuemax": String(total || 1), "aria-valuenow": String(pronto)},
@@ -139,9 +166,20 @@ function pintarCriando(){
       el("p", {class: "andamento-texto"}, !e || !e.plano ? "Dividindo o material em missões..."
         : feitas < missoes.length ? feitas + " de " + plural(missoes.length, "missão", "missões")
         : "Escrevendo a lição"),
+      listaDeMissoes(e),
       el("p", {class: "pode-fechar"}, "Pode fechar. O jogo fica em Meus jogos quando ficar pronto."));
   }
-  $("tituloCriando").textContent = "Jogo pronto";
+  $("tituloCriando").textContent = "Jogo pronto!";
+  $("criando").classList.add("pronto");
+  // A comemoração uma vez por jogo, não a cada redesenho.
+  const chave = e.jogoId || e.fila || "pronto";
+  if(_comemorado !== chave){
+    _comemorado = chave;
+    const capa = $("capaPronta");
+    capa.classList.remove("festa"); void capa.offsetWidth; capa.classList.add("festa");
+    const m = document.getElementById("mascoteCriando");
+    if(m){ m.classList.remove("pula"); void m.getBoundingClientRect(); m.classList.add("pula"); }
+  }
   const naoVieram = [...missoes.filter(([, x]) => x.estado === "falhou").map(([id]) => ["missao", id]),
                      ...licoes.filter(([, x]) => x.estado === "falhou").map(([id]) => ["licao", id])];
   const nMissoes = naoVieram.filter(([t]) => t === "missao").length;
@@ -152,7 +190,11 @@ function pintarCriando(){
     compartilhar.addEventListener("click", () => mudarLink({id: e.jogoId, titulo: p.titulo}, crypto.randomUUID(), compartilhar));
   }
   // replaceChildren escreveria "null" como texto: as partes ausentes saem antes.
+  const prontas = missoes.filter(([, x]) => x.estado === "pronta");
+  const nQuestoes = prontas.reduce((t, [, x]) => t + (x.n || 0), 0);
   caixa.replaceChildren(...[
+    prontas.length ? el("p", {class: "resumo-pronto"}, plural(prontas.length, "missão", "missões")
+      + (nQuestoes ? " · " + plural(nQuestoes, "questão", "questões") : "")) : null,
     e.jogoId ? el("a", {class: "botao primario grande jogar", href: "jogar.html?id=" + encodeURIComponent(e.jogoId)}, "Jogar")
       : el("p", {class: "nota"}, e.filaErro || "Nenhuma questão passou sem aviso. Revise para montar o jogo."),
     e.jogoId ? linhaDaProva(e.jogoId) : null,

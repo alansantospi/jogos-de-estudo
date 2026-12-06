@@ -457,3 +457,97 @@ a.botao{text-decoration:none;font-weight:800}
  padding:1.5rem;display:grid;gap:.9rem}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ================= criar jogo, premium =================
+   A primeira etapa diz o que vai acontecer (três passos) e mostra o jogo
+   nascendo: no computador, a capa fica ao lado, presa, mudando enquanto se
+   escreve. A capa tem cara de figurinha, como o cartão da página inicial.
+   Criando, o jogo se monta missão por missão, com o bichinho do aluno; pronto,
+   uma comemoração curta. */
+.intro-criar h1{margin-bottom:.35rem}
+.sub-criar{margin:0 0 1rem;max-width:46ch;color:var(--texto-2);font-size:1.0625rem;line-height:1.5}
+.passos-criar{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0 0 1.5rem;padding:0;counter-reset:none}
+.passos-criar li{display:inline-flex;align-items:center;gap:.5rem;padding:.3rem .85rem .3rem .3rem;border-radius:999px;
+ background:var(--carta);border:1px solid var(--risco);font-weight:700;font-size:.875rem;color:var(--texto)}
+.passos-criar b{display:grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;
+ background:var(--tom);color:#fff;font-size:.8125rem;transition:background-color .35s var(--saida)}
+
+/* A área de soltar: um convite, não uma caixa pontilhada. */
+.solta{min-height:12rem;align-content:center;border-radius:var(--r-g);background:var(--carta);
+ transition:border-color .2s var(--saida),background-color .2s var(--saida),transform .2s var(--saida)}
+.solta .icone{width:4.5rem;height:4.5rem;border-radius:var(--r-g);color:#fff;
+ background:repeating-conic-gradient(from 0deg at 50% 50%,rgb(255 255 255 / .16) 0 9deg,transparent 9deg 18deg),
+   radial-gradient(circle at 50% 45%,color-mix(in oklch,var(--tom) 78%,white),var(--tom) 70%);
+ box-shadow:0 3px 0 color-mix(in oklch,var(--tom) 60%,black);transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.solta .icone svg{width:2rem;height:2rem}
+.solta strong{font-family:var(--display);font-weight:700;font-size:1.25rem}
+.solta .dica{color:var(--texto-2);font-size:.9375rem;text-align:center}
+.solta:hover .icone,.solta.sobre .icone{transform:rotate(-4deg) scale(1.06)}
+.solta.sobre{transform:scale(1.01)}
+.solta.cheia{min-height:0}
+.solta.cheia .icone{width:2.5rem;height:2.5rem;border-radius:var(--r)}
+.solta.cheia .icone svg{width:1.25rem;height:1.25rem}
+.solta.cheia strong{font-size:1rem}
+@media (prefers-reduced-motion:reduce){.solta,.solta .icone{transition:none}.solta:hover .icone,.solta.sobre .icone,.solta.sobre{transform:none}}
+
+/* A capa com cara de figurinha. */
+.capa{background:
+   repeating-conic-gradient(from 0deg at 88% 30%,rgb(255 255 255 / .09) 0 9deg,transparent 9deg 18deg),
+   radial-gradient(circle at 88% 30%,color-mix(in oklch,var(--tom) 74%,white),var(--tom) 70%);
+ min-height:9rem;align-content:end}
+.capa .marca-capa{width:3.5rem;height:3.5rem;padding:.75rem;border-radius:var(--r);background:rgb(255 255 255 / .18)}
+.rotulo-previa{margin:.25rem 0 .5rem;font-size:.8125rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--texto-2)}
+
+/* "Conferir a leitura": a caixa de marcar do tamanho certo. */
+.conferir-antes input{flex:none;width:1.25rem;height:1.25rem;min-height:0;margin:0;padding:0;accent-color:var(--acao-solida)}
+
+/* No computador: duas colunas, a capa e os ajustes ao lado, sempre à vista. */
+@media (min-width:60rem){
+  body:has(#etapa1:not([hidden])) :is(.barra,.wrap){max-width:68rem}
+  #etapa1:not([hidden]){display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:2.5rem;align-items:start}
+  #etapa1 > *{grid-column:1}
+  #etapa1 > .ajustar{grid-column:2;grid-row:1 / span 9;position:sticky;top:1rem;margin:0;border-radius:var(--r-g);box-shadow:var(--sombra)}
+  #etapa1 > .ajustar > summary{display:none}
+  #etapa1 .dentro-ajustar{padding:1.25rem}
+  #etapa1 .ajustes{margin-top:1.25rem}
+  .solta:not(.cheia){min-height:16rem}
+}
+
+/* Criando: o título à vista, o bichinho espiando, as missões se montando. */
+#tituloCriando{margin-bottom:.75rem}
+.capa-pronta{position:relative;overflow:visible;min-height:11rem}
+.bicho-criando{position:absolute;right:1.25rem;bottom:-1.1rem;width:4.5rem;height:4.5rem;z-index:1}
+.bicho-criando .mascote{width:100%;height:100%}
+.capa-pronta .marca-capa{right:auto;left:auto;top:1rem;right:1rem}
+.missoes-andamento{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.4rem}
+.missoes-andamento li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.75rem;
+ padding:.6rem .85rem;border-radius:var(--r);background:var(--carta);border:1px solid var(--risco)}
+.marca-missao{display:grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--risco);color:#fff}
+.marca-missao svg{width:1rem;height:1rem;stroke-width:3}
+.nome-missao{font-weight:700;min-width:0;overflow-wrap:anywhere}
+.situacao-missao{font-size:.8125rem;font-weight:700;color:var(--texto-2);white-space:nowrap}
+.missoes-andamento li.pronta .marca-missao{background:var(--tom);animation:entra-check .35s cubic-bezier(.3,1.5,.5,1)}
+.missoes-andamento li.pronta .situacao-missao{color:var(--texto)}
+.missoes-andamento li.falhou .marca-missao{background:var(--alerta)}
+.missoes-andamento li.fazendo{background:linear-gradient(100deg,var(--carta) 30%,color-mix(in oklch,var(--tom) 10%,var(--carta)) 50%,var(--carta) 70%) 0 0 / 250% 100%;
+ animation:brilho 1.6s linear infinite}
+.missoes-andamento li.fazendo .marca-missao{background:none;border:3px solid color-mix(in oklch,var(--tom) 30%,var(--risco));
+ border-top-color:var(--tom);animation:gira .9s linear infinite}
+@keyframes brilho{to{background-position:-150% 0}}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes entra-check{from{transform:scale(.4)}}
+/* Pronto: os raios giram uma volta e a capa dá um pulo. */
+.capa-pronta.festa{animation:festa .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes festa{0%{transform:scale(.96)}55%{transform:scale(1.03) rotate(-.6deg)}100%{transform:none}}
+#criando.pronto #tituloCriando{color:var(--texto)}
+@media (prefers-reduced-motion:reduce){
+  .missoes-andamento li.fazendo,.missoes-andamento li.fazendo .marca-missao,.missoes-andamento li.pronta .marca-missao,.capa-pronta.festa{animation:none}
+}
+/* No celular, os passos gastavam três linhas: a frase de cima já explica. No
+   toque a câmera vem antes; a área de soltar volta a ser baixa. */
+@media (max-width:40rem){.passos-criar{display:none}.sub-criar{font-size:1rem;margin-bottom:1.25rem}}
+@media (pointer:coarse){.solta,.solta:not(.cheia){min-height:0}}
+#criando .andamento{margin-top:1.75rem}
+.resumo-pronto{margin:1.6rem 0 .25rem;font-weight:800;color:var(--texto-2)}
+#criando.pronto .jogar{margin-top:.5rem}
+.data-prova input{max-width:15rem}
