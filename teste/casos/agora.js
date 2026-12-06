@@ -41,6 +41,22 @@ else {
   if (!/^exploradores-do-ceu\.html#missao\//.test(cartoes[0].getAttribute("href"))) falhas.push("link errado: " + cartoes[0].getAttribute("href"));
   if (/undefined/.test(cartoes[0].innerText)) falhas.push("'undefined' no cartão");
 }
+/* Fileiras: o que ela já jogou vai para Continuar, o mais recente primeiro;
+   o resto fica em Para começar; nenhum cartão some nem se repete. */
+localStorage.setItem("historia_progress_v1", JSON.stringify({items: {}, missions: {imprensa: {iniciada: true, concluidas: 1, melhorAcc: 80}}, trails: {}}));
+com({[nomes[0]]: {iniciada: true, concluidas: 1, melhorAcc: 95}},
+    [{j: "hist", m: "imprensa", a: 8, n: 10, q: Date.now() - 864e5}, {j: "cien", m: nomes[0], a: 9, n: 10, q: Date.now()}]);
+pintarJogos();
+const nomesDe = id => [...document.querySelectorAll("#" + id + " .nome")].map(n => n.textContent);
+const cont = nomesDe("filaContinuar"), comecar = nomesDe("filaComecar");
+if (cont.join("/") !== "Exploradores do Céu/Linhas do Tempo") falhas.push("Continuar fora de ordem: " + cont.join("/"));
+if (cont.length + comecar.length !== 9 || new Set([...cont, ...comecar]).size !== 9)
+  falhas.push("cartões sumiram ou se repetiram: " + cont.length + " + " + comecar.length);
+if (comecar.includes("Linhas do Tempo")) falhas.push("jogo já jogado ficou em Para começar");
+localStorage.clear(); pintarJogos();
+if (!document.getElementById("secContinuar").hidden) falhas.push("Continuar apareceu vazio");
+if (nomesDe("filaComecar").length !== 9) falhas.push("sem progresso, Para começar não tem os nove");
+
 /* Missão começada em outro jogo: a linha "Também começou", sem repetir a do cartão. */
 localStorage.setItem("historia_progress_v1", JSON.stringify({items: {}, missions: {imprensa: {iniciada: true, concluidas: 0}}, trails: {}}));
 com({[nomes[0]]: {iniciada: true, concluidas: 1, melhorAcc: 95}, [nomes[1]]: {iniciada: true, concluidas: 0}});
@@ -53,4 +69,4 @@ else {
 }
 localStorage.clear();
 
-fim({ ok: falhas.length === 0, detalhes: falhas, resumo: "cinco situações do cartão Agora e a linha \"também começou\" conferidas" });
+fim({ ok: falhas.length === 0, detalhes: falhas, resumo: "cartão Agora, \"também começou\" e fileiras conferidos" });

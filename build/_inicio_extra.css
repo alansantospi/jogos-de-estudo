@@ -35,9 +35,6 @@
 .fora-da-conta{grid-column:1 / -1;padding:var(--s-4,1rem);border:2px dashed var(--risco);border-radius:var(--r);
   color:var(--texto-2);text-align:center}
 .fora-da-conta a{color:var(--texto);font-weight:800}
-.titulo-meus{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s-4);flex-wrap:wrap;margin:var(--s-6) 0 var(--s-4)}
-.titulo-meus h2{margin:0}
-.titulo-meus a{color:var(--texto-2);font-weight:600}
 h2{font-family:var(--display);font-size:1.5rem;margin:0 0 var(--s-4)}
 h3{font-family:var(--display);font-size:1.125rem;margin:var(--s-6) 0 var(--s-3)}
 
@@ -133,7 +130,7 @@ footer .legal a{color:var(--texto-2)}
 .tabela small{color:var(--texto-2)}
 
 @media print{
-  .abas,.filtro,.agora-lista,footer,.chip-perfil,.grade{display:none!important}
+  .abas,.filtro,.agora-lista,.tambem,.secao-fila,footer,.chip-perfil,.grade{display:none!important}
   .vista{display:block!important}
   body{background:#fff;color:#000}
   .cartao-resumo,.grafico,.fraco{border-color:#999;background:#fff}
@@ -233,8 +230,6 @@ a.agora .marca{grid-area:arte;width:5rem;height:5rem;padding:1.05rem;border-radi
 .agora-ir{grid-area:ir;justify-self:start;align-self:start;padding:.3rem var(--s-4);border-radius:999px;
   background:#fff;color:color-mix(in oklch,var(--sol) 75%,black);font-family:var(--display);font-weight:700}
 .criando a.agora .marca{animation:criando 1.6s ease-in-out infinite alternate}
-.titulo-grade{margin:var(--s-6) 0 var(--s-4)}
-.titulo-grade[hidden]{display:none}
 @media (max-width:30rem){
   a.agora{padding:var(--s-3);gap:var(--s-2) var(--s-3)}
   a.agora .marca{width:4rem;height:4rem;padding:.8rem}
@@ -243,3 +238,31 @@ a.agora .marca{grid-area:arte;width:5rem;height:5rem;padding:1.05rem;border-radi
 }
 @media (prefers-reduced-motion:reduce){a.agora{transition:none}a.agora:hover{transform:none}.criando a.agora .marca{animation:none}}
 .sub:empty{display:none}
+
+/* ---------- fileiras, como num streaming ----------
+   Cada fileira corre para o lado. No celular o próximo cartão fica cortado
+   na borda, para dizer que tem mais; o encaixe para cada cartão no começo.
+   No desktop, setas no título (mouse não arrasta para o lado). */
+.secao-fila{margin:0 0 var(--s-5)}
+.secao-fila[hidden]{display:none}
+.fila-topo{display:flex;align-items:center;gap:var(--s-3);margin:0 0 var(--s-2)}
+.fila-topo h2{margin:0}
+.fila-link{color:var(--texto-2);font-weight:600;font-size:.9375rem}
+.setas{display:none;gap:var(--s-2);margin-left:auto}
+@media (hover:hover) and (pointer:fine){.secao-fila.rola .setas{display:flex}}
+.seta{display:grid;place-items:center;width:2.5rem;height:2.5rem;padding:0;border-radius:999px;cursor:pointer;
+  background:var(--carta);color:var(--texto);border:2px solid var(--risco)}
+.seta svg{width:1.25rem;height:1.25rem}
+.seta:hover:not(:disabled){border-color:var(--texto)}
+.seta:disabled{opacity:.35;cursor:default}
+.grade.fila{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:11.5rem;gap:var(--s-3);
+  overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--s-4);
+  margin:0 calc(var(--s-4) * -1);padding:var(--s-2) var(--s-4) var(--s-3);scrollbar-width:none}
+.grade.fila::-webkit-scrollbar{display:none}
+.grade.fila > li{scroll-snap-align:start}
+.grade.fila a.jogo .desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.grade.fila:has(.fora-da-conta){display:block;overflow:visible}
+@media (max-width:30rem){
+  .grade.fila{grid-auto-columns:9.75rem}
+}
+@media (prefers-reduced-motion:reduce){.grade.fila{scroll-behavior:auto}}

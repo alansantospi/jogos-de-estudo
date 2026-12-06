@@ -197,12 +197,12 @@ const _ic = n => '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-' + 
 /* O bichinho com uma frase só: os dias seguidos e o que falta no álbum
    eram dois blocos; na entrada cabe uma fala curta, e o resto é o cartão
    "Agora". */
-function falaDaSaudacao(d, nFig, jogou){
+function falaDaSaudacao(d, nFig, jogou, temSugestao){
   const prox = ACESSORIOS.find(a => nFig < a.min);
   const falta = prox ? prox.min - nFig : 0;
   const album = prox && falta <= 2
     ? (falta === 1 ? "Falta 1 figurinha para " : "Faltam " + falta + " figurinhas para ") + prox.nome + "!" : "";
-  if(!jogou) return "Oi! Escolha um jogo para começar.";
+  if(!jogou) return temSugestao ? "Oi! Que tal começar por aqui?" : "Oi! Escolha um jogo para começar.";
   if(d.jogouHoje && d.atual >= 2) return d.atual + " dias seguidos!" + (album ? " " + album : "");
   if(!d.jogouHoje && d.atual >= 1) return "Jogue hoje para manter " + (d.atual > 1 ? "os seus " + d.atual + " dias" : "a sequência") + "!";
   return album || "Que bom te ver de novo!";
@@ -213,7 +213,7 @@ function pintarDias(){
   const jogou = h.length > 0 || Object.keys(BASES).some(j => Object.keys(progressoDe(j).missions || {}).length);
   c.innerHTML = '<div class="saudacao' + (d.jogouHoje && d.atual >= 2 ? " em-fogo" : "") + '">'
     + bichoSvg("mascoteInicio", bichoEscolhido(n), nivelDoMascote(n), "feliz")
-    + '<p class="fala">' + esc(falaDaSaudacao(d, n, jogou)) + "</p></div>";
+    + '<p class="fala">' + esc(falaDaSaudacao(d, n, jogou, !!sugestaoAgora())) + "</p></div>";
 }
 function pintarAlbum(){
   const tem = new Set(figurinhasDe(historico()));
@@ -254,7 +254,52 @@ function pintarJogos(){
     e.textContent = feitas ? feitas + " de " + total + " missões" : "";
   });
 
+  pintarFileiras();
   pintarAgora();
+}
+
+/* ---------- fileiras, como num streaming ----------
+   A grade de nove cartões ocupava umas quatro telas no celular. Agora são
+   fileiras que correm para o lado, por situação: Continuar (o que ela já
+   jogou, o mais recente primeiro), Meus jogos e Para começar (o que ainda
+   não abriu, por matéria). Fileira vazia não aparece. Com uma matéria
+   passando de uns três jogos, ela ganha fileira própria. */
+let _ordemEscola = null;
+function pintarFileiras(){
+  const cont = document.getElementById("filaContinuar"), com = document.getElementById("filaComecar");
+  if(!cont || !com) return;
+  if(!_ordemEscola) _ordemEscola = [...com.children];       // a ordem do HTML: por matéria
+  const jogoDe_ = li => Object.keys(PAGINA).find(j => PAGINA[j] === li.querySelector("a.jogo").getAttribute("href"));
+  const quando = {};
+  historico().forEach(x => { if(PAGINA[x.j]) quando[x.j] = Math.max(quando[x.j] || 0, x.q || 0); });
+  const jogou = j => quando[j] || Object.keys(progressoDe(j).missions || {}).length;
+  const ja = _ordemEscola.filter(li => jogou(jogoDe_(li)))
+    .sort((a, b) => (quando[jogoDe_(b)] || 0) - (quando[jogoDe_(a)] || 0));
+  const nao = _ordemEscola.filter(li => !jogou(jogoDe_(li)));
+  cont.replaceChildren(...ja); com.replaceChildren(...nao);
+  document.getElementById("secContinuar").hidden = !ja.length;
+  document.getElementById("secComecar").hidden = !nao.length;
+  document.querySelectorAll(".secao-fila").forEach(_setas);
+}
+/* No desktop, setas: mouse não arrasta para o lado. Só aparecem quando a
+   fileira não cabe, e apagam na ponta. */
+const _suave = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+function _setas(sec){
+  const fila = sec.querySelector(".fila"), b = sec.querySelectorAll(".seta");
+  if(!fila || b.length < 2) return;
+  const atualizar = () => {
+    const max = fila.scrollWidth - fila.clientWidth;
+    sec.classList.toggle("rola", max > 4);
+    b[0].disabled = fila.scrollLeft <= 2;
+    b[1].disabled = fila.scrollLeft >= max - 2;
+  };
+  if(!fila.dataset.setas){
+    fila.dataset.setas = "1";
+    fila.addEventListener("scroll", atualizar, {passive: true});
+    addEventListener("resize", atualizar);
+    b.forEach(x => x.onclick = () => fila.scrollBy({left: +x.dataset.dir * fila.clientWidth * 0.85, behavior: _suave()}));
+  }
+  requestAnimationFrame(atualizar);
 }
 
 /* ---------- agora: o próximo passo, um só ----------
@@ -485,9 +530,9 @@ function pintarMeusJogos(){
     + '<svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-livro"/></svg>'
     + '<span class="materia">' + esc(j.materia) + '</span>'
     + '<span><span class="nome">' + esc(j.titulo) + '</span>'
-    + '<span class="desc">Criado ' + haQuanto(j.criado) + '.</span></span></a></li>').join("");
-  pintarAgora();
-  const t = document.getElementById("tituloGrade"); if(t) t.hidden = s.hidden;
+    + '<span class="desc">Criado ' + haQuanto(j.criado).replace("agora há pouco", "há pouco") + '.</span></span></a></li>').join("");
+  pintarAgora(); pintarDias();
+  _setas(s);
 }
 
 async function buscarMeusJogos(){
@@ -520,6 +565,7 @@ function ir(v){
   document.querySelectorAll(".vista").forEach(s => s.hidden = s.id !== "v-" + v);
   document.querySelectorAll(".aba").forEach(b => b.classList.toggle("atual", b.dataset.vista === v));
   scrollTo(0, 0);
+  document.querySelectorAll(".secao-fila").forEach(_setas);   // escondidas, não tinham medida
 }
 addEventListener("hashchange", () => ir((location.hash || "#jogos").slice(1)));
 addEventListener("DOMContentLoaded", () => {
