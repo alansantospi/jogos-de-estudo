@@ -397,6 +397,9 @@ function pintarMaterias(){
   _setas(sec);
 }
 
+/* O padrão de fundo de um jogo criado: um de cinco, sempre o mesmo para ele. */
+const padraoDe = id => "p-" + [...String(id)].reduce((t, c) => t + c.charCodeAt(0), 0) % 5;
+
 /* ---------- fileiras de missões ----------
    Cartões de missão, não de jogo, com a cor e o desenho do jogo dela e o
    número que importa. Só aparecem com conteúdo, na ordem da urgência:
@@ -412,7 +415,7 @@ function _vistaDoJogo(j){
             nome: a ? a.querySelector(".nome").textContent : MATERIA[j]};
   }
   const c = (ler(CRIADOS) || []).find(x => _idHist(x.id) === j);
-  return {cls: "gerado", ic: "livro", nome: c ? c.titulo : "Meu jogo",
+  return {cls: "gerado " + padraoDe(c ? c.id : j), ic: "livro", nome: c ? c.titulo : "Meu jogo",
           cor: c && typeof corDoJogo === "function" ? CORES_JOGO[corDoJogo(c)].valor : ""};
 }
 function cartaoMissao(j, titulo, metrica, href, pct, rotulo){
@@ -536,7 +539,7 @@ function abrirPrevia(a){
   const txt = sel => { const e = a.querySelector(sel); return e ? esc(e.textContent) : ""; };
   const v = document.createElement("a");
   v.className = "previa"; v.href = href; v.tabIndex = -1; v.setAttribute("aria-hidden", "true");
-  v.style.cssText = "--sol:" + css.getPropertyValue("--sol") + ";--cor:" + css.getPropertyValue("--cor");
+  v.style.cssText = ["--sol", "--cor", "--pa", "--pt"].map(k => k + ":" + css.getPropertyValue(k)).join(";");
   v.innerHTML = '<span class="previa-arte">' + a.querySelector(".marca").outerHTML + (a.querySelector(".selo") ? a.querySelector(".selo").outerHTML : "") + "</span>"
     + '<span class="materia">' + txt(".materia") + "</span>"
     + '<span class="nome">' + txt(".nome") + "</span>"
@@ -665,7 +668,7 @@ function pintarAgora(){
   // A cor e o desenho vêm do cartão do próprio jogo na lista.
   const cartao = s.j && document.querySelector('.grade a.jogo[href="' + PAGINA[s.j] + '"]');
   const jogo = cartao ? cartao.querySelector(".nome").textContent : s.jogo;
-  const li = cartao ? cartao.parentElement.className : "gerado";
+  const li = cartao ? cartao.parentElement.className : "gerado" + (s.gerado ? " " + padraoDe(s.gerado.id) : "");
   // O andamento do jogo, no destaque: só para os prontos, que guardam as missões.
   let prog = "";
   if(s.j && PAGINA[s.j]){
@@ -875,7 +878,7 @@ function pintarMeusJogos(){
       + '<span><span class="nome">' + esc(c.titulo || "Seu jogo") + '</span>'
       + '<span class="desc">Criando…</span></span></a></li>' : "") + l.map(j =>
     // A cor sai da tabela pela chave: o que vem do banco nunca entra no CSS.
-    '<li class="gerado" style="--cor-jogo:' + CORES_JOGO[corDoJogo(j)].valor + '">'
+    '<li class="gerado ' + padraoDe(j.id) + '" style="--cor-jogo:' + CORES_JOGO[corDoJogo(j)].valor + '">'
     + '<a class="jogo" href="jogar.html?id=' + encodeURIComponent(j.id) + '">'
     + '<svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-livro"/></svg>'
     + (selo => selo ? '<span class="selo ' + selo.cls + '">' + esc(selo.txt) + "</span>" : "")(

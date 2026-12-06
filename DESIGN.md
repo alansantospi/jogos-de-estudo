@@ -144,6 +144,18 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
   fileiras ficam sem a descrição. Histórico e Conta continuam em 52rem: são
   telas de ler.
   `sugestaoAgora` e `pintarFileiras`, com teste em `teste/casos/agora.js`.
+- **Um padrão de fundo por jogo**, ligado ao tema, em vez dos mesmos raios
+  em todos: Exploradores do Céu, estrelas; Mundo Microscópico, bolhas;
+  Linhas do Tempo, listras e os marcos embaixo; Ateliê, pauta musical e
+  respingos; Régua e Compasso, quadriculado; Oficina das Palavras, pautado
+  com margem; Campo e Cidade, curvas de nível; Time Travel English,
+  mostrador de relógio; Diner Time, toalha xadrez. Os jogos criados (e
+  Outras) ficam com um de cinco genéricos (bolinhas, escamas, losangos,
+  trama, raios), escolhido pelo id e sempre o mesmo (`padraoDe`). O padrão
+  vem em `--pa` (duas camadas) e `--pt` (o ladrilho de cada uma), definidos
+  junto da cor, e vai com o jogo para cartão, destaque, matérias, missões e
+  prévia. Branco translúcido sobre a cor, como os raios: o contraste do texto
+  não muda; no destaque, a metade do texto fica sem padrão.
 - **Cartões de jogo com cara de figurinha** na página inicial: a arte é a
   cor da matéria (sólida nos dois temas, `--<matéria>-s`) com os raios das
   figurinhas e o desenho grande em branco; em pé, nas fileiras.
