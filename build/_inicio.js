@@ -299,10 +299,36 @@ function sugestaoAgora(){
   if(m) return {...base, acao: "Próxima missão: " + nome(m), href: ir(m)};
   return {...base, acao: "Tudo misturado", motivo: "Todas as missões feitas", href: ir("all")};
 }
+/* O cartão olha só o jogo da última partida. A missão começada em outro jogo
+   (o antigo "Continuar de onde parou" mostrava) aparece numa linha discreta
+   embaixo: até duas, das partidas mais recentes para as mais antigas, sem
+   repetir a que o cartão já sugere. */
+function tambemComecou(evitar){
+  const h = historico();
+  const ordem = [...new Set(h.map(x => x.j).reverse())].filter(j => PAGINA[j]);
+  Object.keys(BASES).forEach(j => { if(!ordem.includes(j)) ordem.push(j); });
+  const l = [];
+  ordem.forEach(j => {
+    const st = progressoDe(j).missions || {};
+    Object.keys(MISSOES[j] || {}).forEach(m => {
+      if(_ATALHO(m) || !(st[m] && st[m].iniciada && !st[m].concluidas)) return;
+      const href = PAGINA[j] + "#missao/" + encodeURIComponent(m);
+      if(href !== evitar) l.push({j, m, href, nome: MISSOES[j][m]});
+    });
+  });
+  return l.slice(0, 2);
+}
 function pintarAgora(){
   const c = document.getElementById("agora"); if(!c) return;
   const s = sugestaoAgora();
   if(!s){ c.innerHTML = ""; return; }
+  const outras = tambemComecou(s.href);
+  const nomeJogo = j => { const a = document.querySelector('.grade a.jogo[href="' + PAGINA[j] + '"] .nome');
+                          return a ? a.textContent : MATERIA[j]; };
+  const tambem = outras.length
+    ? '<p class="tambem">Também começou: ' + outras.map((o, i) => '<a href="' + o.href + '">' + esc(o.nome) + "</a>"
+        // O nome do jogo uma vez só, quando as duas são do mesmo.
+        + (outras[i + 1] && outras[i + 1].j === o.j ? "" : " <span>(" + esc(nomeJogo(o.j)) + ")</span>")).join(" · ") + "</p>" : "";
   // A cor e o desenho vêm do cartão do próprio jogo na lista.
   const cartao = s.j && document.querySelector('.grade a.jogo[href="' + PAGINA[s.j] + '"]');
   const jogo = cartao ? cartao.querySelector(".nome").textContent : s.jogo;
@@ -315,7 +341,7 @@ function pintarAgora(){
     + '<svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><use href="' + ic + '"/></svg>'
     + '<span class="agora-txt"><b>' + esc(s.acao) + "</b>"
     + "<span>" + esc(jogo) + (s.motivo ? " · " + esc(s.motivo) : "") + "</span></span>"
-    + '<span class="agora-ir">' + (s.criando ? "Ver" : "Jogar") + " →</span></a></li></ul>";
+    + '<span class="agora-ir">' + (s.criando ? "Ver" : "Jogar") + " →</span></a></li></ul>" + tambem;
 }
 
 function pintarHistorico(){

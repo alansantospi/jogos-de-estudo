@@ -128,7 +128,8 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
   a conta aberta) > missão começada e não terminada > missão com 1 estrela >
   a próxima missão por fazer > tudo misturado, sempre no jogo da última
   partida. Quem nunca jogou não vê cartão. Ele substitui o "Continuar de onde
-  parou". Depois, **Meus jogos** (quando existem) e **Jogos da escola**,
+  parou"; o que este tinha e o cartão não cobre (missão começada em outro
+  jogo) vira uma linha discreta embaixo, "Também começou: …", com até duas. Depois, **Meus jogos** (quando existem) e **Jogos da escola**,
   ordenados por matéria; títulos por matéria só quando houver muitos jogos.
   `sugestaoAgora`, com teste em `teste/casos/agora.js`.
 - **Cartões de jogo com cara de figurinha** na página inicial: a arte é a
