@@ -41,6 +41,27 @@ for n in USADOS:
 
 sprite = "".join('<symbol id="i-%s" viewBox="0 0 24 24">%s</symbol>' % (n, SPRITE[n]) for n in USADOS)
 
+def _selos(tokens):
+    """O selo de matéria leva texto branco no claro e o fundo escuro no escuro
+    (`_inicio_extra.css`). Mede cada matéria nos dois temas: o branco sobre a
+    cor clareada do escuro já passou despercebido, com 1,6:1."""
+    import contraste
+    corte = tokens.index("@media (prefers-color-scheme:dark)")
+    par = lambda bloco: dict(re.findall(r"--([a-z-]+):(oklch\([^)]*\))", bloco))
+    claro, escuro = par(tokens[:corte]), par(tokens[corte:])
+    fundo = contraste.parse(escuro["fundo"])
+    ruins = []
+    for nome in sorted(escuro):
+        if nome in ("fundo", "carta", "risco", "texto", "texto-2") or nome.startswith("alt-"):
+            continue
+        for tema, texto, cor in (("claro", (1.0, 1.0, 1.0), claro.get(nome)), ("escuro", fundo, escuro[nome])):
+            r = contraste.razao(texto, contraste.parse(cor)) if cor else 99
+            if r < 4.5:
+                ruins.append("%s no %s: %.2f:1" % (nome, tema, r))
+    if ruins:
+        raise SystemExit("selo de matéria abaixo de 4,5:1 — " + "; ".join(ruins))
+
+_selos(tokens)
 html = html.replace("/*TOKENS*/", tokens + extra + diversao.bicho_css())
 html = html.replace("/*SPRITE*/", sprite)
 html = html.replace("/*MISSOES*/", "const MISSOES = " + json.dumps(missoes, ensure_ascii=False) + ";")
