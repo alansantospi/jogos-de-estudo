@@ -252,7 +252,7 @@ function pintarJogos(){
   /* A barra na base do cartão, de ponta a ponta, como num streaming: só
      para o que já começou. O texto fica para quem ouve a tela. */
   const provas = lerProvas();
-  document.querySelectorAll(".mini").forEach(e => {
+  document.querySelectorAll(".mini[data-jogo]").forEach(e => {
     const g = e.dataset.jogo, ms = progressoDe(g).missions || {};
     const lista = Object.keys(MISSOES[g] || {}).filter(m => !_ATALHO(m));
     const feitas = lista.filter(m => ms[m] && ms[m].concluidas).length;
@@ -263,7 +263,9 @@ function pintarJogos(){
   });
 
   pintarFileiras();
+  pintarMaterias();
   pintarAgora();
+  if(_vendo) pintarVer(_vendo);
 }
 
 /* ---------- selo no canto do cartão ----------
@@ -305,8 +307,104 @@ function pintarFileiras(){
   cont.replaceChildren(...ja); com.replaceChildren(...nao);
   document.getElementById("secContinuar").hidden = !ja.length;
   document.getElementById("secComecar").hidden = !nao.length;
+  limitar(document.getElementById("secContinuar"), "continuar");
+  limitar(document.getElementById("secComecar"), "comecar");
   document.querySelectorAll(".secao-fila").forEach(_setas);
 }
+/* Até 8 cartões por fileira. O que passa disso fica na página inteira:
+   "Ver todos (N)" no título e um último cartão que leva para lá. */
+const LIMITE_FILA = 8;
+function limitar(sec, rota){
+  const ul = sec && sec.querySelector(".fila"); if(!ul) return;
+  ul.querySelectorAll(".ver-todos").forEach(x => x.remove());
+  const itens = [...ul.children].filter(li => li.querySelector("a.jogo"));
+  itens.forEach((li, i) => li.classList.toggle("alem", i >= LIMITE_FILA));
+  const sobra = itens.length > LIMITE_FILA;
+  const link = sec.querySelector(".ver-link");
+  if(link){ link.hidden = !sobra; link.textContent = "Ver todos (" + itens.length + ")"; }
+  if(sobra) ul.insertAdjacentHTML("beforeend", '<li class="ver-todos"><a href="#ver/' + rota + '">'
+    + "<b>Ver todos</b><span>mais " + (itens.length - LIMITE_FILA) + "</span></a></li>");
+}
+
+/* ---------- matérias ----------
+   Uma fileira só, com um cartão por matéria: os jogos prontos e os criados
+   juntos. A matéria do jogo criado é texto livre, então as grafias parecidas
+   se juntam ("Língua Portuguesa" e "Gramática" vão para Português) e o que
+   não casar com nenhuma vai para Outras. */
+const GRUPOS = {
+  arte: {nome: "Arte", cls: "arte", ic: "nota"},
+  ciencias: {nome: "Ciências", cls: "ciencias", ic: "terra"},
+  geografia: {nome: "Geografia", cls: "geografia", ic: "globo"},
+  historia: {nome: "História", cls: "historia", ic: "prensa"},
+  ingles: {nome: "Inglês", cls: "ingles", ic: "livro"},
+  matematica: {nome: "Matemática", cls: "matematica", ic: "regua"},
+  portugues: {nome: "Português", cls: "gramatica", ic: "letras"},
+  outras: {nome: "Outras", cls: "outras", ic: "livro"}};
+function grupoDe(texto){
+  const t = String(texto || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  if(/^(lingua portuguesa|portugues|gramatica|redacao|literatura|ortografia)/.test(t)) return "portugues";
+  if(/^(ingles|english)/.test(t)) return "ingles";
+  if(/^cienc/.test(t)) return "ciencias";
+  if(/^matem/.test(t)) return "matematica";
+  if(/^hist/.test(t)) return "historia";
+  if(/^geog/.test(t)) return "geografia";
+  if(/^arte/.test(t)) return "arte";
+  return "outras";
+}
+/* Todos os cartões de jogo das fileiras (prontos e criados), sem repetir. */
+function _todosOsCartoes(){
+  return ["filaContinuar", "gradeMeus", "filaComecar"].flatMap(id => [...document.getElementById(id).children])
+    .filter(li => li.querySelector("a.jogo") && !li.classList.contains("criando"));
+}
+const _grupoDoCartao = li => grupoDe((li.querySelector(".materia") || {}).textContent);
+function pintarMaterias(){
+  const ul = document.getElementById("filaMaterias"); if(!ul) return;
+  const por = {};
+  _todosOsCartoes().forEach(li => (por[_grupoDoCartao(li)] = por[_grupoDoCartao(li)] || []).push(li));
+  const chaves = Object.keys(por).sort((a, b) => a === "outras" ? 1 : b === "outras" ? -1
+    : GRUPOS[a].nome.localeCompare(GRUPOS[b].nome, "pt-BR"));
+  ul.innerHTML = chaves.map(k => {
+    const g = GRUPOS[k], lis = por[k];
+    let feitas = 0, total = 0;
+    lis.forEach(li => { const m = li.querySelector(".mini[data-jogo]"); if(!m) return;
+      const ms = progressoDe(m.dataset.jogo).missions || {};
+      Object.keys(MISSOES[m.dataset.jogo] || {}).filter(x => !_ATALHO(x)).forEach(x => { total++; if(ms[x] && ms[x].concluidas) feitas++; }); });
+    return '<li class="' + g.cls + '"><a class="jogo cartao-materia' + (lis.length > 1 ? " pilha" : "") + (lis.length > 2 ? " pilha-2" : "")
+      + '" href="#materia/' + k + '">'
+      + '<svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-' + g.ic + '"/></svg>'
+      + '<span class="nome">' + g.nome + "</span>"
+      + '<span class="conta-materia">' + lis.length + (lis.length === 1 ? " jogo" : " jogos")
+      + (feitas ? " · " + feitas + " de " + total + " missões" : "") + "</span>"
+      + (feitas ? '<span class="mini" style="--p:' + Math.max(feitas / total * 100, 4) + '%"></span>' : "")
+      + "</a></li>";
+  }).join("");
+  const sec = document.getElementById("secMaterias");
+  sec.hidden = chaves.length < 2;
+  _setas(sec);
+}
+
+/* ---------- a página inteira: "Ver todos" e cada matéria ----------
+   Os mesmos cartões, copiados das fileiras, numa grade com a descrição. */
+let _vendo = null;
+const _FILAS = {continuar: ["filaContinuar", "Continuar"], meus: ["gradeMeus", "Meus jogos"], comecar: ["filaComecar", "Para começar"]};
+function pintarVer(rota){
+  _vendo = rota;
+  const [tipo, chave] = rota.split("/");
+  let titulo = "", lis = [];
+  if(tipo === "materia" && GRUPOS[chave]){
+    titulo = GRUPOS[chave].nome;
+    lis = _todosOsCartoes().filter(li => _grupoDoCartao(li) === chave);
+  }else if(tipo === "ver" && _FILAS[chave]){
+    titulo = _FILAS[chave][1];
+    lis = [...document.getElementById(_FILAS[chave][0]).children].filter(li => li.querySelector("a.jogo"));
+  }
+  document.getElementById("verTitulo").textContent = titulo || "Nada por aqui";
+  document.getElementById("verSub").textContent = lis.length ? lis.length + (lis.length === 1 ? " jogo" : " jogos") : "";
+  const g = document.getElementById("verGrade");
+  g.replaceChildren(...lis.map(li => { const c = li.cloneNode(true); c.classList.remove("alem"); return c; }));
+  if(!lis.length) g.innerHTML = '<li class="vazio">Nenhum jogo aqui ainda.</li>';
+}
+
 /* No desktop, setas: mouse não arrasta para o lado. Só aparecem quando a
    fileira não cabe, e apagam na ponta. */
 const _suave = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
@@ -615,6 +713,8 @@ function pintarMeusJogos(){
   if(contaSemSessao && l.length){
     document.getElementById("gradeMeus").innerHTML = '<li class="fora-da-conta">Entre na conta para ver os jogos '
       + 'que você criou. <a href="#conta">Entrar</a></li>';
+    limitar(s, "meus"); pintarMaterias(); pintarAgora(); pintarDias();
+    if(_vendo) pintarVer(_vendo);
     return;
   }
   document.getElementById("gradeMeus").innerHTML = (c
@@ -633,8 +733,11 @@ function pintarMeusJogos(){
     + '<span class="materia">' + esc(j.materia) + '</span>'
     + '<span><span class="nome">' + esc(j.titulo) + '</span>'
     + '<span class="desc">Criado ' + haQuanto(j.criado).replace("agora há pouco", "há pouco") + '.</span></span></a></li>').join("");
+  limitar(s, "meus");
+  pintarMaterias();
   pintarAgora(); pintarDias();
   _setas(s);
+  if(_vendo) pintarVer(_vendo);
 }
 
 async function buscarMeusJogos(){
@@ -662,10 +765,14 @@ async function buscarMeusJogos(){
 }
 
 /* ---------- navegação por aba ---------- */
+const _ehVer = v => /^(ver|materia)\//.test(v);
 function ir(v){
   location.hash = v;
-  document.querySelectorAll(".vista").forEach(s => s.hidden = s.id !== "v-" + v);
-  document.querySelectorAll(".aba").forEach(b => b.classList.toggle("atual", b.dataset.vista === v));
+  const ver = _ehVer(v), vista = ver ? "ver" : v;
+  _vendo = null;
+  if(ver) pintarVer(v);
+  document.querySelectorAll(".vista").forEach(s => s.hidden = s.id !== "v-" + vista);
+  document.querySelectorAll(".aba").forEach(b => b.classList.toggle("atual", b.dataset.vista === (ver ? "jogos" : v)));
   scrollTo(0, 0);
   document.querySelectorAll(".secao-fila").forEach(_setas);   // escondidas, não tinham medida
 }
@@ -674,6 +781,6 @@ addEventListener("DOMContentLoaded", () => {
   desenhar();
   const v = (typeof _VOLTA !== "undefined" && _VOLTA) ? "conta"
           : (location.hash || "#jogos").slice(1);
-  ir(document.getElementById("v-" + v) ? v : "jogos");
+  ir(document.getElementById("v-" + v) || _ehVer(v) ? v : "jogos");
   buscarMeusJogos();
 });

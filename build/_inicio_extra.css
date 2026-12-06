@@ -296,7 +296,7 @@ html,body{overflow-x:clip}           /* a fileira sangra até a borda da janela 
 @media (min-width:64rem){
   .wrap{max-width:var(--max)}
   /* Fora dos jogos, as telas são de ler: ficam na largura de antes. */
-  .vista:not(#v-jogos):not(#v-album){max-width:52rem}
+  .vista:not(#v-jogos):not(#v-album):not(#v-ver){max-width:52rem}
   /* O bichinho ao lado do cartão "Agora", não numa linha própria. */
   #v-jogos:not([hidden]){display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:var(--s-5);align-items:start}
   #v-jogos > *{grid-column:1 / -1}
@@ -355,3 +355,39 @@ a.jogo{position:relative}
 .nova-prova{display:grid;gap:var(--s-3)}
 .nova-prova .primario{justify-self:start}
 .fechar-prova{display:block;margin-left:auto}
+
+/* ---------- até 8 por fileira, matérias e a página inteira ---------- */
+.grade.fila > .alem{display:none}
+.ver-todos a{display:grid;place-content:center;justify-items:center;gap:2px;height:100%;min-height:12rem;
+  border:2px dashed var(--risco);border-radius:var(--r-g);color:var(--texto);text-decoration:none;
+  font-family:var(--display);transition:border-color 140ms var(--saida)}
+.ver-todos b{font-size:1.125rem}
+.ver-todos span{color:var(--texto-2);font-size:.875rem;font-family:var(--corpo);font-weight:700}
+.ver-todos a:hover{border-color:var(--texto)}
+.ver-todos a:focus-visible{outline:3px solid var(--texto);outline-offset:3px}
+li.outras a{--sol:oklch(50% 0.03 265);--cor:oklch(50% 0.03 265)}
+.cartao-materia{grid-template-rows:auto auto 1fr}
+.cartao-materia .nome{font-size:1.375rem}
+.conta-materia{font-size:.875rem;font-weight:700;color:var(--texto-2)}
+.voltar{display:inline-flex;align-items:center;min-height:2.75rem;color:var(--texto-2);font-weight:700;text-decoration:none}
+.voltar:hover{color:var(--texto)}
+#v-ver h2{margin:var(--s-1) 0 0;font-size:2rem}
+.ver-sub{margin:0 0 var(--s-4);color:var(--texto-2);font-weight:600}
+.grade-ver{grid-template-columns:repeat(auto-fill,minmax(11.5rem,1fr));gap:var(--s-3)}
+.grade-ver a.jogo .desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:40rem){
+  .grade-ver{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grade-ver a.jogo .desc{display:none}
+  #v-ver h2{font-size:1.625rem}
+}
+/* A matéria é um grupo: cartas atrás, uma com 2 jogos, duas com 3 ou mais. */
+a.jogo.cartao-materia{overflow:visible}
+.cartao-materia .mini{display:block;overflow:hidden;border-radius:0 0 calc(var(--r-g) - 2px) calc(var(--r-g) - 2px)}
+a.jogo.pilha,a.jogo.pilha:active{box-shadow:0 var(--labio) 0 var(--risco),5px -5px 0 -2px var(--carta),5px -5px 0 0 var(--risco)}
+a.jogo.pilha:hover{box-shadow:0 calc(var(--labio) + 3px) 0 color-mix(in oklch,var(--cor) 45%,var(--carta)),5px -5px 0 -2px var(--carta),5px -5px 0 0 var(--cor)}
+a.jogo.pilha.pilha-2,a.jogo.pilha.pilha-2:active{box-shadow:0 var(--labio) 0 var(--risco),5px -5px 0 -2px var(--carta),5px -5px 0 0 var(--risco),
+  10px -10px 0 -2px var(--carta),10px -10px 0 0 color-mix(in oklch,var(--risco) 60%,transparent)}
+a.jogo.pilha.pilha-2:hover{box-shadow:0 calc(var(--labio) + 3px) 0 color-mix(in oklch,var(--cor) 45%,var(--carta)),
+  5px -5px 0 -2px var(--carta),5px -5px 0 0 var(--cor),10px -10px 0 -2px var(--carta),10px -10px 0 0 color-mix(in oklch,var(--cor) 50%,transparent)}
+.grade.fila:has(.cartao-materia){padding-top:calc(var(--s-2) + 10px);padding-right:calc(var(--gut) + 10px)}
+.grade.fila:has(.cartao-materia) > li{margin-right:10px}
