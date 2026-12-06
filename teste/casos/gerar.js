@@ -256,8 +256,9 @@ if (!lerLeitura() || lerLeitura().paginas[0].marcada) falhas.push("a seleção d
                          texto: (TEXTO1 + " ").repeat(40).trim(), assunto: "", materia: "", ...o});
   mostrarLeitura({aviso: "", custo_usd: 0, restantes: 8, paginas: [
     pg(0, {materia: "Ciências"}), pg(1, {assunto: "A célula", materia: "Ciências"}), pg(2, {materia: "História"})]});
-  if ($("titulo").value !== "A célula" || $("materia").value !== "Ciências")
-    falhas.push("a leitura não sugeriu nome e matéria: " + $("titulo").value + " / " + $("materia").value);
+  // O nome fica para o plano (um nome de jogo, não o título do capítulo); a matéria vem da leitura.
+  if ($("titulo").value !== "" || $("materia").value !== "Ciências")
+    falhas.push("a leitura: nome deveria ficar em branco e a matéria sugerida: " + $("titulo").value + " / " + $("materia").value);
   // Sem escolha, o material decide: o padrão é "auto", com a estimativa à vista.
   $("quantidade").value = "auto"; contar();
   if (!document.querySelector('#pilulas input[value="auto"]').checked) falhas.push("o automático não é o marcado");
@@ -310,8 +311,7 @@ if (!lerLeitura() || lerLeitura().paginas[0].marcada) falhas.push("a seleção d
   $("continuarTexto").click();
   if (etapa !== 2) falhas.push("com conferir ligado, criar não parou na conferência: etapa " + etapa);
   $("conferirAntes").checked = false;
-  if ($("titulo").value !== "O ciclo da água") falhas.push("a primeira linha do texto não virou o nome: " + $("titulo").value);
-  if (tituloDoTexto("Era uma vez um texto que começa com uma frase comum.\nE segue.")) falhas.push("frase comum virou nome do jogo");
+  if ($("titulo").value !== "") falhas.push("a primeira linha do texto virou o nome (o plano é que sugere): " + $("titulo").value);
 }
 
 /* 11. a questão leva a página de onde veio */

@@ -302,7 +302,7 @@ Cada missão é um assunto do material, na ordem em que o material o apresenta, 
 
 A soma das quantidades deve ser o total pedido. Se o material não sustenta tantas questões sem repetir ou inventar, some menos: é melhor um jogo menor que um jogo com questão repetida.
 
-Sugira também o "titulo" do jogo, de duas a cinco palavras, com o assunto do material ("Os movimentos migratórios"), e a "materia", a disciplina escolar ("Geografia"). Se a pessoa já disse a matéria, repita a dela.`;
+Sugira também o "titulo": o nome do jogo, como o de um jogo de verdade, e não o título do capítulo. De duas a quatro palavras, com uma imagem ou uma aventura ligada ao assunto, fácil de uma criança dizer e lembrar. Os jogos que já existem se chamam assim: "Exploradores do Céu" (movimentos da Terra e fases da Lua), "Linhas do Tempo" (a história das comunicações), "Oficina das Palavras" (pronomes, verbos e preposições), "Mundo Microscópico" (células, fungos e bactérias), "Régua e Compasso" (retas, ângulos e polígonos), "Campo e Cidade" (os setores da economia). Não repita só o assunto ("Os setores da economia") e não use "Quiz", "Jogo de", "Desafio de" nem dois-pontos. Sugira também a "materia", a disciplina escolar ("Geografia"). Se a pessoa já disse a matéria, repita a dela.`;
 
 export type Plano = { missoes: Missao[]; total: number; titulo: string; materia: string };
 

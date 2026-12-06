@@ -188,6 +188,10 @@ test("planejar pede o mínimo de missões e leva o gasto", async () => {
   const { modelo, pedidos } = roteiro({ missoes: [{ id: "setores", nome: "Setores", descricao: "", quantidade: 10 }] });
   const r = await planejar({ material: MATERIAL, materia: "Geografia", ano: "4º ano", total: 30 }, modelo);
   assert.match(pedidos[0].usuario as string, /pelo menos 3 missões/);
+  // O nome sugerido é nome de jogo, como os prontos, e não o título do capítulo.
+  assert.match(pedidos[0].sistema, /nome do jogo, como o de um jogo de verdade/);
+  assert.match(pedidos[0].sistema, /"Exploradores do Céu"/);
+  assert.match(pedidos[0].sistema, /Não repita só o assunto/);
   assert.equal(r.uso.length, 1);
   assert.equal(conferirPlano({ material: MATERIAL, materia: "Geografia", total: 200 }), null);
   assert.match(conferirPlano({ material: MATERIAL, materia: "Geografia", total: 201 })!, /entre 10 e 200/);
