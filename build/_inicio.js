@@ -161,7 +161,7 @@ function desenhar(){
   chip.style.background = p ? "var(" + p.cor + ")" : "";
   chip.classList.toggle("vazio-perfil", !p);
   chip.title = p ? p.nome : "Escolher aluno";
-  document.getElementById("subtitulo").textContent = p ? "Jogando como " + p.nome : "Escolha um jogo para começar.";
+  document.getElementById("subtitulo").textContent = p ? "Jogando como " + p.nome : "";
   pintarPerfis(); pintarDias(); pintarJogos(); pintarHistorico(); pintarAlbum(); pintarConta();
 }
 
@@ -194,16 +194,26 @@ function esc(t){ return String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&l
 
 /* ---------- dias seguidos e álbum (conquistas.js) ---------- */
 const _ic = n => '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
+/* O bichinho com uma frase só: os dias seguidos e o que falta no álbum
+   eram dois blocos; na entrada cabe uma fala curta, e o resto é o cartão
+   "Agora". */
+function falaDaSaudacao(d, nFig, jogou){
+  const prox = ACESSORIOS.find(a => nFig < a.min);
+  const falta = prox ? prox.min - nFig : 0;
+  const album = prox && falta <= 2
+    ? (falta === 1 ? "Falta 1 figurinha para " : "Faltam " + falta + " figurinhas para ") + prox.nome + "!" : "";
+  if(!jogou) return "Oi! Escolha um jogo para começar.";
+  if(d.jogouHoje && d.atual >= 2) return d.atual + " dias seguidos!" + (album ? " " + album : "");
+  if(!d.jogouHoje && d.atual >= 1) return "Jogue hoje para manter " + (d.atual > 1 ? "os seus " + d.atual + " dias" : "a sequência") + "!";
+  return album || "Que bom te ver de novo!";
+}
 function pintarDias(){
-  const c = document.getElementById("dias");
-  const d = diasSeguidos(historico());
-  if(!perfilAtual() || !d.atual){ c.innerHTML = ""; return; }
-  const n = d.atual + (d.atual === 1 ? " dia seguido" : " dias seguidos");
-  c.innerHTML = '<div class="dias' + (d.jogouHoje ? " feito" : "") + '">' + _ic("fogo")
-    + "<span><b>" + n + "</b>"
-    + (d.jogouHoje ? "Sequência garantida hoje! Bora mais uma partida?"
-                   : "Jogue hoje para não perder" + (d.atual > 1 ? " os seus " + d.atual + " dias!" : "!"))
-    + "</span></div>";
+  const c = document.getElementById("saudacao");
+  const h = historico(), d = diasSeguidos(h), n = figurinhasDe(h).length;
+  const jogou = h.length > 0 || Object.keys(BASES).some(j => Object.keys(progressoDe(j).missions || {}).length);
+  c.innerHTML = '<div class="saudacao' + (d.jogouHoje && d.atual >= 2 ? " em-fogo" : "") + '">'
+    + bichoSvg("mascoteInicio", bichoEscolhido(n), nivelDoMascote(n), "feliz")
+    + '<p class="fala">' + esc(falaDaSaudacao(d, n, jogou)) + "</p></div>";
 }
 function pintarAlbum(){
   const tem = new Set(figurinhasDe(historico()));
@@ -244,29 +254,68 @@ function pintarJogos(){
     e.textContent = feitas ? feitas + " de " + total + " missões" : "";
   });
 
-  /* Retomar: as últimas partidas quando existem; senão, as missões que
-     ficaram começadas e não concluídas — que o progresso guarda desde
-     sempre, mesmo sem nenhuma partida registrada. */
-  let itens = historico().filter(x => jogoDe(x.j)).slice(-3).reverse().map(x => ({
-    j: x.j, m: x.m, nota: pct(x.a, x.n) + "% · " + haQuanto(x.q)}));
-  if(!itens.length){
-    Object.keys(BASES).forEach(j => {
-      const ms = progressoDe(j).missions || {};
-      Object.entries(ms).forEach(([m, d]) => {
-        if(d && d.iniciada && !d.concluidas)
-          itens.push({j, m, nota: "começada, ainda não concluída"});
-      });
-    });
-    itens = itens.slice(0, 3);
-  }
-  const c = document.getElementById("retomar");
-  c.innerHTML = itens.length
-    ? '<h3>Continuar de onde parou</h3><div class="retomar">' + itens.map(x =>
-        '<a class="retomar-item" href="' + jogoDe(x.j).pagina + "#missao/" + encodeURIComponent(x.m) + '">'
-        + '<b>' + esc(nomeMissao(x.j, x.m)) + "</b>"
-        + '<span>' + esc(materiaDe(x.j)) + " · " + x.nota + "</span></a>").join("")
-      + "</div>"
-    : "";
+  pintarAgora();
+}
+
+/* ---------- agora: o próximo passo, um só ----------
+   A página inicial era uma lista de jogos; a pergunta de quem abre é "o que
+   eu faço agora?". O cartão responde com uma coisa só, olhando para onde
+   ela está estudando (o jogo da última partida):
+   jogo em criação > jogo criado e ainda não jogado > missão começada e não
+   terminada > missão com 1 estrela > a próxima missão por fazer > tudo
+   misturado. Quem nunca jogou não vê cartão: escolhe pela lista. */
+const _ATALHO = m => m === "all" || m === "review";
+const _estrelas = acc => acc >= 90 ? 3 : acc >= 70 ? 2 : 1;
+const _idHist = id => "g_" + String(id).replace(/[^a-z0-9]/gi, "").slice(0, 12).toLowerCase();
+function sugestaoAgora(){
+  if(emCriacao && !contaSemSessao)
+    return {acao: "Seu jogo está ficando pronto", jogo: emCriacao.titulo || "Jogo novo",
+            href: "gerar.html#criando", gerado: emCriacao, criando: true};
+  const h = historico();
+  const jogados = new Set(h.map(x => x.j));
+  // Sem sessão, a lista pede para entrar na conta: não sugerir o que ela esconde.
+  const novo = (contaSemSessao ? [] : ler(CRIADOS) || []).filter(c => !jogados.has(_idHist(c.id))
+    && (!c.criado || Date.now() - new Date(c.criado).getTime() < 14 * 864e5))[0];
+  if(novo) return {acao: "Jogo novo: " + novo.titulo, jogo: "Feito com o seu material",
+                   href: "jogar.html?id=" + encodeURIComponent(novo.id), gerado: novo};
+  const ult = h.filter(x => jogoDe(x.j)).pop();
+  let j = ult && ult.j;
+  if(!j) j = Object.keys(BASES).find(k => Object.values(progressoDe(k).missions || {}).some(m => m && m.iniciada));
+  if(!j) return null;
+  const g = jogoDe(j);
+  if(!PAGINA[j]) return {acao: "Jogar de novo: " + g.materia, jogo: "Feito com o seu material", href: g.pagina,
+                         gerado: (ler(CRIADOS) || []).find(c => _idHist(c.id) === j)};
+  const ms = Object.keys(MISSOES[j] || {}).filter(m => !_ATALHO(m));
+  const st = progressoDe(j).missions || {};
+  const nome = m => MISSOES[j][m] || m;
+  const ir = m => g.pagina + "#missao/" + encodeURIComponent(m);
+  const base = {jogo: g.materia, j};
+  let m = ms.find(k => st[k] && st[k].iniciada && !st[k].concluidas);
+  if(m) return {...base, acao: "Terminar " + nome(m), motivo: "Você parou no meio", href: ir(m)};
+  m = ms.filter(k => st[k] && st[k].concluidas && _estrelas(st[k].melhorAcc || 0) === 1)
+        .sort((a, b) => (st[a].melhorAcc || 0) - (st[b].melhorAcc || 0))[0];
+  if(m) return {...base, acao: "Buscar 2 estrelas em " + nome(m), motivo: "Você tem 1 estrela", href: ir(m)};
+  m = ms.find(k => !(st[k] && st[k].concluidas));
+  if(m) return {...base, acao: "Próxima missão: " + nome(m), href: ir(m)};
+  return {...base, acao: "Tudo misturado", motivo: "Todas as missões feitas", href: ir("all")};
+}
+function pintarAgora(){
+  const c = document.getElementById("agora"); if(!c) return;
+  const s = sugestaoAgora();
+  if(!s){ c.innerHTML = ""; return; }
+  // A cor e o desenho vêm do cartão do próprio jogo na lista.
+  const cartao = s.j && document.querySelector('.grade a.jogo[href="' + PAGINA[s.j] + '"]');
+  const jogo = cartao ? cartao.querySelector(".nome").textContent : s.jogo;
+  const li = cartao ? cartao.parentElement.className : "gerado";
+  const ic = cartao ? cartao.querySelector(".marca use").getAttribute("href") : "#i-livro";
+  const cor = s.gerado && typeof CORES_JOGO !== "undefined" && typeof corDoJogo === "function"
+    ? ' style="--cor-jogo:' + CORES_JOGO[corDoJogo(s.gerado)].valor + '"' : "";
+  c.innerHTML = '<ul class="agora-lista"><li class="' + li + (s.criando ? " criando" : "") + '"' + cor + '>'
+    + '<a class="agora" href="' + s.href + '">'
+    + '<svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><use href="' + ic + '"/></svg>'
+    + '<span class="agora-txt"><b>' + esc(s.acao) + "</b>"
+    + "<span>" + esc(jogo) + (s.motivo ? " · " + esc(s.motivo) : "") + "</span></span>"
+    + '<span class="agora-ir">' + (s.criando ? "Ver" : "Jogar") + " →</span></a></li></ul>";
 }
 
 function pintarHistorico(){
@@ -411,6 +460,8 @@ function pintarMeusJogos(){
     + '<span class="materia">' + esc(j.materia) + '</span>'
     + '<span><span class="nome">' + esc(j.titulo) + '</span>'
     + '<span class="desc">Criado ' + haQuanto(j.criado) + '.</span></span></a></li>').join("");
+  pintarAgora();
+  const t = document.getElementById("tituloGrade"); if(t) t.hidden = s.hidden;
 }
 
 async function buscarMeusJogos(){

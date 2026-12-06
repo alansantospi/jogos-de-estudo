@@ -1,0 +1,46 @@
+/* O cartão "Agora" da página inicial: um próximo passo só, e o certo para
+   cada situação. Quem nunca jogou não vê cartão; quem parou no meio de uma
+   missão é chamado de volta a ela; com 1 estrela, buscar a segunda; com o
+   jogo todo feito, o tudo misturado. */
+const falhas = [];
+localStorage.clear();
+await espere(() => typeof sugestaoAgora === "function");
+
+const CHAVE = "sky_progress_v1";
+const com = (missions, hist) => {
+  localStorage.setItem(CHAVE, JSON.stringify({items: {}, missions, trails: {}}));
+  localStorage.setItem("jogos_historico_v1", JSON.stringify(hist || [{j: "cien", m: "earth", a: 9, n: 10, q: Date.now()}]));
+  return sugestaoAgora();
+};
+const nomes = Object.keys(MISSOES.cien).filter(m => m !== "all" && m !== "review");
+
+if (sugestaoAgora()) falhas.push("quem nunca jogou ganhou cartão");
+
+let s = com({[nomes[0]]: {iniciada: true, concluidas: 1, melhorAcc: 95}, [nomes[1]]: {iniciada: true, concluidas: 0}});
+if (!s || !/^Terminar /.test(s.acao) || !s.href.endsWith("#missao/" + nomes[1]))
+  falhas.push("missão começada não foi a sugestão: " + JSON.stringify(s));
+
+s = com({[nomes[0]]: {iniciada: true, concluidas: 1, melhorAcc: 95}, [nomes[1]]: {iniciada: true, concluidas: 1, melhorAcc: 30}});
+if (!s || !/^Buscar 2 estrelas/.test(s.acao)) falhas.push("1 estrela não pediu a segunda: " + JSON.stringify(s));
+
+s = com({[nomes[0]]: {iniciada: true, concluidas: 1, melhorAcc: 95}});
+if (!s || !/^Próxima missão: /.test(s.acao) || !s.href.endsWith("#missao/" + nomes[1]))
+  falhas.push("não sugeriu a próxima missão: " + JSON.stringify(s));
+
+const todas = {}; nomes.forEach(m => todas[m] = {iniciada: true, concluidas: 1, melhorAcc: 95});
+s = com(todas);
+if (!s || s.acao !== "Tudo misturado") falhas.push("jogo todo feito não sugeriu o tudo misturado: " + JSON.stringify(s));
+
+/* Desenhado: um cartão só, com o nome do jogo e um link de verdade. */
+com({[nomes[0]]: {iniciada: true, concluidas: 1, melhorAcc: 95}});
+pintarAgora();
+const cartoes = document.querySelectorAll("#agora a.agora");
+if (cartoes.length !== 1) falhas.push(cartoes.length + " cartões Agora em vez de 1");
+else {
+  if (!/Exploradores do Céu/.test(cartoes[0].innerText)) falhas.push("o cartão não diz o jogo: " + cartoes[0].innerText);
+  if (!/^exploradores-do-ceu\.html#missao\//.test(cartoes[0].getAttribute("href"))) falhas.push("link errado: " + cartoes[0].getAttribute("href"));
+  if (/undefined/.test(cartoes[0].innerText)) falhas.push("'undefined' no cartão");
+}
+localStorage.clear();
+
+fim({ ok: falhas.length === 0, detalhes: falhas, resumo: "cinco situações do cartão Agora conferidas" });

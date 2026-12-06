@@ -33,15 +33,20 @@
 
   <!-- ---------------- jogos ---------------- -->
   <section id="v-jogos" class="vista">
-    <div id="dias"></div>
-    <div id="retomar"></div>
+    <div id="saudacao"></div>
+    <div id="agora"></div>
+    <section id="meusJogos" hidden>
+      <div class="titulo-meus"><h2>Meus jogos</h2><a href="gerar.html#meus">Editar ou apagar</a></div>
+      <ul class="grade" id="gradeMeus"></ul>
+    </section>
+    <h2 class="titulo-grade" id="tituloGrade" hidden>Jogos da escola</h2>
     <ul class="grade">
-      <li class="ingles"><a class="jogo" href="time-travel-english.html">
-        <svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-livro"/></svg>
-        <span class="materia">Inglês</span>
-        <span><span class="nome">Time Travel English</span>
-        <span class="desc">Present continuous, contrações, horas e rotina.</span></span>
-        <span class="mini" data-jogo="ing"></span>
+      <li class="arte"><a class="jogo" href="artes.html">
+        <svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-nota"/></svg>
+        <span class="materia">Arte</span>
+        <span><span class="nome">Ateliê</span>
+        <span class="desc">Melodia, harmonia e arranjo — e a pintura mural, até a Capela Sistina.</span></span>
+        <span class="mini" data-jogo="arte"></span>
       </a></li>
       <li class="ciencias"><a class="jogo" href="exploradores-do-ceu.html">
         <svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-terra"/></svg>
@@ -50,26 +55,12 @@
         <span class="desc">Movimento da Terra, fases da Lua, calendários e estrelas.</span></span>
         <span class="mini" data-jogo="cien"></span>
       </a></li>
-      <li class="historia"><a class="jogo" href="historia.html">
-        <svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-prensa"/></svg>
-        <span class="materia">História</span>
-        <span><span class="nome">Linhas do Tempo</span>
-        <span class="desc">Da imprensa de Gutenberg ao celular: telégrafo, cinema, internet.</span></span>
-        <span class="mini" data-jogo="hist"></span>
-      </a></li>
-      <li class="matematica"><a class="jogo" href="matematica.html">
-        <svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-regua"/></svg>
-        <span class="materia">Matemática</span>
-        <span><span class="nome">Régua e Compasso</span>
-        <span class="desc">Retas e ângulos, polígonos, simetria e os sólidos geométricos.</span></span>
-        <span class="mini" data-jogo="mat"></span>
-      </a></li>
-      <li class="gramatica"><a class="jogo" href="gramatica.html">
-        <svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-letras"/></svg>
-        <span class="materia">Gramática</span>
-        <span><span class="nome">Oficina das Palavras</span>
-        <span class="desc">Pronomes, o verbo por dentro e as preposições que ligam.</span></span>
-        <span class="mini" data-jogo="gram"></span>
+      <li class="microscopico"><a class="jogo" href="microscopico.html">
+        <svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lupa"/></svg>
+        <span class="materia">Ciências</span>
+        <span><span class="nome">Mundo Microscópico</span>
+        <span class="desc">Células, fungos, protozoários, algas, bactérias e vírus.</span></span>
+        <span class="mini" data-jogo="micro"></span>
       </a></li>
       <li class="geografia"><a class="jogo" href="geografia.html">
         <svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globo"/></svg>
@@ -78,6 +69,20 @@
         <span class="desc">Os três setores da economia, do campo à cidade.</span></span>
         <span class="mini" data-jogo="geo"></span>
       </a></li>
+      <li class="gramatica"><a class="jogo" href="gramatica.html">
+        <svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-letras"/></svg>
+        <span class="materia">Gramática</span>
+        <span><span class="nome">Oficina das Palavras</span>
+        <span class="desc">Pronomes, o verbo por dentro e as preposições que ligam.</span></span>
+        <span class="mini" data-jogo="gram"></span>
+      </a></li>
+      <li class="historia"><a class="jogo" href="historia.html">
+        <svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-prensa"/></svg>
+        <span class="materia">História</span>
+        <span><span class="nome">Linhas do Tempo</span>
+        <span class="desc">Da imprensa de Gutenberg ao celular: telégrafo, cinema, internet.</span></span>
+        <span class="mini" data-jogo="hist"></span>
+      </a></li>
       <li class="restaurante"><a class="jogo" href="restaurante.html">
         <svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-comida"/></svg>
         <span class="materia">Inglês</span>
@@ -85,25 +90,21 @@
         <span class="desc">Eating Out: comida, preços e pedidos no restaurante.</span></span>
         <span class="mini" data-jogo="rest"></span>
       </a></li>
-      <li class="microscopico"><a class="jogo" href="microscopico.html">
-        <svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lupa"/></svg>
-        <span class="materia">Ciências</span>
-        <span><span class="nome">Mundo Microscópico</span>
-        <span class="desc">Células, fungos, protozoários, algas, bactérias e vírus.</span></span>
-        <span class="mini" data-jogo="micro"></span>
+      <li class="ingles"><a class="jogo" href="time-travel-english.html">
+        <svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-livro"/></svg>
+        <span class="materia">Inglês</span>
+        <span><span class="nome">Time Travel English</span>
+        <span class="desc">Present continuous, contrações, horas e rotina.</span></span>
+        <span class="mini" data-jogo="ing"></span>
       </a></li>
-    <li class="arte"><a class="jogo" href="artes.html">
-        <svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-nota"/></svg>
-        <span class="materia">Arte</span>
-        <span><span class="nome">Ateliê</span>
-        <span class="desc">Melodia, harmonia e arranjo — e a pintura mural, até a Capela Sistina.</span></span>
-        <span class="mini" data-jogo="arte"></span>
+      <li class="matematica"><a class="jogo" href="matematica.html">
+        <svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-regua"/></svg>
+        <span class="materia">Matemática</span>
+        <span><span class="nome">Régua e Compasso</span>
+        <span class="desc">Retas e ângulos, polígonos, simetria e os sólidos geométricos.</span></span>
+        <span class="mini" data-jogo="mat"></span>
       </a></li>
     </ul>
-    <section id="meusJogos" hidden>
-      <div class="titulo-meus"><h2>Meus jogos</h2><a href="gerar.html#meus">Editar ou apagar</a></div>
-      <ul class="grade" id="gradeMeus"></ul>
-    </section>
     <footer><span class="legal"><a href="termos.html">Termos de uso</a> · <a href="privacidade.html">Privacidade</a></span></footer>
   </section>
 
