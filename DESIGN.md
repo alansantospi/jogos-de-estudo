@@ -259,6 +259,15 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
   Mudar" abre a janela de marcar e tirar; sem provas, "Tem prova chegando?
   Marque a data". Também se marca na tela de jogo pronto da criação ("É
   para a prova de quando?"). A prova que já passou some sozinha.
+- **Marcar a prova, premium.** A janela "Tem prova chegando?" mostra as
+  provas marcadas como cartões (a arte do jogo, "Prova quarta · faltam 3
+  dias"; tocar abre para mudar, × tira), e marca em dois passos: **1. de qual
+  jogo** (cartões com a cor, o padrão e o desenho de cada um, os que ela já
+  joga primeiro) e **2. quando** (fichas "Amanhã", "ter 8"… e "Outro dia",
+  que abre o calendário). Antes de marcar, a prévia: o selo da prova e o que
+  vai acontecer ("Até lá, o cartão do topo leva a revisar este jogo", ou a
+  partir de quando, se faltar mais de uma semana). No celular, gaveta. No
+  jogo pronto da criação, as mesmas fichas (na cor do jogo) e "Sem prova".
 - **Selo no canto da arte**, como num streaming, no máximo um por cartão:
   "Prova sexta" (escuro) > "Falta 1 missão" > "Novo" (jogo criado ainda não
   aberto). "Criado por você" ficou de fora: a fileira Meus jogos já diz.

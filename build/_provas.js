@@ -55,3 +55,23 @@ function quandoProva(iso, hoje){
 }
 const faltamDias = (iso, hoje) => { const n = diasAte(iso, hoje);
   return n === 0 ? "É hoje" : n === 1 ? "Falta 1 dia" : "Faltam " + n + " dias"; };
+
+/* As fichas de dia para marcar a prova: amanhã e os dias seguintes, em
+   palavras ("Amanhã", "sex 11"). "Outro dia" abre o calendário. */
+const DIAS_CURTOS = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+function diasProximos(n){
+  const r = [];
+  for(let i = 1; i <= n; i++){
+    const d = new Date(); d.setDate(d.getDate() + i);
+    r.push({iso: hojeIso(d), rotulo: i === 1 ? "Amanhã" : DIAS_CURTOS[d.getDay()] + " " + d.getDate()});
+  }
+  return r;
+}
+/* O que acontece com a prova marcada, numa frase. */
+function oQueAcontece(iso){
+  const n = diasAte(iso);
+  if(n <= 7) return "Até lá, o cartão do topo leva a revisar este jogo.";
+  const [a, m, d] = iso.split("-").map(Number), ini = new Date(a, m - 1, d - 7);
+  return "A partir de " + String(ini.getDate()).padStart(2, "0") + "/" + String(ini.getMonth() + 1).padStart(2, "0")
+    + ", uma semana antes, ele vira o destaque da página inicial.";
+}

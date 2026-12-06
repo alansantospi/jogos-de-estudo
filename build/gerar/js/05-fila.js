@@ -218,13 +218,27 @@ function linhaDaProva(id){
   const j = chaveDoCriado(id);
   const campo = el("input", {type: "date", id: "dataProva", min: hojeIso(), value: lerProvas()[j] || null});
   const ok = el("span", {class: "prova-ok", role: "status", "aria-live": "polite"});
-  campo.addEventListener("change", () => {
-    const v = /^\d{4}-\d{2}-\d{2}$/.test(campo.value) && diasAte(campo.value) >= 0 ? campo.value : null;
+  const fichas = el("div", {class: "fichas-dia", role: "radiogroup", "aria-label": "Dia da prova"});
+  const outro = el("label", {class: "outro-dia-pronto", hidden: true}, el("span", {}, "Dia"), campo);
+  const marcar = v => {
+    v = v && /^\d{4}-\d{2}-\d{2}$/.test(v) && diasAte(v) >= 0 ? v : null;
     marcarProva(j, v);
-    ok.textContent = v ? "Prova " + quandoProva(v) + ". O jogo aparece em destaque na semana da prova." : "";
-  });
-  return el("div", {class: "data-prova"},
-    el("label", {for: "dataProva"}, "É para a prova de quando?"), campo, ok);
+    ok.textContent = v ? "Prova " + quandoProva(v) + ". " + oQueAcontece(v) : "";
+    pintarFichas();
+  };
+  const pintarFichas = () => {
+    const atual = lerProvas()[j] || "", dias = diasProximos(6), deOutro = atual && !dias.some(d => d.iso === atual);
+    if(deOutro) outro.hidden = false;
+    fichas.replaceChildren(
+      ...dias.map(d => el("button", {type: "button", class: "ficha-dia", role: "radio", "aria-checked": String(d.iso === atual),
+                                    onclick: () => { outro.hidden = true; campo.value = d.iso; marcar(d.iso); }}, d.rotulo)),
+      el("button", {type: "button", class: "ficha-dia", role: "radio", "aria-checked": String(!!deOutro),
+                    onclick: () => { outro.hidden = false; campo.focus(); try{ campo.showPicker && campo.showPicker(); }catch(e){} }}, "Outro dia"),
+      atual ? el("button", {type: "button", class: "ficha-dia sem", onclick: () => { campo.value = ""; outro.hidden = true; marcar(null); }}, "Sem prova") : null);
+  };
+  campo.addEventListener("change", () => marcar(campo.value));
+  pintarFichas();
+  return el("div", {class: "data-prova"}, el("p", {class: "pergunta-prova"}, "É para uma prova? Quando?"), fichas, outro, ok);
 }
 
 async function tentarFaltas(){

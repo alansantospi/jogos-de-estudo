@@ -203,17 +203,24 @@
   <button class="fantasma fechar-prova" type="button" onclick="this.closest('dialog').close()">Fechar</button>
 </dialog>
 <!-- marcar a prova: aberta pela linha embaixo do cartão "Agora" -->
-<dialog id="dlgProvas" class="dlg-provas" aria-labelledby="tituloProvas">
-  <h2 id="tituloProvas">Datas de prova</h2>
-  <p>Com a prova a uma semana ou menos, o cartão do topo leva a revisar aquele jogo.</p>
-  <ul id="listaProvas" class="lista-provas"></ul>
-  <div class="nova-prova">
-    <label class="campo"><span>Jogo</span><select id="provaJogo"></select></label>
-    <label class="campo"><span>Dia da prova</span><input id="provaData" type="date"></label>
-    <button class="primario" type="button" onclick="salvarProva()">Marcar</button>
+<dialog id="dlgProvas" class="dlg-provas dlg-prova" aria-labelledby="tituloProvas">
+  <div class="prova-cabeca">
+    <h2 id="tituloProvas">Tem prova chegando?</h2>
+    <p>Na semana da prova, o jogo dela vira o destaque da página inicial.</p>
   </div>
+  <ul id="listaProvas" class="provas-marcadas" aria-label="Provas marcadas"></ul>
+  <h3 class="prova-passo"><b>1</b> De qual jogo?</h3>
+  <div id="provaJogos" class="prova-jogos" role="radiogroup" aria-label="Jogo da prova"></div>
+  <input type="hidden" id="provaJogo">
+  <h3 class="prova-passo"><b>2</b> Quando é a prova?</h3>
+  <div id="provaDias" class="prova-dias" role="radiogroup" aria-label="Dia da prova"></div>
+  <label class="outro-dia" id="outroDia" hidden><span>Dia</span><input id="provaData" type="date"></label>
+  <div id="provaPrevia" class="prova-previa" aria-live="polite"></div>
   <p id="provaRecado" class="recado" role="status" aria-live="polite"></p>
-  <button class="fantasma fechar-prova" type="button" onclick="this.closest('dialog').close()">Fechar</button>
+  <div class="prova-acoes">
+    <button class="fantasma" type="button" onclick="this.closest('dialog').close()">Fechar</button>
+    <button class="primario" type="button" id="botaoMarcar" onclick="salvarProva()" disabled>Marcar prova</button>
+  </div>
 </dialog>
 <script>/*MISSOES*/</script>
 <script>/*JS*/</script>

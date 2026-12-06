@@ -614,3 +614,16 @@ body.com-scanner{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.scanner-flash.on{animation:none}.scanner-disparo{transition:none}}
 @media (max-width:40rem){.ordem .nome{visibility:hidden}.ordem{grid-template-columns:auto 1fr auto}}
 .dica-nome{margin:-.5rem 0 .9rem;color:var(--texto-2);font-size:.875rem}
+/* A data da prova no pronto: fichas de dia, como na página inicial. */
+.data-prova{display:grid;gap:.6rem;margin:0 0 1.25rem}
+.pergunta-prova{margin:0;font-weight:800}
+.fichas-dia{display:flex;flex-wrap:wrap;gap:.45rem}
+.ficha-dia{min-height:2.75rem;padding:0 1rem;border-radius:999px;border:2px solid var(--risco);background:var(--carta);color:var(--texto);
+ font:inherit;font-weight:800;font-size:.9375rem;cursor:pointer}
+.ficha-dia:hover{border-color:var(--risco-forte)}
+.ficha-dia[aria-checked="true"]{background:var(--tom);border-color:var(--tom);color:#fff}
+.ficha-dia.sem{border-style:dashed;color:var(--texto-2)}
+.ficha-dia:focus-visible{outline:3px solid var(--tom);outline-offset:2px}
+.outro-dia-pronto{display:flex;align-items:center;gap:.6rem;font-weight:800}
+.outro-dia-pronto[hidden]{display:none}
+.outro-dia-pronto input{min-height:2.75rem;padding:.4rem .75rem;border:2px solid var(--risco);border-radius:var(--r);background:var(--carta);color:var(--texto);font:inherit;font-weight:700}

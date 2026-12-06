@@ -460,6 +460,13 @@ if (!$("criando").classList.contains("pronto")) falhas.push("pronto, a tela não
     if (lerProvas()[chaveDoCriado("jogo-srv")] !== d) falhas.push("a data da prova não ficou guardada: " + JSON.stringify(lerProvas()));
     campo.value = ""; campo.dispatchEvent(new Event("change"));
     if (Object.keys(lerProvas()).length) falhas.push("apagar a data não tirou a prova");
+    const fichas = [...$("andamento").querySelectorAll(".ficha-dia")];
+    if (fichas[0].textContent !== "Amanhã") falhas.push("pronto, sem as fichas de dia: " + fichas.map(f => f.textContent).join());
+    fichas[0].click();
+    if (lerProvas()[chaveDoCriado("jogo-srv")] !== diasProximos(1)[0].iso) falhas.push("a ficha Amanhã não marcou a prova");
+    const sem = [...$("andamento").querySelectorAll(".ficha-dia")].find(b => b.textContent === "Sem prova");
+    if (!sem) falhas.push("com prova marcada, não há como tirar");
+    else { sem.click(); if (Object.keys(lerProvas()).length) falhas.push("Sem prova não tirou"); }
   }
 }
 {
