@@ -147,6 +147,14 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
 - **Cartões de jogo com cara de figurinha** na página inicial: a arte é a
   cor da matéria (sólida nos dois temas, `--<matéria>-s`) com os raios das
   figurinhas e o desenho grande em branco; em pé, nas fileiras.
+- **Perfis com rosto.** O aluno aparece como o bichinho dele (o mesmo que
+  escolhe no Álbum, com os acessórios das figurinhas dele), num círculo claro
+  na cor do perfil, com aro na cor cheia: no seletor "Quem está jogando?",
+  no botão do topo da página inicial e no botão de perfil dos jogos
+  (`rostoDoPerfil`, em `motor/bicho.js`). Parado, sem respirar: vários na
+  mesma tela cansavam. Cada aluno novo começa com um bicho diferente entre os
+  abertos (Bolinha, Gato, Coelho); o antigo, sem escolha, fica com a Bolinha
+  e se distingue pela cor.
 - **Cada fileira com um formato**, como num streaming, para a tela não
   ser três vezes o mesmo cartão: **Continuar** deitado (17rem), com a arte
   inteira, a matéria em versalete, o nome e o próximo passo naquele jogo

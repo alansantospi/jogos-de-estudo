@@ -1999,10 +1999,12 @@ function pintarPerfil(){
   const p = perfilAtual();
   // Sem aluno, o desenho de uma pessoa: o "?" azul parecia ajuda e era o
   // botão mais forte do cabeçalho.
-  if(p) b.textContent = inicialDe(p.nome);
+  // Com aluno, o rosto dele: o bichinho, na cor do perfil.
+  if(p) b.innerHTML = rostoDoPerfil(p, "rostoPerfil");
   else b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-pessoa"/></svg>';
   b.classList.toggle("sem-perfil", !p);
-  b.style.background = p ? "var(" + p.cor + ")" : "";
+  b.classList.toggle("com-rosto", !!p);
+  if(p) b.style.setProperty("--cor-perfil", "var(" + p.cor + ")"); else b.style.removeProperty("--cor-perfil");
   b.setAttribute("aria-label", p ? "Perfil: " + p.nome + ". Trocar de aluno"
                                  : "Escolher quem está jogando");
   b.title = p ? p.nome : "Escolher aluno";

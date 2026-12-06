@@ -81,6 +81,20 @@ function guardarBicho(id){
   try{ localStorage.setItem(BICHO_CHAVE, id); }catch(e){}
 }
 
+/* O rosto do aluno: o bichinho dele, com as figurinhas dele (cada aluno
+   tem o seu histórico). Vai no seletor de alunos, no botão do topo da
+   página inicial e no botão de perfil dos jogos: entre irmãos que dividem o
+   tablet, achar o próprio perfil num relance. */
+const BICHOS_ABERTOS = BICHOS.filter(b => !b.min).map(b => b.id);
+function rostoDoPerfil(p, idSvg){
+  let h = [];
+  try{ h = JSON.parse(localStorage.getItem("jogos_historico_v1:" + p.id)) || []; }catch(e){}
+  const n = typeof figurinhasDe === "function" ? figurinhasDe(h).length : 0;
+  const b = BICHOS.find(x => x.id === p.bicho);
+  return bichoSvg(idSvg, b && n >= b.min ? b.id : "bolinha",
+                  typeof nivelDoMascote === "function" ? nivelDoMascote(n) : 0, "feliz rosto");
+}
+
 // O desenho com outro id (há vários na mesma página) e já vestido.
 function bichoSvg(id, bicho, nivel, classe){
   return _MASCOTE_SVG.replace('id="mascote"', 'id="' + id + '" data-bicho="' + bicho + '" data-nivel="' + (nivel || 0) + '"')
