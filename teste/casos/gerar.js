@@ -123,11 +123,66 @@ if (Math.max(volta.width, volta.height) !== 1568) falhas.push("a foto subiu com 
   $("fotografar").files = dt.files;
   $("fotografar").dispatchEvent(new Event("change"));
   if (escolhidos.length !== 1) falhas.push("a foto da câmera não entrou na fila: " + escolhidos.length);
-  if ($("cameraRotulo").textContent !== "Mais uma página") falhas.push("depois da foto, a câmera não oferece mais uma: " + $("cameraRotulo").textContent);
-  if ($("botaoLer").textContent !== "Criar jogo") falhas.push("o botão de ler: " + $("botaoLer").textContent);
+  if ($("cameraRotulo").textContent !== "Mais páginas") falhas.push("depois da foto, a câmera não oferece mais: " + $("cameraRotulo").textContent);
+  if ($("botaoLer").textContent !== "Criar jogo · 1 página") falhas.push("o botão de ler: " + $("botaoLer").textContent);
   if ($("fotografar").value) falhas.push("a câmera não ficou pronta para a próxima foto");
   tirar(0);
-  if ($("cameraRotulo").textContent !== "Fotografar página") falhas.push("sem fotos, a câmera não volta ao começo");
+  if ($("cameraRotulo").textContent !== "Fotografar páginas") falhas.push("sem fotos, a câmera não volta ao começo");
+}
+
+/* 9c. ordem das páginas: numeradas, as setas e o arrastar mudam a ordem */
+{
+  const f = n => new File([png], n, {type: "image/jpeg"});
+  adicionar([f("a.jpg"), f("b.jpg"), f("c.jpg")]);
+  const ordem = () => escolhidos.map(x => x.f.name).join();
+  const nums = [...document.querySelectorAll("#miniaturas .num-pagina")].map(e => e.textContent).join();
+  if (nums !== "1,2,3") falhas.push("miniaturas sem número: " + nums);
+  if (!document.querySelector("#miniaturas li:first-child .antes").disabled) falhas.push("a primeira página pode ir para antes");
+  document.querySelector("#miniaturas li:first-child .depois").click();
+  if (ordem() !== "b.jpg,a.jpg,c.jpg") falhas.push("a seta não trocou a ordem: " + ordem());
+  moverPara(2, 0);
+  if (ordem() !== "c.jpg,b.jpg,a.jpg") falhas.push("arrastar não mudou a ordem: " + ordem());
+  while (escolhidos.length) tirar(0);
+}
+
+/* 9d. foto escura ou tremida avisada na hora */
+{
+  const pagina = (blur, escuro) => { const c = document.createElement("canvas"); c.width = 900; c.height = 1200;
+    const x = c.getContext("2d"); x.fillStyle = escuro ? "#2a2620" : "#f4efe2"; x.fillRect(0, 0, 900, 1200);
+    x.filter = blur ? "blur(" + blur + "px)" : "none"; x.fillStyle = "#222"; x.font = "22px serif";
+    for (let l = 0; l < 30; l++) x.fillText("O setor primário retira recursos da natureza, como na agricultura.", 50, 80 + l * 36);
+    const d = document.createElement("canvas"); d.width = 320; d.height = 427; const g = d.getContext("2d"); g.drawImage(c, 0, 0, 320, 427);
+    return qualidadeDaFoto(g.getImageData(0, 0, 320, 427)); };
+  if (pagina(0) !== "") falhas.push("página nítida avisada: " + pagina(0));
+  if (pagina(6) !== "Tremida") falhas.push("página tremida não avisada: " + pagina(6));
+  if (pagina(0, true) !== "Escura") falhas.push("página escura não avisada: " + pagina(0, true));
+}
+
+/* 9e. modo scanner: a câmera fica aberta, uma foto atrás da outra, Pronto põe todas na fila */
+{
+  const antes = navigator.mediaDevices && navigator.mediaDevices.getUserMedia;
+  const tela2 = document.createElement("canvas"); tela2.width = 640; tela2.height = 480;
+  const ctx = tela2.getContext("2d"); ctx.fillStyle = "#f4efe2"; ctx.fillRect(0, 0, 640, 480);
+  const fluxo = tela2.captureStream(15);
+  Object.defineProperty(navigator, "mediaDevices", {configurable: true, value: {getUserMedia: async () => fluxo}});
+  $("camera").click();
+  await espere(() => document.querySelector(".scanner video") && document.querySelector(".scanner video").videoWidth > 0, 4000);
+  const disparo = document.querySelector(".scanner-disparo");
+  disparo.click(); await espere(() => /1 página/.test(document.querySelector(".scanner-conta").textContent));
+  disparo.click(); await espere(() => /2 páginas/.test(document.querySelector(".scanner-conta").textContent));
+  if (escolhidos.length) falhas.push("as fotos do scanner entraram antes do Pronto");
+  document.querySelector(".scanner-pronto").click();
+  if (document.querySelector(".scanner")) falhas.push("Pronto não fechou a câmera");
+  if (escolhidos.length !== 2) falhas.push("o scanner pôs " + escolhidos.length + " fotos em vez de 2");
+  if (fluxo.getTracks().some(t => t.readyState === "live")) falhas.push("a câmera continuou ligada depois do Pronto");
+  while (escolhidos.length) tirar(0);
+  /* Câmera negada: avisa e passa a usar a câmera do sistema. */
+  Object.defineProperty(navigator, "mediaDevices", {configurable: true, value: {getUserMedia: async () => { throw new Error("negado"); }}});
+  $("camera").click();
+  await espere(() => !document.querySelector(".scanner") && /Toque em “Fotografar páginas” de novo/.test($("recado").textContent), 3000);
+  if (!_cameraNativa) falhas.push("com a câmera negada, não voltou à câmera do sistema");
+  _cameraNativa = false; recado("");
+  if (antes) Object.defineProperty(navigator, "mediaDevices", {configurable: true, value: {getUserMedia: antes}});
 }
 
 /* 10. a leitura: o ilegível fica desmarcado e avisado, a letra de mão fora */

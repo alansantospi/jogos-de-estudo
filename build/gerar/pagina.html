@@ -86,7 +86,7 @@
     <!-- No celular, o gesto real é fotografar o livro aberto: a câmera
          traseira abre direto, uma página por vez. -->
     <label class="botao primario grande camera" id="camera">
-      <svg aria-hidden="true"><use href="#i-camera"/></svg><span id="cameraRotulo">Fotografar página</span>
+      <svg aria-hidden="true"><use href="#i-camera"/></svg><span id="cameraRotulo">Fotografar páginas</span>
       <input id="fotografar" type="file" accept="image/*" capture="environment">
     </label>
     <label class="solta" id="solta">
@@ -96,6 +96,7 @@
       <input id="arquivos" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" multiple>
     </label>
     <ul class="miniaturas" id="miniaturas"></ul>
+    <p class="aviso-fotos" id="avisoFotos" role="status" aria-live="polite"></p>
     <div class="acoes">
       <button class="botao primario grande" id="botaoLer" type="button" disabled>Criar jogo</button>
     </div>
