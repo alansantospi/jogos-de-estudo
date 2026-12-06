@@ -756,23 +756,79 @@ function linhaDasProvas(){
   return '<p class="provas">Prova: ' + l.map(([j, d]) => '<span class="junto"><b>' + esc(_nomeDoJogo(j)) + "</b> " + quandoProva(d) + "</span>").join(" · ")
     + ' <button type="button" class="link" onclick="abrirProvas()">Mudar</button></p>';
 }
+/* Os jogos para escolher: os que ela já joga primeiro (a ordem de
+   Continuar), depois os criados, depois os outros por nome. */
 function _jogosParaProva(){
-  const prontos = Object.keys(PAGINA).map(j => [j, _nomeDoJogo(j)]);
-  const criados = contaSemSessao ? [] : (ler(CRIADOS) || []).map(c => [_idHist(c.id), c.titulo || c.materia || "Meu jogo"]);
-  return [...criados, ...prontos.sort((a, b) => a[1].localeCompare(b[1], "pt-BR"))];
+  const jogados = [...document.querySelectorAll("#filaContinuar a.jogo")].map(a => Object.keys(PAGINA).find(j => PAGINA[j] === a.getAttribute("href"))).filter(Boolean);
+  const prontos = Object.keys(PAGINA).filter(j => !jogados.includes(j)).sort((a, b) => _nomeDoJogo(a).localeCompare(_nomeDoJogo(b), "pt-BR"));
+  const criados = contaSemSessao ? [] : (ler(CRIADOS) || []).map(c => _idHist(c.id));
+  return [...jogados, ...criados, ...prontos];
 }
+/* A cor, o padrão e o desenho de um jogo, tirados do cartão dele na página. */
+function _arteDoJogo(j){
+  const a = PAGINA[j] ? document.querySelector('#v-jogos a.jogo[href="' + PAGINA[j] + '"]')
+    : [...document.querySelectorAll("#gradeMeus a.jogo")].find(x => _idHist(decodeURIComponent((x.getAttribute("href") || "").split("id=")[1] || "")) === j);
+  if(!a) return {estilo: "", ic: "livro"};
+  const css = getComputedStyle(a);
+  return {estilo: ["--sol", "--pa", "--pt", "--acento"].map(k => k + ":" + css.getPropertyValue(k)).join(";"),
+          ic: a.querySelector(".marca use").getAttribute("href").slice(3)};
+}
+const _miniArte = (j, cls) => { const v = _arteDoJogo(j);
+  return '<span class="' + cls + '" style="' + v.estilo + '"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-' + v.ic + '"/></svg></span>'; };
+
+let _provaJogo = "", _provaDia = "";
 function pintarListaProvas(){
-  const l = Object.entries(lerProvas()).filter(([j]) => jogoDe(j)).sort((a, b) => a[1] < b[1] ? -1 : 1);
-  document.getElementById("listaProvas").innerHTML = l.map(([j, d]) =>
-    "<li><span><b>" + esc(_nomeDoJogo(j)) + "</b> " + quandoProva(d) + " · " + faltamDias(d).toLowerCase() + "</span>"
-    + '<button type="button" class="fantasma" onclick="tirarProva(\'' + j + '\')" aria-label="Tirar a prova de '
-    + esc(_nomeDoJogo(j)) + '">Tirar</button></li>').join("");
-  const sel = document.getElementById("provaJogo");
-  sel.innerHTML = _jogosParaProva().map(([j, n]) => '<option value="' + esc(j) + '">' + esc(n) + "</option>").join("");
+  const marcadas = Object.entries(lerProvas()).filter(([j]) => jogoDe(j)).sort((a, b) => a[1] < b[1] ? -1 : 1);
+  document.getElementById("listaProvas").innerHTML = marcadas.map(([j, d]) =>
+    '<li class="prova-marcada">'
+    + '<button type="button" class="prova-editar" onclick="editarProva(\'' + j + '\')" aria-label="Mudar a prova de ' + esc(_nomeDoJogo(j)) + '">'
+    + _miniArte(j, "prova-arte") + '<span class="prova-txt"><b>' + esc(_nomeDoJogo(j)) + "</b>"
+    + "<span>Prova " + quandoProva(d) + " · " + faltamDias(d).toLowerCase() + "</span></span></button>"
+    + '<button type="button" class="prova-tirar" onclick="tirarProva(\'' + j + '\')" aria-label="Tirar a prova de ' + esc(_nomeDoJogo(j)) + '">'
+    + '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-xis"/></svg></button></li>').join("");
+  document.getElementById("provaJogos").innerHTML = _jogosParaProva().map(j =>
+    '<button type="button" class="prova-jogo" role="radio" aria-checked="' + (j === _provaJogo) + '" data-jogo="' + esc(j) + '" onclick="escolherJogoDaProva(\'' + j + '\')">'
+    + _miniArte(j, "prova-jogo-arte") + '<span class="prova-jogo-nome">' + esc(_nomeDoJogo(j)) + "</span></button>").join("");
+  const dias = diasProximos(8);
+  const outro = _provaDia && !dias.some(d => d.iso === _provaDia);
+  document.getElementById("provaDias").innerHTML = dias.map(d =>
+    '<button type="button" class="prova-dia" role="radio" aria-checked="' + (d.iso === _provaDia) + '" onclick="escolherDiaDaProva(\'' + d.iso + '\')">' + d.rotulo + "</button>").join("")
+    + '<button type="button" class="prova-dia" role="radio" aria-checked="' + outro + '" onclick="outroDiaDaProva()">Outro dia</button>';
+  document.getElementById("outroDia").hidden = !outro && document.getElementById("outroDia").hidden;
   const d = document.getElementById("provaData");
-  d.min = hojeIso();
+  d.min = hojeIso(); d.value = _provaDia;
+  document.getElementById("provaJogo").value = _provaJogo;
+  pintarPreviaProva();
+  // O jogo escolhido à vista na faixa, mesmo que esteja no fim dela.
+  const sel = document.querySelector('.prova-jogo[aria-checked="true"]');
+  if(sel) sel.scrollIntoView({block: "nearest", inline: "nearest"});
 }
+function pintarPreviaProva(){
+  const j = document.getElementById("provaJogo").value, dia = document.getElementById("provaData").value;
+  const ok = j && /^\d{4}-\d{2}-\d{2}$/.test(dia) && diasAte(dia) >= 0;
+  document.getElementById("botaoMarcar").disabled = !ok;
+  document.getElementById("provaPrevia").innerHTML = ok
+    ? _miniArte(j, "previa-prova-arte") + '<span class="previa-prova-txt"><span class="selo-prova">Prova ' + quandoProva(dia) + " · " + faltamDias(dia) + "</span>"
+      + "<b>" + esc(_nomeDoJogo(j)) + "</b><span>" + oQueAcontece(dia) + "</span></span>" : "";
+}
+function escolherJogoDaProva(j){
+  _provaJogo = j;
+  const atual = lerProvas()[j];
+  if(atual) _provaDia = atual;
+  pintarListaProvas();
+  const b = document.querySelector('.prova-jogo[data-jogo="' + j + '"]'); if(b) b.focus({preventScroll: true});
+}
+function escolherDiaDaProva(iso){ _provaDia = iso; document.getElementById("outroDia").hidden = true; pintarListaProvas(); }
+function outroDiaDaProva(){
+  const o = document.getElementById("outroDia"); o.hidden = false;
+  const d = document.getElementById("provaData"); d.focus();
+  try{ d.showPicker && d.showPicker(); }catch(e){}
+}
+function editarProva(j){ _provaJogo = j; _provaDia = lerProvas()[j] || ""; pintarListaProvas();
+  const b = document.querySelector('.prova-jogo[data-jogo="' + j + '"]'); if(b) b.scrollIntoView({block: "nearest"}); }
 function abrirProvas(){
+  _provaJogo = ""; _provaDia = "";
+  document.getElementById("outroDia").hidden = true;
   pintarListaProvas();
   document.getElementById("provaRecado").textContent = "";
   document.getElementById("dlgProvas").showModal();
@@ -781,12 +837,19 @@ function _depoisDaProva(){ pintarListaProvas(); pintarJogos(); pintarMeusJogos()
 function salvarProva(){
   const j = document.getElementById("provaJogo").value, d = document.getElementById("provaData");
   const r = document.getElementById("provaRecado");
+  if(!j){ r.textContent = "Escolha o jogo da prova."; return; }
   if(!/^\d{4}-\d{2}-\d{2}$/.test(d.value) || diasAte(d.value) < 0){ r.textContent = "Escolha um dia de hoje em diante."; return d.focus(); }
-  marcarProva(j, d.value); d.value = "";
-  r.textContent = "Marcada.";
+  marcarProva(j, d.value);
+  r.textContent = "Marcada: " + _nomeDoJogo(j) + ", prova " + quandoProva(d.value) + ".";
+  _provaJogo = ""; _provaDia = ""; document.getElementById("outroDia").hidden = true;
   _depoisDaProva();
 }
-function tirarProva(j){ marcarProva(j, null); _depoisDaProva(); }
+function tirarProva(j){ marcarProva(j, null); if(_provaJogo === j){ _provaJogo = ""; _provaDia = ""; } _depoisDaProva(); }
+addEventListener("DOMContentLoaded", () => {
+  const d = document.getElementById("provaData");
+  if(d) d.addEventListener("input", () => { _provaDia = d.value; pintarPreviaProva();
+    document.querySelectorAll(".prova-dia").forEach(b => b.setAttribute("aria-checked", b.textContent === "Outro dia" ? "true" : "false")); });
+});
 
 function pintarHistorico(){
   /* Duas fontes, com papéis diferentes:

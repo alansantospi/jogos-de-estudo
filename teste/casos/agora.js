@@ -117,6 +117,31 @@ salvarProva();
 if (lerProvas().mat !== daqui(5)) falhas.push("marcar pela janela não guardou");
 tirarProva("mat");
 if (lerProvas().mat) falhas.push("tirar pela janela não tirou");
+/* O jeito de quem usa: o cartão do jogo, a ficha do dia, a prévia, Marcar. */
+abrirProvas();
+if (!document.getElementById("botaoMarcar").disabled) falhas.push("Marcar ligado sem jogo e dia");
+const cartaoGeo = document.querySelector('.prova-jogo[data-jogo="geo"]');
+if (!cartaoGeo) falhas.push("a janela não mostra o cartão de cada jogo");
+else {
+  cartaoGeo.click();
+  const fichas = [...document.querySelectorAll(".prova-dia")];
+  if (fichas[0].textContent !== "Amanhã" || fichas[fichas.length - 1].textContent !== "Outro dia") falhas.push("fichas de dia: " + fichas.map(f => f.textContent).join());
+  fichas[2].click();
+  const previa = document.getElementById("provaPrevia").textContent;
+  if (!/^Prova .* · Faltam 3 dias/.test(previa.replace(/^\s+/, "")) || !/Campo e Cidade/.test(previa)) falhas.push("a prévia: " + previa);
+  if (document.getElementById("botaoMarcar").disabled) falhas.push("Marcar continua desligado com jogo e dia");
+  document.getElementById("botaoMarcar").click();
+  if (lerProvas().geo !== daqui(3)) falhas.push("marcar pelas fichas não guardou: " + JSON.stringify(lerProvas()));
+  const marcada = [...document.querySelectorAll("#listaProvas .prova-editar")].find(b => /Campo e Cidade/.test(b.textContent));
+  if (!marcada || !/Campo e Cidade/.test(marcada.textContent)) falhas.push("a prova marcada não virou cartão na janela");
+  else {
+    marcada.click();
+    if (document.getElementById("provaJogo").value !== "geo" || document.getElementById("provaData").value !== daqui(3))
+      falhas.push("tocar na prova marcada não a abre para mudar");
+    marcada.parentElement.querySelector(".prova-tirar").click();
+    if (lerProvas().geo) falhas.push("o × não tirou a prova");
+  }
+}
 document.getElementById("dlgProvas").close();
 localStorage.clear(); pintarJogos();
 

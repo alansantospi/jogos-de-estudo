@@ -683,3 +683,69 @@ a.jogo .marca,a.agora .marca,.previa .marca{color:var(--acento)}
 .dlg-bicho{max-height:calc(100dvh - 2rem);overflow:auto}
 .dlg-bicho .bichos{grid-template-columns:repeat(auto-fill,minmax(5.6rem,1fr));gap:var(--s-2)}
 .status-conta{margin:0;color:var(--texto-2);font-weight:700}
+
+/* ---------- marcar a prova, premium ----------
+   Escolher o jogo pelos cartões (cor e desenho de cada um), o dia por fichas
+   ("Amanhã", "sex 11"; "Outro dia" abre o calendário) e ver, antes de marcar,
+   o selo e o que vai acontecer. As marcadas viram cartões com a contagem. */
+.dlg-prova{width:min(40rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);overflow:auto;padding:var(--s-5) var(--s-5) 0}
+.prova-cabeca h2{margin:0 0 var(--s-1);font-size:1.75rem}
+.prova-cabeca p{margin:0 0 var(--s-4);color:var(--texto-2)}
+.provas-marcadas{list-style:none;margin:0 0 var(--s-4);padding:0;display:grid;gap:var(--s-2)}
+.provas-marcadas:empty{display:none}
+.prova-marcada{display:flex;align-items:center;gap:var(--s-2);padding:var(--s-2);border-radius:var(--r-g);
+  background:color-mix(in oklch,var(--texto) 5%,var(--carta));border:2px solid var(--risco)}
+.prova-editar{flex:1;display:flex;align-items:center;gap:var(--s-3);min-width:0;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.prova-txt{display:grid;min-width:0}
+.prova-txt b{font-family:var(--display);font-size:1.0625rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prova-txt span{color:var(--texto-2);font-weight:700;font-size:.875rem}
+.prova-tirar{display:grid;place-items:center;flex:none;width:2.75rem;height:2.75rem;padding:0;border:0;border-radius:50%;background:none;color:var(--texto-2);cursor:pointer}
+.prova-tirar svg{width:1.1rem;height:1.1rem}
+.prova-tirar:hover{background:var(--risco);color:var(--texto)}
+.prova-arte,.prova-jogo-arte,.previa-prova-arte{display:grid;place-items:center;flex:none;border-radius:var(--r);color:var(--acento,#fff);
+  background:var(--pa),radial-gradient(circle at 50% 45%,color-mix(in oklch,var(--sol,var(--ingles-s)) 92%,white),var(--sol,var(--ingles-s)) 70%);
+  background-size:var(--pt),100% 100%}
+.prova-arte{width:3rem;height:3rem}
+.prova-arte svg{width:1.5rem;height:1.5rem}
+.prova-passo{display:flex;align-items:center;gap:var(--s-2);margin:var(--s-4) 0 var(--s-2);font-size:1.0625rem}
+.prova-passo b{display:grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--texto);color:var(--fundo);font-size:.8125rem}
+.prova-jogos{display:grid;grid-auto-flow:column;grid-auto-columns:7.5rem;gap:var(--s-2);overflow-x:auto;padding:var(--s-1) 2px var(--s-2);
+  scroll-snap-type:x proximity;scrollbar-width:thin}
+.prova-jogo{display:grid;gap:var(--s-1);justify-items:start;padding:var(--s-2);border-radius:var(--r-g);border:2px solid var(--risco);
+  background:var(--carta);color:var(--texto);cursor:pointer;font:inherit;text-align:left;scroll-snap-align:start;transition:transform 120ms var(--saida),border-color 120ms}
+.prova-jogo-arte{width:100%;aspect-ratio:16 / 10}
+.prova-jogo-arte svg{width:1.9rem;height:1.9rem}
+.prova-jogo-nome{font-weight:800;font-size:.8125rem;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.prova-jogo:hover{border-color:var(--texto-2)}
+.prova-jogo[aria-checked="true"]{border-color:var(--texto);box-shadow:0 0 0 2px var(--texto);transform:translateY(-2px)}
+.prova-dias{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.prova-dia{min-height:2.75rem;padding:0 var(--s-4);border-radius:999px;border:2px solid var(--risco);background:var(--carta);color:var(--texto);
+  font-family:var(--corpo);font-weight:800;font-size:.9375rem;cursor:pointer}
+.prova-dia:hover{border-color:var(--texto-2)}
+.prova-dia[aria-checked="true"]{background:var(--texto);border-color:var(--texto);color:var(--fundo)}
+.prova-jogo:focus-visible,.prova-dia:focus-visible,.prova-editar:focus-visible,.prova-tirar:focus-visible{outline:3px solid var(--texto);outline-offset:2px}
+.outro-dia{display:flex;align-items:center;gap:var(--s-3);margin-top:var(--s-3);font-weight:800}
+.outro-dia[hidden]{display:none}
+.outro-dia input{min-height:2.75rem;padding:0 var(--s-3);border:2px solid var(--risco);border-radius:var(--r);background:var(--fundo);color:var(--texto);font:inherit;font-weight:700}
+.prova-previa{display:flex;align-items:center;gap:var(--s-4);margin-top:var(--s-4);padding:var(--s-3);border-radius:var(--r-g);
+  background:color-mix(in oklch,var(--texto) 5%,var(--carta));border:2px dashed var(--risco)}
+.prova-previa:empty{display:none}
+.previa-prova-arte{width:5rem;height:5rem;border-radius:var(--r-g)}
+.previa-prova-arte svg{width:2.25rem;height:2.25rem}
+.previa-prova-txt{display:grid;gap:3px;min-width:0}
+.previa-prova-txt b{font-family:var(--display);font-size:1.25rem}
+.previa-prova-txt > span:last-child{color:var(--texto-2);font-size:.875rem;font-weight:700}
+.selo-prova{justify-self:start;padding:.2rem .55rem;border-radius:.4rem;background:oklch(27% 0.03 265);color:#fff;
+  font-family:var(--display);font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.dlg-prova .recado:empty{display:none}
+.prova-acoes{position:sticky;bottom:0;display:flex;justify-content:flex-end;gap:var(--s-2);margin:var(--s-4) calc(var(--s-5) * -1) 0;
+  padding:var(--s-3) var(--s-5) var(--s-4);background:var(--carta);border-top:1px solid var(--risco)}
+.prova-acoes .primario:disabled{opacity:.45;cursor:default}
+@media (max-width:40rem){
+  .dlg-prova{width:100%;max-width:none;max-height:92dvh;margin:auto 0 0;border-radius:var(--r-g) var(--r-g) 0 0;padding:var(--s-5) var(--s-4) 0;
+    animation:gaveta 220ms var(--saida) both}
+  .prova-acoes{margin:var(--s-4) calc(var(--s-4) * -1) 0;padding:var(--s-3) var(--s-4) calc(var(--s-4) + env(safe-area-inset-bottom))}
+  .prova-acoes .primario{flex:1}
+  .prova-cabeca h2{font-size:1.5rem}
+}
+@media (prefers-reduced-motion:reduce){.dlg-prova{animation:none}.prova-jogo{transition:none}}
