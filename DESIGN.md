@@ -137,6 +137,12 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
   cada cartão; no desktop, setas no título, só quando a fileira não cabe.
   Por situação, e não por matéria: com 9 jogos seriam 7 fileiras, 5 com um
   cartão só. Uma matéria ganha fileira própria quando passar de uns 3 jogos.
+  No desktop (≥64rem) a página vai até 74rem, as fileiras correm até a borda
+  da janela, o topo é uma linha só (título, abas, perfil, a partir de 56rem)
+  e o bichinho fica ao lado do cartão "Agora". No celular o bichinho espia
+  pelo canto do cartão e a fala dele é a primeira linha; os cartões das
+  fileiras ficam sem a descrição. Histórico e Conta continuam em 52rem: são
+  telas de ler.
   `sugestaoAgora` e `pintarFileiras`, com teste em `teste/casos/agora.js`.
 - **Cartões de jogo com cara de figurinha** na página inicial: a arte é a
   cor da matéria (sólida nos dois temas, `--<matéria>-s`) com os raios das

@@ -57,6 +57,15 @@ localStorage.clear(); pintarJogos();
 if (!document.getElementById("secContinuar").hidden) falhas.push("Continuar apareceu vazio");
 if (nomesDe("filaComecar").length !== 9) falhas.push("sem progresso, Para começar não tem os nove");
 
+/* Trocar de aba esconde os jogos: no desktop a grade da entrada já venceu
+   o hidden e o Histórico aparecia embaixo dos jogos. */
+for (const v of ["historico", "album", "conta"]) {
+  ir(v);
+  const vistas = [...document.querySelectorAll(".vista")].filter(x => getComputedStyle(x).display !== "none").map(x => x.id);
+  if (vistas.join() !== "v-" + v) falhas.push("na aba " + v + " aparecem: " + vistas.join());
+}
+ir("jogos");
+
 /* Missão começada em outro jogo: a linha "Também começou", sem repetir a do cartão. */
 localStorage.setItem("historia_progress_v1", JSON.stringify({items: {}, missions: {imprensa: {iniciada: true, concluidas: 0}}, trails: {}}));
 com({[nomes[0]]: {iniciada: true, concluidas: 1, melhorAcc: 95}, [nomes[1]]: {iniciada: true, concluidas: 0}});
