@@ -161,6 +161,26 @@ if (!document.querySelector('.abas a[href="gerar.html"]')) falhas.push("o índic
   if (getComputedStyle(document.body).backgroundColor === fundo && !matchMedia("(prefers-color-scheme:dark)").matches)
     falhas.push("o tema escuro escolhido não mudou o fundo");
   localStorage.removeItem("tema");
+  /* Álbum primeiro, prêmios no fim; trocar o bichinho também pelo menu. */
+  const titulos = [...document.querySelectorAll("#v-album h2")].map(h => h.textContent);
+  if (titulos.join() !== "Álbum de figurinhas,Prêmios") falhas.push("ordem do Álbum: " + titulos.join());
+  if (document.querySelectorAll("#enfeites .enfeite").length !== ACESSORIOS.length) falhas.push("os enfeites não aparecem nos prêmios");
+  document.getElementById("chipPerfil").click();
+  const troca = [...menu.querySelectorAll(".menu-link")].find(b => /Trocar meu bichinho/.test(b.textContent));
+  if (!troca) falhas.push("o menu não oferece trocar o bichinho");
+  else {
+    troca.click();
+    const dlg = document.getElementById("dlgBicho");
+    if (!dlg.open) falhas.push("trocar o bichinho não abriu a janela");
+    if (document.querySelector("#bichosAbertos .fig-falta")) falhas.push("a troca mostra bicho trancado");
+    if (!menu.hidden) falhas.push("o menu ficou aberto por trás da troca");
+    const outro = [...document.querySelectorAll("#bichosAbertos .bicho:not(.escolhido)")][0];
+    outro.click();
+    const escolhido = bichoEscolhido(figurinhasDe(historico()).length);
+    if (document.querySelector("#chipPerfil .mascote").dataset.bicho !== escolhido || escolhido === c.bicho)
+      falhas.push("trocar pela janela não trocou o rosto");
+    dlg.close();
+  }
   localStorage.clear(); desenhar();
   if (document.querySelector("#chipPerfil .mascote")) falhas.push("sem aluno, o topo ainda mostra um rosto");
 }

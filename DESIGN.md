@@ -185,6 +185,15 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
   com fundo translúcido e desfocado de ponta a ponta e uma linha fina
   embaixo. Flutuar a meio centímetro do alto deixava uma fresta por onde o
   conteúdo passava.
+- **Álbum primeiro, prêmios no fim.** A aba Álbum abre com as figurinhas: a
+  conta, o próximo prêmio ("Com 9, você ganha uma coroa!", bicho ou enfeite,
+  o mais perto) e uma barra; depois a grade. No fim, **Prêmios**: os bichos
+  (abertos para escolher, trancados com "abre com N figurinhas") e os
+  **enfeites** do bichinho (chapéu, medalha, coroa, brilho), o bicho do aluno
+  vestido até ali, os que faltam em cinza. O bicho é prêmio do álbum, mas
+  também é o rosto do aluno: **"Trocar meu bichinho"** no menu do aluno abre
+  uma janela só com os abertos, e diz quantos faltam abrir, com link para o
+  álbum.
 - **Perfis com rosto.** O aluno aparece como o bichinho dele (o mesmo que
   escolhe no Álbum, com os acessórios das figurinhas dele), num círculo claro
   na cor do perfil, com aro na cor cheia: no seletor "Quem está jogando?",

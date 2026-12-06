@@ -178,12 +178,15 @@
 
   <!-- ---------------- álbum ---------------- -->
   <section id="v-album" class="vista">
-    <h2>Seu bichinho</h2>
-    <p class="album-conta">Ele joga com você em todos os jogos. Toque para escolher.</p>
-    <div id="bichos" class="bichos"></div>
     <h2>Álbum de figurinhas</h2>
     <p id="albumConta" class="album-conta"></p>
+    <div id="albumBarra" class="album-barra" aria-hidden="true"><span></span></div>
     <div id="album" class="album"></div>
+    <h2 class="titulo-premios">Prêmios</h2>
+    <p class="album-conta">As figurinhas abrem bichos novos e enfeitam o seu. Toque num bicho aberto para ele jogar com você.</p>
+    <div id="bichos" class="bichos"></div>
+    <h3 class="titulo-enfeites">Enfeites do bichinho</h3>
+    <ul id="enfeites" class="enfeites"></ul>
   </section>
 
   <!-- ---------------- conta ---------------- -->
@@ -191,6 +194,14 @@
     <div id="conta"></div>
   </section>
 </div>
+<!-- trocar o bichinho: aberta pelo menu do aluno -->
+<dialog id="dlgBicho" class="dlg-provas dlg-bicho" aria-labelledby="tituloBicho">
+  <h2 id="tituloBicho">Trocar meu bichinho</h2>
+  <p>Ele joga com você e é o seu rosto no topo.</p>
+  <div id="bichosAbertos" class="bichos"></div>
+  <p class="mais-bichos" id="maisBichos"></p>
+  <button class="fantasma fechar-prova" type="button" onclick="this.closest('dialog').close()">Fechar</button>
+</dialog>
 <!-- marcar a prova: aberta pela linha embaixo do cartão "Agora" -->
 <dialog id="dlgProvas" class="dlg-provas" aria-labelledby="tituloProvas">
   <h2 id="tituloProvas">Datas de prova</h2>
