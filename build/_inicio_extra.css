@@ -213,6 +213,9 @@ a.jogo .desc{font-size:0.875rem}
 .saudacao .fala{margin:0;padding:var(--s-2) var(--s-4);background:var(--carta);
   border:2px solid var(--risco);border-radius:var(--r);font-family:var(--display);font-weight:600;font-size:1.0625rem;line-height:1.3}
 .agora-lista{list-style:none;margin:0 0 var(--s-6);padding:0}
+.tambem{margin:calc(var(--s-6) * -1 + var(--s-3)) 0 var(--s-6);color:var(--texto-2);font-size:.9375rem;line-height:1.6}
+.tambem a{color:var(--texto);font-weight:700;text-underline-offset:3px;padding:.6rem 0}
+.tambem span{font-weight:600}
 a.agora{--sol:var(--ingles-s);display:grid;grid-template-columns:auto 1fr;grid-template-areas:"arte txt" "arte ir";
   align-items:center;gap:var(--s-2) var(--s-4);padding:var(--s-4);border-radius:var(--r-g);text-decoration:none;color:#fff;
   background:radial-gradient(circle at 3.5rem 50%,color-mix(in oklch,var(--sol) 80%,white),var(--sol) 16rem);

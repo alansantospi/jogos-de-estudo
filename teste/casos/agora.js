@@ -41,6 +41,16 @@ else {
   if (!/^exploradores-do-ceu\.html#missao\//.test(cartoes[0].getAttribute("href"))) falhas.push("link errado: " + cartoes[0].getAttribute("href"));
   if (/undefined/.test(cartoes[0].innerText)) falhas.push("'undefined' no cartão");
 }
+/* Missão começada em outro jogo: a linha "Também começou", sem repetir a do cartão. */
+localStorage.setItem("historia_progress_v1", JSON.stringify({items: {}, missions: {imprensa: {iniciada: true, concluidas: 0}}, trails: {}}));
+com({[nomes[0]]: {iniciada: true, concluidas: 1, melhorAcc: 95}, [nomes[1]]: {iniciada: true, concluidas: 0}});
+pintarAgora();
+const tambem = document.querySelector("#agora .tambem");
+if (!tambem) falhas.push("não mostrou a missão começada em outro jogo");
+else {
+  if (!/Linhas do Tempo/.test(tambem.innerText)) falhas.push("a linha não diz o jogo: " + tambem.innerText);
+  if (tambem.querySelector('a[href$="#missao/' + nomes[1] + '"]')) falhas.push("a linha repetiu a missão do cartão");
+}
 localStorage.clear();
 
-fim({ ok: falhas.length === 0, detalhes: falhas, resumo: "cinco situações do cartão Agora conferidas" });
+fim({ ok: falhas.length === 0, detalhes: falhas, resumo: "cinco situações do cartão Agora e a linha \"também começou\" conferidas" });
