@@ -192,6 +192,15 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
 - **Entrada**: o destaque e as fileiras sobem de leve, um depois do outro
   (sem movimento com `prefers-reduced-motion`). Rodapé sem caixa, só uma
   linha.
+- **Fileiras de missões**, com cartões de missão (não de jogo): bloco
+  deitado na cor do jogo, o nome do jogo em versalete, a missão em destaque e
+  o número que importa. Só aparecem com conteúdo, na ordem da urgência, entre
+  Continuar e Matérias: **Para a prova** (com duas provas ou mais; o cartão é
+  do jogo: "Prova quarta", "Faltam 3 dias · 2 de 6 missões"), **Revisar o
+  que errou** (1 estrela, abaixo de 70%, a pior primeiro) e **Quase lá**
+  (parou no meio; depois 2 estrelas, "falta 1"). Uma missão não aparece em
+  duas delas. Só jogos prontos: os criados ainda não guardam o andamento na
+  página inicial.
 - **Até 8 cartões por fileira.** Passando disso, "Ver todos (N)" no título
   e um último cartão tracejado levam à página inteira (`#ver/continuar`,
   `#ver/meus`, `#ver/comecar`): os mesmos cartões, copiados das fileiras,
