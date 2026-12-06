@@ -46,6 +46,11 @@ async function sair(){
 }
 
 function ligar(){
+  // No computador os ajustes ficam abertos ao lado da área de fotos.
+  const largo = matchMedia("(min-width:60rem)");
+  const abrir = () => { if(largo.matches) $("ajustar").open = true; };
+  if(largo.addEventListener) largo.addEventListener("change", abrir);
+  abrir();
   $("pedido").addEventListener("submit", pedir);
   $("irEntrar").addEventListener("click", irEntrar);
   $("sair").addEventListener("click", sair);

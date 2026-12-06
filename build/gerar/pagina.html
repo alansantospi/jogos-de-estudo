@@ -66,7 +66,15 @@
 <!-- 1. material -->
 <section id="etapa1" data-e="1">
   <div class="faixa-acrescentar" id="faixa1" hidden></div>
-  <h1 tabindex="-1">Novo jogo</h1>
+  <div class="intro-criar">
+    <h1 tabindex="-1">Novo jogo</h1>
+    <p class="sub-criar">Do caderno para o jogo: fotografe ou cole o conteúdo, e ele vira missões com perguntas, prontas para jogar.</p>
+    <ol class="passos-criar" aria-label="Como funciona">
+      <li><b>1</b>Fotografe ou cole</li>
+      <li><b>2</b>As missões são criadas</li>
+      <li><b>3</b>Revise e jogue</li>
+    </ol>
+  </div>
   <div class="abas" role="tablist" aria-label="Tipo de material">
     <button type="button" role="tab" id="abaFotos" aria-controls="painelFotos" aria-selected="true">
       <svg aria-hidden="true"><use href="#i-camera"/></svg>Fotos ou PDF</button>
@@ -84,6 +92,7 @@
     <label class="solta" id="solta">
       <span class="icone"><svg aria-hidden="true"><use href="#i-camera"/></svg></span>
       <strong id="soltaTitulo">Escolha fotos ou um PDF</strong>
+      <span class="dica">ou arraste para cá: páginas do caderno, do livro ou um PDF</span>
       <input id="arquivos" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" multiple>
     </label>
     <ul class="miniaturas" id="miniaturas"></ul>
@@ -106,6 +115,7 @@
     <summary>Ajustar <small id="resumoAjustar"></small></summary>
     <div class="dentro-ajustar">
   <!-- A capa é o card que vai aparecer na página inicial, já na cor do jogo. -->
+  <p class="rotulo-previa">Como vai aparecer na página inicial</p>
   <div class="capa" id="capa">
     <svg class="marca-capa" aria-hidden="true"><use href="#i-livro"/></svg>
     <label class="capa-materia"><span class="so-leitor">Matéria</span>
@@ -177,8 +187,9 @@
 
 <!-- criando e pronto: a capa do jogo, o andamento, e Jogar -->
 <section id="criando" data-e="5" hidden>
-  <h1 tabindex="-1" class="so-leitor" id="tituloCriando">Criando o jogo</h1>
+  <h1 tabindex="-1" id="tituloCriando">Criando o jogo</h1>
   <div class="capa capa-pronta" id="capaPronta">
+    <span class="bicho-criando" id="bichoCriando" aria-hidden="true"></span>
     <svg class="marca-capa" aria-hidden="true"><use href="#i-livro"/></svg>
     <span class="pilula-materia" id="prontaMateria"></span>
     <strong class="nome-pronto" id="prontaNome"></strong>

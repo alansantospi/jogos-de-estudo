@@ -287,6 +287,30 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
 - `prefers-reduced-motion` desliga confete e pulsação; o botão de mudo cala
   tudo.
 
+## Criar jogo
+
+A tela do adulto, em registro de ferramenta, mas mostrando o jogo nascer:
+
+- **Primeira etapa**: uma frase diz o que acontece ("do caderno para o
+  jogo") e três passos (Fotografe ou cole, As missões são criadas, Revise e
+  jogue; somem no celular, onde gastavam três linhas). A área de soltar é um
+  convite: o desenho da câmera numa figurinha na cor do jogo, que se inclina
+  ao passar o mouse ou ao arrastar um arquivo por cima.
+- **No computador (≥60rem)** a página alarga para 68rem e vira duas
+  colunas: material à esquerda; à direita, presa, a capa ("Como vai aparecer
+  na página inicial") com os ajustes sempre abertos. No celular os ajustes
+  continuam recolhidos em "Ajustar".
+- **A capa** tem cara de figurinha: os raios e o brilho na cor do jogo,
+  como os cartões da página inicial.
+- **Criando**: título à vista, o bichinho do aluno espiando da capa, e cada
+  missão do plano numa linha com a situação dela (Na fila, Escrevendo… com
+  brilho correndo, Pronta · 8 questões, Não veio). **Pronto**: "Jogo
+  pronto!", a capa dá um pulo e o bichinho pula, uma vez por jogo; embaixo,
+  "4 missões · 28 questões" e Jogar. Sem movimento com
+  `prefers-reduced-motion`.
+- O tema escolhido vale aqui também (`build/tema_css.py`, o mesmo da página
+  inicial).
+
 ## Sala em rede
 
 Um aparelho vira telão e mostra a pergunta; os outros entram por um código de
