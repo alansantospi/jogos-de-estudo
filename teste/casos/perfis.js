@@ -181,6 +181,17 @@ if (!document.querySelector('.abas a[href="gerar.html"]')) falhas.push("o índic
       falhas.push("trocar pela janela não trocou o rosto");
     dlg.close();
   }
+  /* Convites: só para admin, e levam à tela Conta. */
+  document.getElementById("chipPerfil").click();
+  if ([...menu.querySelectorAll(".menu-link")].some(b => /Convites/.test(b.textContent))) falhas.push("o menu mostra Convites a quem não é admin");
+  fecharMenuAluno();
+  const sessaoAntes = _sessao, adminAntes = _admin;
+  _sessao = {user: {id: "u-admin", email: "admin@exemplo"}}; _admin = {uid: "u-admin", sim: true};
+  document.getElementById("chipPerfil").click();
+  const conv = [...menu.querySelectorAll(".menu-link")].find(b => /Convites/.test(b.textContent));
+  if (!conv) falhas.push("o menu não mostra Convites ao admin");
+  else { conv.click(); if (location.hash !== "#conta" || document.getElementById("v-conta").hidden) falhas.push("Convites não levou à Conta"); }
+  _sessao = sessaoAntes; _admin = adminAntes; ir("jogos");
   localStorage.clear(); desenhar();
   if (document.querySelector("#chipPerfil .mascote")) falhas.push("sem aluno, o topo ainda mostra um rosto");
 }

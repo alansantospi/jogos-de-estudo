@@ -169,7 +169,8 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
 - **Menu do aluno**, aberto pelo rosto no topo, como num streaming: à
   esquerda "Quem está jogando" (os rostos; trocar é um toque e não sai da
   página; Adicionar e Gerenciar alunos levam à tela de antes), à direita "Sua
-  conta" (Conta e login, Recuperar progresso, Sair quando há sessão). No
+  conta" (Conta e login, Convites só para admin, levando direto ao cartão de
+  convites da Conta, Recuperar progresso, Sair quando há sessão). No
   celular sobe de baixo, como gaveta, com fundo escurecido. Fecha com Esc,
   tocando fora ou trocando de vista. A aba Conta saiu das abas, que ficam
   Jogos, Histórico, Álbum e Criar jogo.

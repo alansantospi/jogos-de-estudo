@@ -1009,6 +1009,9 @@ function pintarMenuAluno(){
     + '<div class="menu-ajustes">' + chave("som", "Som dos jogos", !mudo, "alternarSomInicio()")
     + '<button type="button" class="menu-chave" data-k="tema" onclick="alternarTemaInicio()"><span>Tema</span><span class="menu-valor">' + NOME_TEMA[t] + "</span></button>"
     + (_temTelaCheia() ? chave("tela", "Tela cheia", cheia, "alternarTelaInicio()") : "") + "</div>"
+    // Os convites (só admin) moram na tela Conta; sem a aba, o menu leva direto a eles.
+    + (typeof _admin !== "undefined" && _admin.sim && _sessao
+        ? '<button type="button" class="menu-link" onclick="irAosConvites()">' + _ic("carta") + "Convites</button>" : "")
     + '<a class="menu-link" href="recuperar.html">' + _ic("remendo") + "Recuperar progresso</a>"
     + (typeof _sessao !== "undefined" && _sessao ? '<button type="button" class="menu-link" onclick="fecharMenuAluno();sairConta()">' + _ic("porta") + "Sair da conta</button>" : "")
     + "</div>";
@@ -1031,6 +1034,10 @@ function fecharMenuAluno(voltar){
 }
 function alternarMenuAluno(){ document.getElementById("menuAluno").hidden ? abrirMenuAluno() : fecharMenuAluno(); }
 function escolherNoMenu(id){ fecharMenuAluno(true); trocarPerfil(id); }
+function irAosConvites(){
+  fecharMenuAluno(); ir("conta");
+  requestAnimationFrame(() => { const c = document.getElementById("convites"); if(c) c.scrollIntoView({block: "start", behavior: _suave()}); });
+}
 function irDoMenu(v, novo){
   fecharMenuAluno(); ir(v);
   if(novo) setTimeout(() => { const c = document.getElementById("novoNome"); if(c) c.focus(); }, 50);
