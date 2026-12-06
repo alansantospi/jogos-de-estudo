@@ -465,12 +465,7 @@ a.botao{text-decoration:none;font-weight:800}
    Criando, o jogo se monta missão por missão, com o bichinho do aluno; pronto,
    uma comemoração curta. */
 .intro-criar h1{margin-bottom:.35rem}
-.sub-criar{margin:0 0 1rem;max-width:46ch;color:var(--texto-2);font-size:1.0625rem;line-height:1.5}
-.passos-criar{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0 0 1.5rem;padding:0;counter-reset:none}
-.passos-criar li{display:inline-flex;align-items:center;gap:.5rem;padding:.3rem .85rem .3rem .3rem;border-radius:999px;
- background:var(--carta);border:1px solid var(--risco);font-weight:700;font-size:.875rem;color:var(--texto)}
-.passos-criar b{display:grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;
- background:var(--tom);color:#fff;font-size:.8125rem;transition:background-color .35s var(--saida)}
+.sub-criar{margin:0 0 1.5rem;max-width:46ch;color:var(--texto-2);font-size:1.0625rem;line-height:1.5}
 
 /* A área de soltar: um convite, não uma caixa pontilhada. */
 .solta{min-height:12rem;align-content:center;border-radius:var(--r-g);background:var(--carta);
@@ -545,7 +540,7 @@ a.botao{text-decoration:none;font-weight:800}
 }
 /* No celular, os passos gastavam três linhas: a frase de cima já explica. No
    toque a câmera vem antes; a área de soltar volta a ser baixa. */
-@media (max-width:40rem){.passos-criar{display:none}.sub-criar{font-size:1rem;margin-bottom:1.25rem}}
+@media (max-width:40rem){.sub-criar{font-size:1rem;margin-bottom:1.25rem}}
 @media (pointer:coarse){.solta,.solta:not(.cheia){min-height:0}}
 #criando .andamento{margin-top:1.75rem}
 .resumo-pronto{margin:1.6rem 0 .25rem;font-weight:800;color:var(--texto-2)}
