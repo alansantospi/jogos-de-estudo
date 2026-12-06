@@ -320,8 +320,7 @@ A tela do adulto, em registro de ferramenta, mas mostrando o jogo nascer:
   convite: o desenho da câmera numa figurinha na cor do jogo, que se inclina
   ao passar o mouse ou ao arrastar um arquivo por cima.
 - **No computador (≥60rem)** a página alarga para 68rem e vira duas
-  colunas: material à esquerda; à direita, presa, a capa ("Como vai aparecer
-  na página inicial") com os ajustes sempre abertos. No celular os ajustes
+  colunas: material à esquerda; à direita, presa, a capa ("A capa do seu jogo") com os ajustes sempre abertos. No celular os ajustes
   continuam recolhidos em "Ajustar".
 - **A capa** tem cara de figurinha: os raios e o brilho na cor do jogo,
   como os cartões da página inicial.
