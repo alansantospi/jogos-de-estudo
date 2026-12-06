@@ -681,6 +681,7 @@ button[disabled]{opacity:.4;cursor:not-allowed;transform:none;box-shadow:0 var(-
           <div class="subtitle">Learn first, then play!</div>
         </div>
         <div class="hud">
+          <button id="btnSair" type="button" class="pill som-btn sair-btn" onclick="sairDaPartida()" aria-label="Sair da missão"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-xis"/></svg></button>
           <div class="pill"><span id="score">0</span><span class="rot">Pontos</span></div>
           <div class="pill"><span id="lives">5</span><span class="rot">Vidas</span></div><div class="pill"><svg id="foguinho" hidden width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-fogo"/></svg><span id="combo">0</span><span id="mult" class="mult" hidden></span><span class="rot">Sequência</span></div>
           <div class="pill"><span id="modeLabel">Aula</span><span class="rot">Missão</span></div>
@@ -3131,6 +3132,7 @@ function rota(){
 }
 function goHome(){ irPara("inicio"); }
 function openCategories(){ irPara("missoes"); }
+function sairDaPartida(){if(index>0&&!confirm("Sair da missão? O progresso desta partida será perdido."))return;activeTrail=null;openCategories()}
 function openLesson(id){ irPara("licao/" + id); }
 function startCategory(c){ irPara("missao/" + encodeURIComponent(c)); }
 function startTrail(t){ irPara("trilha/" + encodeURIComponent(t)); }

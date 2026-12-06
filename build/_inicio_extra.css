@@ -53,6 +53,10 @@ h3{font-family:var(--display);font-size:1.125rem;margin:var(--s-6) 0 var(--s-3)}
   font-family:var(--display);font-size:1rem;font-weight:600;padding:0 var(--s-5)}
 .primario{background:var(--ingles);color:#fff;border:0;box-shadow:0 var(--labio) 0 color-mix(in oklch,var(--ingles) 70%,black)}
 .primario:active{transform:translateY(var(--labio));box-shadow:none}
+/* No escuro as matérias clareiam (servem de texto sobre a carta), e branco
+   em cima delas dava 1,6 a 3,1:1. Sobre a cor clara, o texto é o fundo
+   escuro: 5,7:1 (Microscópico) a 11:1 (Geografia). */
+@media (prefers-color-scheme:dark){.materia,.primario{color:var(--fundo)}}
 .fantasma{background:none;color:var(--texto-2);border:2px solid var(--risco)}
 .recado{min-height:1.2em;color:var(--texto-2);font-size:0.875rem}
 .aceite{display:grid;grid-template-columns:auto 1fr;gap:var(--s-2);align-items:start;

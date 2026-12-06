@@ -19,6 +19,11 @@ Todos os 44 pares de texto e fundo foram medidos em WCAG e passam em **AA
 (4,5:1)** nos dois temas. `build/contraste.py` converte OKLCH em sRGB e mede;
 `python3 build/contraste.py` pode ser rodado de novo a qualquer mudança.
 
+A página inicial tem as próprias cores de matéria: o selo leva texto branco
+no claro e o fundo escuro no escuro (branco sobre a cor clareada dava 1,6:1).
+`build/inicio.py` mede cada matéria nos dois temas e derruba o build abaixo
+de 4,5:1.
+
 Duas regras que saíram dessa medição:
 
 - **`--materia` e `--materia-solida` são tokens diferentes.** No tema escuro a
@@ -112,6 +117,14 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
   e "apagar progresso" fica no pé da tela. `pintarEntrada`, que reorganiza
   na hora as telas escritas à mão de cada jogo.
 - **Placar só na partida**: pontos, vidas e sequência somem fora do quiz.
+- **Na partida, o topo é uma faixa só**: ×, placar e som. Migalhas,
+  subtítulo, tema, tela cheia e perfil saem do quiz (no celular, o título
+  também); antes levavam ~70% da tela e a pergunta nascia com só A e B à
+  vista. O × substitui o "Sair da missão" e pergunta antes de perder a
+  partida, nos dois motores. Abaixo de 23rem as pílulas ficam só com o número.
+- **A resposta sempre à vista**: depois de responder, a página rola só o
+  necessário para a caixa e o "Próxima" caberem; na questão seguinte, volta
+  ao cartão. `_mostrarResposta` e `_voltarAoCartao`, em `motor/diversao.js`.
 - **Desafio se destrava** com 2 estrelas (70%) em alguma missão; antes
   disso o botão fica tracejado ("abre com 2 estrelas"). Na primeira tela de
   fim com ele aberto, um aviso e o botão "Pronto para o Desafio?". Quem já

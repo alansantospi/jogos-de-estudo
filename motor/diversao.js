@@ -321,6 +321,7 @@ function questaoFinal(){
 function marcarFinal(){
   try{
     _pintarOrigem();
+    _voltarAoCartao();
     const topo = document.querySelector("#quiz .progress-head"); if(!topo) return;
     let a = topo.querySelector(".final-aviso");
     const sim = questaoFinal();
@@ -369,6 +370,30 @@ function bichoNaResposta(ok){
     }
     const svg = d.querySelector("svg");
     setTimeout(() => svg.setAttribute("class", "mascote " + estado + (estado === "fogo" ? " em-fogo" : "") + " pula"), 320);
+    setTimeout(_mostrarResposta, 60);   // depois que o motor mostra o "Próxima"
+  }catch(e){}
+}
+
+/* ---------- a resposta sempre à vista ----------
+   No celular, quem tocava em A ou B não via o retorno: a caixa nascia abaixo
+   da dobra e a página não rolava, então parecia que nada tinha acontecido.
+   Rola só o necessário para a caixa e o "Próxima" caberem, sem tirar a
+   pergunta do lugar se já cabem. Na questão seguinte, volta ao cartão. */
+const _suave = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+function _mostrarResposta(){
+  try{
+    const box = document.getElementById("feedback"); if(!box) return;
+    const next = document.getElementById("nextBtn");
+    const fim = next && next.offsetParent ? next : box;
+    const sobra = fim.getBoundingClientRect().bottom + 16 - innerHeight;
+    if(sobra > 0) scrollBy({ top: Math.min(sobra, box.getBoundingClientRect().top - 8), behavior: _suave() });
+  }catch(e){}
+}
+function _voltarAoCartao(){
+  try{
+    const card = document.querySelector("#quiz .question-card"); if(!card) return;
+    const t = card.getBoundingClientRect().top;
+    if(t < 0) scrollBy({ top: t - 8, behavior: "auto" });
   }catch(e){}
 }
 

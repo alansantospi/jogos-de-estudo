@@ -51,6 +51,33 @@
    quando importa. Navegador sem :has continua mostrando, como antes. */
 body:not(:has(#quiz.active)) .hud > div.pill{display:none}
 
+/* ---------- a partida: o topo cede o lugar à pergunta ----------
+   No celular, migalhas, título, subtítulo, placar e quatro botões levavam
+   ~70% da tela, e a pergunta nascia com só A e B à vista. Na partida fica
+   uma faixa só: sair, placar e som. Tema, tela cheia e perfil continuam na
+   entrada; o caminho de volta é o ×, que pergunta antes de perder a partida. */
+#btnSair{display:none}
+body:has(#quiz.active) #btnSair{display:grid}
+body:has(#quiz.active) :is(.migalhas, header .subtitle, #btnTema, #btnTela, #btnPerfil){display:none}
+body:has(#quiz.active) header{padding:var(--s-2) var(--s-3);margin-bottom:var(--s-3)}
+body:has(#quiz.active) .hud{flex-wrap:nowrap}
+@media (min-width:44.01rem){
+  body:has(#quiz.active) #btnSair{order:9}
+}
+@media (max-width:44rem){
+  body:has(#quiz.active) .wrap{padding-top:var(--s-2)}
+  body:has(#quiz.active) header h1{display:none}
+  body:has(#quiz.active) .top{display:block}
+  body:has(#quiz.active) .hud{width:100%;gap:var(--s-1)}
+  body:has(#quiz.active) .hud .pill{min-width:0;gap:var(--s-1);padding:var(--s-2) var(--s-1)}
+  body:has(#quiz.active) .hud > button.pill{flex:none;width:2.75rem;min-height:2.75rem}
+  body:has(#quiz.active) .hud > div.pill:has(#modeLabel){display:none}
+}
+/* Celular pequeno: os rótulos não cabem ao lado do número e se atropelavam. */
+@media (max-width:23rem){
+  body:has(#quiz.active) .hud .pill .rot{display:none}
+}
+
 /* ---------- mascote parado (entrada e fim) ---------- */
 .mascote-linha.parado{margin:0 0 var(--s-3);flex-direction:row-reverse;justify-content:flex-end}
 .mascote-linha.parado .mascote{width:4.5rem;height:4.5rem}
