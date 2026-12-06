@@ -222,35 +222,66 @@ function pintarDias(){
   c.innerHTML = '<div class="saudacao">' + bichoSvg("mascoteInicio", bichoEscolhido(s.n), nivelDoMascote(s.n), "feliz")
     + '<p class="fala">' + esc(s.fala) + "</p></div>";
 }
+/* O álbum primeiro (a aba se chama Álbum): a conta e o próximo prêmio, as
+   figurinhas, e no fim os prêmios que elas abrem, os bichos e os enfeites.
+   Escolher o bicho fecha o álbum em vez de abri-lo; trocar também se faz
+   pelo menu do aluno (o bicho é o rosto dele). */
+function _proximoPremio(n){
+  const b = BICHOS.filter(x => n < x.min).sort((a, c) => a.min - c.min)[0];
+  const a = ACESSORIOS.find(x => n < x.min);
+  const p = [b && {min: b.min, txt: "o bicho " + b.nome}, a && {min: a.min, txt: a.nome}].filter(Boolean).sort((x, y) => x.min - y.min)[0];
+  return p ? "Com " + p.min + ", você ganha " + p.txt + "!" : "Você já ganhou todos os prêmios!";
+}
 function pintarAlbum(){
   const tem = new Set(figurinhasDe(historico()));
   document.getElementById("albumConta").textContent =
-    tem.size + " de " + FIGURINHAS.length + " figurinhas" + (perfilAtual() ? " de " + perfilAtual().nome : "")
-    + (() => { const p = ACESSORIOS.find(a => tem.size < a.min);
-               return p ? ". Com " + p.min + ", o bichinho ganha " + p.nome + "!" : ". O bichinho já ganhou tudo!"; })();
+    tem.size + " de " + FIGURINHAS.length + " figurinhas" + (perfilAtual() ? " de " + perfilAtual().nome : "") + ". " + _proximoPremio(tem.size);
+  document.querySelector("#albumBarra span").style.width = Math.round(tem.size / FIGURINHAS.length * 100) + "%";
+  const nivel = nivelDoMascote(tem.size), meu = bichoEscolhido(tem.size);
+  document.getElementById("enfeites").innerHTML = ACESSORIOS.map((a, i) => {
+    const ok = tem.size >= a.min;
+    return '<li class="enfeite' + (ok ? " ganho" : "") + '">'
+      + '<span class="enfeite-arte">' + bichoSvg("enfeite-" + a.id, meu, i + 1, ok ? "feliz" : "") + "</span>"
+      + "<b>" + a.nome.replace(/^(um|uma) /, "") + "</b>"
+      + "<small>" + (ok ? "Ganho" : "com " + a.min + " figurinhas") + "</small></li>";
+  }).join("");
   document.getElementById("album").innerHTML = FIGURINHAS.map(f =>
     figurinhaHtml(f, tem.has(f.id), '<span class="fig-desc">' + esc(f.desc) + "</span>")).join("");
   pintarBichos(tem.size);
 }
 
+/* Na moldura das figurinhas: fundo de raios na cor do bicho, selo da
+   raridade; o trancado é a silhueta, como a figurinha que falta. */
+function _botaoBicho(b, n, nivel, atual, prefixo, acao){
+  const aberto = n >= b.min, eu = b.id === atual;
+  return '<button type="button" class="bicho fig ' + (aberto ? "r-" + b.raridade : "fig-falta") + (eu ? " escolhido" : "") + '"'
+    + ' style="--c1:' + b.cor[0] + ";--c2:" + b.cor[1] + '"'
+    + (aberto ? ' onclick="' + acao + "('" + b.id + "')\"" : " disabled")
+    + ' aria-pressed="' + eu + '">'
+    + '<span class="fig-arte">' + bichoSvg(prefixo + b.id, b.id, nivel, eu ? "feliz" : "") + "</span>"
+    + "<b>" + (aberto ? b.nome : "?") + "</b>"
+    + (aberto ? "<small>" + (eu ? "Escolhido" : RARIDADE_NOME[b.raridade]) + "</small>"
+              : '<span class="fig-desc">abre com ' + b.min + " figurinhas</span>") + "</button>";
+}
 function pintarBichos(n){
   const atual = bichoEscolhido(n), nivel = nivelDoMascote(n);
-  /* Na moldura das figurinhas: fundo de raios na cor do bicho, selo da
-     raridade; o trancado é a silhueta, como a figurinha que falta. */
-  document.getElementById("bichos").innerHTML = BICHOS.map(b => {
-    const aberto = n >= b.min, eu = b.id === atual;
-    return '<button type="button" class="bicho fig ' + (aberto ? "r-" + b.raridade : "fig-falta") + (eu ? " escolhido" : "") + '"'
-      + ' style="--c1:' + b.cor[0] + ";--c2:" + b.cor[1] + '"'
-      + (aberto ? ' onclick="escolherBicho(\'' + b.id + '\')"' : " disabled")
-      + ' aria-pressed="' + eu + '">'
-      + '<span class="fig-arte">' + bichoSvg("bicho-" + b.id, b.id, nivel, eu ? "feliz" : "") + "</span>"
-      + "<b>" + (aberto ? b.nome : "?") + "</b>"
-      + (aberto ? "<small>" + (eu ? "Escolhido" : RARIDADE_NOME[b.raridade]) + "</small>"
-                : '<span class="fig-desc">abre com ' + b.min + " figurinhas</span>") + "</button>";
-  }).join("");
+  document.getElementById("bichos").innerHTML = BICHOS.map(b => _botaoBicho(b, n, nivel, atual, "bicho-", "escolherBicho")).join("");
 }
 
 function escolherBicho(id){ guardarBicho(id); desenhar(); }
+
+/* Trocar o bichinho pelo menu do aluno: só os abertos, e um aviso de
+   quantos faltam abrir, que leva ao álbum. */
+function pintarTrocaBicho(){
+  const n = figurinhasDe(historico()).length, atual = bichoEscolhido(n), nivel = nivelDoMascote(n);
+  const abertos = BICHOS.filter(b => n >= b.min), faltam = BICHOS.length - abertos.length;
+  document.getElementById("bichosAbertos").innerHTML = abertos.map(b => _botaoBicho(b, n, nivel, atual, "troca-", "escolherNaTroca")).join("");
+  document.getElementById("maisBichos").innerHTML = faltam
+    ? (faltam === 1 ? "Falta abrir 1 bicho" : "Faltam abrir " + faltam + " bichos") + ' com figurinhas. <a href="#album" onclick="document.getElementById(\'dlgBicho\').close()">Ver o álbum</a>'
+    : "Você já abriu todos os bichos!";
+}
+function abrirTrocaBicho(){ fecharMenuAluno(); pintarTrocaBicho(); document.getElementById("dlgBicho").showModal(); }
+function escolherNaTroca(id){ guardarBicho(id); desenhar(); pintarTrocaBicho(); }
 
 function pintarJogos(){
   /* Selo por matéria: quantas missões já foram concluídas. */
@@ -970,6 +1001,7 @@ function pintarMenuAluno(){
         + '<span class="rosto-mini com-rosto" style="--cor-perfil:var(' + p.cor + ')">' + rostoDoPerfil(p, "rostoMenu-" + p.id) + "</span>"
         + '<span class="menu-nome">' + esc(p.nome) + "</span>" + (eu(p) ? _ic("check") : "") + "</button></li>").join("") + "</ul>"
       : '<p class="menu-vazio">Nenhum aluno ainda.</p>')
+    + '<button type="button" class="menu-link" onclick="abrirTrocaBicho()">' + _ic("estrela") + "Trocar meu bichinho</button>"
     + '<button type="button" class="menu-link" onclick="irDoMenu(\'perfis\', true)">' + _ic("mais") + "Adicionar aluno</button>"
     + (l.length ? '<button type="button" class="menu-link" onclick="irDoMenu(\'perfis\')">' + _ic("pessoa") + "Gerenciar alunos</button>" : "")
     + '</div><div class="menu-col"><h3>Sua conta</h3>'
