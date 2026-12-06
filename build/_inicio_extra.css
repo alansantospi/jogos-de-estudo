@@ -491,3 +491,10 @@ a.jogo.cartao-materia:focus-visible{outline-color:var(--texto)}
 #v-jogos:not(:has(a.agora)) .saudacao{margin:var(--s-2) 0 var(--s-6)}
 #v-jogos:not(:has(a.agora)) .saudacao .mascote{width:5rem;height:5rem}
 #v-jogos:not(:has(a.agora)) .saudacao .fala{font-size:1.25rem;padding:var(--s-3) var(--s-5)}
+/* Com mouse (onde há setas), a fileira para na largura do conteúdo, alinhada
+   às setas, em vez de correr até a borda da janela. 4px de folga para o
+   contorno do foco não ser cortado. No toque continua sangrando até a borda:
+   o cartão cortado é o que diz que dá para arrastar. */
+@media (hover:hover) and (pointer:fine){
+  .grade.fila{--gut:4px}
+}
