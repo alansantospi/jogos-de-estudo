@@ -147,10 +147,31 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
 - **Cartões de jogo com cara de figurinha** na página inicial: a arte é a
   cor da matéria (sólida nos dois temas, `--<matéria>-s`) com os raios das
   figurinhas e o desenho grande em branco; em pé, nas fileiras.
+- **Cada fileira com um formato**, como num streaming, para a tela não
+  ser três vezes o mesmo cartão: **Continuar** deitado (17rem), com a arte
+  inteira, a matéria em versalete, o nome e o próximo passo naquele jogo
+  ("Terminar …"); **Matérias** em blocos de cor com o desenho no canto;
+  **Para começar** em pé, como antes. Texto branco sobre as cores sólidas:
+  4,6:1 (Ciências) a 10:1, mais o escurecimento do lado do texto.
+- **O destaque.** No desktop (≥48rem) o cartão "Agora" ocupa a largura toda,
+  com ~16rem de altura: a fala do bichinho numa pílula, o título grande, o
+  andamento do jogo ("3 de 8 missões" e a barra), Jogar, e a arte de 12rem
+  à direita com o bichinho espiando do canto. No celular é o cartão de antes
+  com a barra. A saudação separada só aparece para quem ainda não jogou,
+  maior.
+- **Prévia ao passar o mouse** (só com mouse: `hover:hover` e
+  `pointer:fine`): parado ~0,4 s num cartão de fileira, abre por cima uma
+  prévia maior com a descrição, o andamento, o próximo passo e Jogar, que
+  leva direto à missão. Fecha ao sair, rolar ou trocar de aba. No toque o
+  cartão leva ao jogo, e a descrição fica na página da matéria.
+- **Entrada**: o destaque e as fileiras sobem de leve, um depois do outro
+  (sem movimento com `prefers-reduced-motion`). Rodapé sem caixa, só uma
+  linha.
 - **Até 8 cartões por fileira.** Passando disso, "Ver todos (N)" no título
   e um último cartão tracejado levam à página inteira (`#ver/continuar`,
   `#ver/meus`, `#ver/comecar`): os mesmos cartões, copiados das fileiras,
-  numa grade com a descrição (2 colunas no celular, sem descrição).
+  numa grade com a descrição (2 colunas no celular, também com ela: é ali
+  que quem usa toque lê sobre o jogo).
 - **Fileira Matérias**, depois de Continuar: um cartão por matéria, com
   quantos jogos e quantas missões feitas, e a barra. Com 2 jogos ganha uma
   carta atrás, com 3 ou mais, duas, como uma pilha. Tocar abre `#materia/<id>`

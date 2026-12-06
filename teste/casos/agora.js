@@ -146,6 +146,18 @@ ir("ver/continuar");
 if (document.querySelectorAll("#verGrade a.jogo").length !== 9) falhas.push("Ver todos não mostra os 9");
 if (document.getElementById("verTitulo").textContent !== "Continuar") falhas.push("título do Ver todos: " + document.getElementById("verTitulo").textContent);
 ir("jogos");
+/* Continuar diz o próximo passo; a prévia leva a ele. */
+const cartaoCeu = document.querySelector('#filaContinuar a.jogo[href="exploradores-do-ceu.html"]');
+if (!cartaoCeu.querySelector(".prox") || !/^Próxima missão: /.test(cartaoCeu.querySelector(".prox").textContent))
+  falhas.push("Continuar sem o próximo passo: " + (cartaoCeu.querySelector(".prox") || {}).textContent);
+if (document.querySelector("#filaComecar .prox")) falhas.push("próximo passo em jogo que nem começou");
+abrirPrevia(cartaoCeu);
+const prev = document.querySelector(".previa");
+if (!prev || !/^exploradores-do-ceu\.html#missao\//.test(prev.getAttribute("href")) || !/Exploradores do Céu/.test(prev.textContent))
+  falhas.push("prévia: " + (prev ? prev.getAttribute("href") + " " + prev.textContent : "não abriu"));
+ir("historico");
+if (document.querySelector(".previa")) falhas.push("a prévia ficou aberta ao trocar de aba");
+ir("jogos");
 localStorage.clear(); pintarJogos();
 if (fila.querySelector(".ver-todos")) falhas.push("o Ver todos ficou sem ter o que ver");
 
