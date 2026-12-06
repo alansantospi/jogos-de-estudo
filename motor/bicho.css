@@ -100,3 +100,14 @@
 @media (prefers-reduced-motion:reduce){
   .mascote .m-corpo,.mascote .m-olhos,.mascote .b-luz{animation:none!important}
 }
+
+/* ---------- o rosto do aluno ----------
+   O bichinho num círculo claro na cor do perfil, com aro na cor cheia,
+   cortado embaixo como um retrato. Parado: vários respirando na mesma
+   tela cansavam. */
+.com-rosto{position:relative;overflow:hidden;padding:0!important;
+  background:color-mix(in oklch,var(--cor-perfil) 26%,white)!important;
+  border:3px solid var(--cor-perfil)!important}
+.com-rosto .mascote.rosto{position:absolute;left:8%;top:14%;width:84%;height:96%}
+.mascote.rosto .m-corpo,.mascote.rosto .m-olhos,.mascote.rosto .b-luz{animation:none!important}
+.mascote.rosto .m-brilho-aura,.mascote.rosto .m-fogo{display:none}

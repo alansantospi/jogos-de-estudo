@@ -37,7 +37,10 @@ function criarPerfil(nome){
   const l = lerPerfis();
   const p = {id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
              nome: String(nome).trim().slice(0, 16) || "Aluno",
-             cor: CORES_PERFIL[l.length % CORES_PERFIL.length], criado: Date.now()};
+             cor: CORES_PERFIL[l.length % CORES_PERFIL.length], criado: Date.now(),
+             // Cada aluno novo começa com um bicho diferente (entre os abertos):
+             // dois irmãos não ficam com o mesmo rosto.
+             bicho: BICHOS_ABERTOS[l.length % BICHOS_ABERTOS.length]};
   l.push(p); gravar(PERFIS_CHAVE, l); trocarPerfil(p.id); return p;
 }
 function adicionarPerfil(){
@@ -157,8 +160,9 @@ function desenhar(){
   const chip = document.getElementById("chipPerfil");
   // Sem aluno, o "+" vai em traço sobre a carta: branco sobre o cinza claro
   // do escuro dava 1,9:1.
-  chip.textContent = p ? inicialDe(p.nome) : "+";
-  chip.style.background = p ? "var(" + p.cor + ")" : "";
+  if(p){ chip.innerHTML = rostoDoPerfil(p, "rostoChip"); chip.style.setProperty("--cor-perfil", "var(" + p.cor + ")"); }
+  else { chip.textContent = "+"; chip.style.removeProperty("--cor-perfil"); }
+  chip.classList.toggle("com-rosto", !!p);
   chip.classList.toggle("vazio-perfil", !p);
   chip.title = p ? p.nome : "Escolher aluno";
   document.getElementById("subtitulo").textContent = p ? "Jogando como " + p.nome : "";
@@ -171,9 +175,9 @@ function pintarPerfis(){
   const l = lerPerfis();
   c.innerHTML = l.map(p =>
     '<div class="perfil' + (atual && atual.id === p.id ? " atual" : "") + '">'
-    + '<button class="avatar" style="background:var(' + p.cor + ')" onclick="escolherPerfil(\'' + p.id + '\')"'
+    + '<button class="avatar com-rosto" style="--cor-perfil:var(' + p.cor + ')" onclick="escolherPerfil(\'' + p.id + '\')"'
     + ' aria-label="Jogar como ' + esc(p.nome) + '">'
-    + inicialDe(p.nome) + "</button>"
+    + rostoDoPerfil(p, "rosto-" + p.id) + "</button>"
     + '<button class="perfil-nome" onclick="renomearPerfil(\'' + p.id + '\')"'
     + ' aria-label="Renomear ' + esc(p.nome) + '">' + esc(p.nome) + "</button>"
     + '<button class="apagar" onclick="apagarPerfil(\'' + p.id + '\')" aria-label="Apagar ' + esc(p.nome) + '">remover</button>'
@@ -245,7 +249,7 @@ function pintarBichos(n){
   }).join("");
 }
 
-function escolherBicho(id){ guardarBicho(id); pintarBichos(figurinhasDe(historico()).length); }
+function escolherBicho(id){ guardarBicho(id); desenhar(); }
 
 function pintarJogos(){
   /* Selo por matéria: quantas missões já foram concluídas. */

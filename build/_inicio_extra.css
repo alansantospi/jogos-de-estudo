@@ -89,7 +89,8 @@ footer .legal a{color:var(--texto-2)}
 .perfil{display:grid;justify-items:center;gap:4px}
 .perfil .avatar{width:4rem;height:4rem;border-radius:999px;border:3px solid transparent;color:#fff;
   font-family:var(--display);font-size:1.75rem;font-weight:700;cursor:pointer}
-.perfil.atual .avatar{border-color:var(--texto)}
+.perfil.atual .avatar{outline:3px solid var(--texto);outline-offset:3px}
+.perfil .avatar.com-rosto{width:5rem;height:5rem}
 .perfil-nome{font-weight:700;font-size:0.9375rem;background:none;border:0;
   color:var(--texto);cursor:pointer;font-family:var(--corpo);padding:2px 4px;
   border-radius:6px}

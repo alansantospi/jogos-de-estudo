@@ -100,5 +100,25 @@ if (document.querySelector("#gradeMeus li.criando")) falhas.push("acabada a cria
 // Do índice se chega à tela de criar jogo, pela mesma fila de abas.
 if (!document.querySelector('.abas a[href="gerar.html"]')) falhas.push("o índice não leva a criar jogo");
 
+/* Rostos: cada aluno novo começa com um bicho diferente, e o rosto aparece
+   no seletor e no botão do topo. O perfil antigo, sem bicho, fica com a
+   Bolinha; o bicho que ainda não abriu para aquele aluno também. */
+{
+  localStorage.clear();
+  const a = criarPerfil("Ana"), b = criarPerfil("Bia"), c = criarPerfil("Cau");
+  if (new Set([a.bicho, b.bicho, c.bicho]).size !== 3) falhas.push("alunos novos com o mesmo bicho: " + [a.bicho, b.bicho, c.bicho]);
+  pintarPerfis();
+  const rostos = [...document.querySelectorAll("#listaPerfis .avatar .mascote")].map(m => m.dataset.bicho);
+  if (rostos.join() !== [a.bicho, b.bicho, c.bicho].join()) falhas.push("rostos no seletor: " + rostos.join());
+  trocarPerfil(b.id);
+  const chip = document.querySelector("#chipPerfil .mascote");
+  if (!chip || chip.dataset.bicho !== b.bicho) falhas.push("o botão do topo não mostra o rosto do aluno");
+  if (!/rosto/.test(rostoDoPerfil({id: "x", bicho: "robo"}, "t"))) falhas.push("rostoDoPerfil sem a classe rosto");
+  if (!/data-bicho="bolinha"/.test(rostoDoPerfil({id: "x", bicho: "robo"}, "t"))) falhas.push("bicho trancado apareceu no rosto");
+  if (!/data-bicho="bolinha"/.test(rostoDoPerfil({id: "x"}, "t"))) falhas.push("perfil sem bicho não ficou com a Bolinha");
+  localStorage.clear(); desenhar();
+  if (document.querySelector("#chipPerfil .mascote")) falhas.push("sem aluno, o topo ainda mostra um rosto");
+}
+
 fim({ ok: falhas.length === 0, detalhes: falhas,
-      resumo: "isolamento, lixeira e restauração conferidos" });
+      resumo: "isolamento, lixeira, restauração e rostos conferidos" });
