@@ -130,7 +130,7 @@ function proximoPasso(p){
     if(t) return {texto: "Próxima trilha: " + t.nome, ir: () => startTrail(t.id)};
     return {texto: "Jogar a trilha de novo", ir: () => startTrail(p.trilha)};
   }
-  if(!p.estrelas) return {texto: "Tentar de novo", ir: () => startCategory(p.atual)};
+  if(!p.estrelas || tomDoFim(p).titulo) return {texto: "Tentar de novo", ir: () => startCategory(p.atual)};
   if(p.estrelas < 3 && p.atual !== "review")
     return {texto: "Tentar 3 estrelas", ir: () => startCategory(p.atual)};
   const i = p.ordem.indexOf(p.atual);
@@ -149,10 +149,51 @@ function pintarProximo(p){
       b.textContent = "Pronto para o Desafio? →";
       b.onclick = () => { setPracticeMode(false); startCategory(p.atual); };
     }
-    const l = _FALAS_FIM[p.estrelas] || _FALAS_FIM[0];
-    mascoteParado(document.querySelector("#end .result"), "Fim",
-      p.estrelas >= 3 ? "fogo" : p.estrelas ? "feliz" : "ops", l[Math.floor(Math.random() * l.length)]);
+    const tom = tomDoFim(p);
+    mascoteParado(document.querySelector("#end .result"), "Fim", tom.cara,
+      tom.falas[Math.floor(Math.random() * tom.falas.length)]);
+    const h = document.getElementById("endTitle") || document.querySelector("#end .result h2");
+    if(h){
+      // O motor do céu tem o título fixo no HTML; o de inglês escreve o seu
+      // a cada fim (e já tem um para quando as vidas acabam).
+      if(!h.dataset.orig) h.dataset.orig = h.textContent;
+      if(tom.titulo && !(p.perdeu && h.id)) h.textContent = tom.titulo;
+      else if(!h.id) h.textContent = h.dataset.orig;
+    }
+    _umPrincipal(b);
   }catch(e){}
+}
+
+/* ---------- a tela de fim não mente ----------
+   Chegar ao fim vale 1 estrela, mesmo com 10% de acerto, e o fim dizia
+   "Missão concluída!" e "Cada vez melhor!" na primeira partida. O PRODUCT.md
+   é contra dar à criança a sensação de que sabe o que não sabe: abaixo de
+   40% o fim não comemora, consola e aponta a revisão. */
+function tomDoFim(p){
+  const fraco = !p.perdeu && p.estrelas === 1 && typeof p.acc === "number" && p.acc < 40;
+  return {
+    falas: _FALAS_FIM[fraco ? "fraco" : p.estrelas] || _FALAS_FIM[0],
+    titulo: p.perdeu ? "Acabaram as vidas" : fraco ? "Fim da partida" : null,
+    cara: p.estrelas >= 3 ? "fogo" : p.estrelas && !fraco ? "feliz" : "ops"
+  };
+}
+
+/* Um botão principal só. Com a caixa de "ainda pedem atenção" na tela, o
+   "Revisar só esses" é o próximo passo e o botão do fim vira secundário;
+   o convite ao Desafio, quando aparece, ganha dele. A caixa é refeita pelo
+   motor (às vezes depois daqui), por isso a conta espera um instante. */
+function _umPrincipal(b){
+  if(!b.dataset.cls) b.dataset.cls = b.classList.contains("gold") ? "gold" : "primary";
+  setTimeout(() => {
+    try{
+      const rev = document.querySelector("#end :is(#missed,#missedList) .gold");
+      const convite = /Desafio/.test(b.textContent);
+      const comRevisao = !!(rev && rev.offsetParent) && !convite;
+      b.classList.remove("gold", "primary", "secondary");
+      b.classList.add(comRevisao ? "secondary" : b.dataset.cls);
+      if(rev && convite){ rev.classList.remove("gold"); rev.classList.add("secondary"); }
+    }catch(e){}
+  }, 0);
 }
 
 /* ---------- tela de entrada do jogo ----------
@@ -248,7 +289,8 @@ function _falaDaEntrada(jogou){
 const _FALAS_FIM = {
   3: ["Uau! Três estrelas!", "Você é demais!", "Perfeito!"],
   2: ["Quase as três!", "Tá voando!", "Boa!"],
-  1: ["Missão cumprida!", "Cada vez melhor!", "Valeu o esforço!"],
+  1: ["Missão cumprida!", "Valeu o esforço!", "Tá pegando o jeito!"],
+  fraco: ["Agora você já viu as perguntas!", "Bora revisar juntos?", "Na próxima vai!"],
   0: ["Tudo bem, bora de novo?", "Errar faz parte!", "Na próxima vai!"]
 };
 

@@ -1435,7 +1435,7 @@ function endGame(){
     fraseDoFim(lives<=0&&!practiceMode?'vidas':acc>=90?'otimo':acc>=70?'bom':'seguir');
   mostrarEstrelas(lives<=0&&!practiceMode||!answered ? 0 : estrelasDe(acc));
   if(typeof mostrarNovidades==="function") mostrarNovidades(nov);
-  if(typeof pintarProximo==="function") pintarProximo({estrelas:lives<=0&&!practiceMode||!answered?0:estrelasDe(acc), atual:currentCategory,
+  if(typeof pintarProximo==="function") pintarProximo({acc:acc, estrelas:lives<=0&&!practiceMode||!answered?0:estrelasDe(acc), atual:currentCategory,
     ordem:Object.keys(bank), titulos:nomes, melhor:c=>(progress.missions[c]||{}).melhorAcc||0,
     trilha:activeTrail, perdeu:lives<=0&&!practiceMode,
     trilhas:Object.keys(trails).map(k=>({id:k,nome:trails[k].name,feita:!!progress.trails[k]}))});
