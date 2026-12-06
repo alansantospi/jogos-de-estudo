@@ -14,7 +14,9 @@ function adicionar(lista){
   const fora = lista.length - novos.length;
   for(const f of novos){
     if(escolhidos.some(x => x.f.name === f.name && x.f.size === f.size)) continue;
-    escolhidos.push({f, url: f.type.startsWith("image/") ? URL.createObjectURL(f) : null});
+    const x = {f, url: f.type.startsWith("image/") ? URL.createObjectURL(f) : null, aviso: ""};
+    escolhidos.push(x);
+    if(x.url) avaliarFoto(x);
   }
   if(escolhidos.length > ARQUIVOS_MAX){
     escolhidos.splice(ARQUIVOS_MAX).forEach(x => x.url && URL.revokeObjectURL(x.url));
@@ -34,22 +36,88 @@ function tirar(i){
   pintarEscolhidos();
 }
 
+/* A ordem das páginas é a ordem do material: a galeria nem sempre escolhe
+   na ordem do livro. Setas em cada miniatura (o toque não arrasta) e, com
+   mouse, arrastar. */
+function mover(i, d){
+  const j = i + d;
+  if(j < 0 || j >= escolhidos.length) return;
+  [escolhidos[i], escolhidos[j]] = [escolhidos[j], escolhidos[i]];
+  pintarEscolhidos();
+  const b = $("miniaturas").children[j] && $("miniaturas").children[j].querySelector(d < 0 ? ".antes" : ".depois");
+  if(b && !b.disabled) b.focus(); else if($("miniaturas").children[j]) $("miniaturas").children[j].querySelector(".tirar").focus();
+}
+function moverPara(i, j){
+  if(i === j || i < 0 || j < 0 || i >= escolhidos.length || j >= escolhidos.length) return;
+  escolhidos.splice(j, 0, escolhidos.splice(i, 1)[0]);
+  pintarEscolhidos();
+}
+
+/* Foto escura ou tremida avisada na hora, medida no aparelho, sem gastar
+   leitura: só sugere fotografar de novo, não impede. Tremida é a pouca
+   variação do laplaciano (pouca borda nítida). */
+const LIMIAR_ESCURA = 70, LIMIAR_TREMIDA = 60;
+function qualidadeDaFoto({data, width, height}){
+  const n = width * height, cinza = new Float32Array(n);
+  let soma = 0;
+  for(let i = 0; i < n; i++){ const v = .299 * data[i * 4] + .587 * data[i * 4 + 1] + .114 * data[i * 4 + 2]; cinza[i] = v; soma += v; }
+  if(soma / n < LIMIAR_ESCURA) return "Escura";
+  let s = 0, s2 = 0, k = 0;
+  for(let y = 1; y < height - 1; y++) for(let x = 1; x < width - 1; x++){
+    const i = y * width + x;
+    const l = 4 * cinza[i] - cinza[i - 1] - cinza[i + 1] - cinza[i - width] - cinza[i + width];
+    s += l; s2 += l * l; k++;
+  }
+  return k && s2 / k - (s / k) ** 2 < LIMIAR_TREMIDA ? "Tremida" : "";
+}
+async function avaliarFoto(x){
+  try{
+    const img = await createImageBitmap(x.f);
+    const w = 320, h = Math.max(3, Math.round(img.height * w / img.width));
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    const g = c.getContext("2d", {willReadFrequently: true});
+    g.drawImage(img, 0, 0, w, h); img.close && img.close();
+    x.aviso = qualidadeDaFoto(g.getImageData(0, 0, w, h));
+  }catch(e){ x.aviso = ""; }
+  if(escolhidos.includes(x) && x.aviso) pintarEscolhidos();
+}
+
+const _seta = d => '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + (d < 0 ? "m15 6-6 6 6 6" : "m9 6 6 6-6 6") + '"/></svg>';
+let _arrastando = -1;
 function pintarEscolhidos(){
   const n = escolhidos.length;
   $("solta").classList.toggle("cheia", n > 0);
   const toque = window.matchMedia && matchMedia("(pointer:coarse)").matches;
   $("soltaTitulo").textContent = n ? "Adicionar mais" : toque ? "Ou escolha da galeria, ou um PDF" : "Escolha fotos ou um PDF";
-  $("cameraRotulo").textContent = n ? "Mais uma página" : "Fotografar página";
+  $("cameraRotulo").textContent = n ? "Mais páginas" : "Fotografar páginas";
   $("camera").classList.toggle("primario", !n);
   $("camera").classList.toggle("secundario", !!n);
-  $("miniaturas").replaceChildren(...escolhidos.map((x, i) => el("li", {class: lendo ? "lendo" : ""},
-    el("div", {class: "quadro"}, x.url ? el("img", {src: x.url, alt: ""}) : icone("livro"),
-      el("button", {class: "tirar", type: "button", "aria-label": "Tirar " + x.f.name,
-                    onclick: () => tirar(i)}, icone("xis"))),
-    el("span", {class: "nome", title: x.f.name}, x.f.name))));
+  const ruins = escolhidos.filter(x => x.aviso).length;
+  $("miniaturas").replaceChildren(...escolhidos.map((x, i) => {
+    const pdf = !x.url, rotulo = pdf ? x.f.name : "Página " + (i + 1);
+    const antes = el("button", {class: "mover antes", type: "button", "aria-label": "Mover " + rotulo + " para antes",
+                               disabled: i === 0 || lendo, onclick: () => mover(i, -1)});
+    const depois = el("button", {class: "mover depois", type: "button", "aria-label": "Mover " + rotulo + " para depois",
+                                disabled: i === n - 1 || lendo, onclick: () => mover(i, 1)});
+    antes.innerHTML = _seta(-1); depois.innerHTML = _seta(1);
+    const li = el("li", {class: (lendo ? "lendo " : "") + (x.aviso ? "com-aviso" : ""), draggable: lendo ? null : "true"},
+      el("div", {class: "quadro"}, pdf ? el("span", {class: "quadro-pdf"}, icone("livro"), el("b", {}, "PDF")) : el("img", {src: x.url, alt: ""}),
+        el("span", {class: "num-pagina", "aria-hidden": "true"}, String(i + 1)),
+        x.aviso ? el("span", {class: "aviso-foto"}, x.aviso) : null,
+        el("button", {class: "tirar", type: "button", "aria-label": "Tirar " + rotulo, onclick: () => tirar(i)}, icone("xis"))),
+      el("div", {class: "ordem"}, antes, el("span", {class: "nome", title: x.f.name}, rotulo), depois));
+    li.addEventListener("dragstart", ev => { _arrastando = i; li.classList.add("arrastando"); ev.dataTransfer.effectAllowed = "move"; });
+    li.addEventListener("dragend", () => { _arrastando = -1; li.classList.remove("arrastando"); });
+    li.addEventListener("dragover", ev => { if(_arrastando >= 0){ ev.preventDefault(); li.classList.add("alvo"); } });
+    li.addEventListener("dragleave", () => li.classList.remove("alvo"));
+    li.addEventListener("drop", ev => { if(_arrastando < 0) return; ev.preventDefault(); ev.stopPropagation(); moverPara(_arrastando, i); });
+    return li;
+  }));
+  $("avisoFotos").textContent = ruins ? plural(ruins, "foto parece", "fotos parecem") + " difícil de ler. Fotografe de novo, de frente e com luz, ou siga assim." : "";
   $("botaoLer").disabled = !n || lendo;
   $("botaoLer").classList.toggle("ocupado", lendo);
-  $("botaoLer").textContent = lendo ? "Lendo..." : $("conferirAntes").checked && n ? "Ler " + plural(n, "página", "páginas") : "Criar jogo";
+  $("botaoLer").textContent = lendo ? "Lendo..." : $("conferirAntes").checked && n ? "Ler " + plural(n, "página", "páginas")
+    : n ? "Criar jogo · " + plural(n, "página", "páginas") : "Criar jogo";
 }
 
 const base64 = blob => new Promise((ok, falha) => {

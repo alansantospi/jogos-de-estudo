@@ -333,6 +333,16 @@ A tela do adulto, em registro de ferramenta, mas mostrando o jogo nascer:
   `prefers-reduced-motion`.
 - O tema escolhido vale aqui também (`build/tema_css.py`, o mesmo da página
   inicial).
+- **Fotos, ágil**: no celular, "Fotografar páginas" abre a câmera dentro da
+  página e ela fica aberta (modo scanner, `10-scanner.js`): uma página atrás
+  da outra, com a moldura da página, o obturador no polegar, a última foto
+  com a conta e "Pronto · N" no fim. Se o navegador negar a câmera, avisa e
+  volta à câmera do sistema (uma foto por vez). As miniaturas são numeradas
+  e compactas (3 por linha no celular), com setas para reordenar e, com
+  mouse, arrastar; o PDF aparece como PDF. Foto escura (luz média baixa) ou
+  tremida (pouca borda nítida, variância do laplaciano numa cópia de 320px)
+  ganha um selo na hora, sem gastar leitura e sem impedir. O botão diz
+  "Criar jogo · 6 páginas" e fica preso ao pé em tela estreita.
 
 ## Sala em rede
 

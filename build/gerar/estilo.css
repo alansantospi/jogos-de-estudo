@@ -551,3 +551,70 @@ a.botao{text-decoration:none;font-weight:800}
 .resumo-pronto{margin:1.6rem 0 .25rem;font-weight:800;color:var(--texto-2)}
 #criando.pronto .jogar{margin-top:.5rem}
 .data-prova input{max-width:15rem}
+
+/* ================= fotos: ágil e prático =================
+   Miniaturas compactas e numeradas, com setas para reordenar (o toque não
+   arrasta; com mouse, arrastar também), o aviso de foto escura ou tremida, e
+   o botão de criar com a conta das páginas preso ao pé em tela estreita. */
+.miniaturas{grid-template-columns:repeat(auto-fill,minmax(6.5rem,1fr))}
+.miniaturas li{gap:.25rem}
+.miniaturas li[draggable="true"]{cursor:grab}
+.miniaturas li.arrastando{opacity:.4}
+.miniaturas li.alvo .quadro{outline:3px solid var(--acao);outline-offset:2px}
+.num-pagina{position:absolute;left:.35rem;top:.35rem;min-width:1.6rem;height:1.6rem;padding:0 .35rem;border-radius:999px;
+ display:grid;place-items:center;background:var(--tom);color:#fff;font-weight:800;font-size:.8125rem;
+ box-shadow:0 1px 3px rgb(0 0 0 / .25)}
+.quadro-pdf{display:grid;justify-items:center;gap:.2rem;color:var(--texto-2)}
+.quadro-pdf b{font-size:.75rem;letter-spacing:.06em}
+.aviso-foto{position:absolute;left:.35rem;right:.35rem;bottom:.35rem;padding:.15rem .4rem;border-radius:.4rem;
+ background:var(--cuidado);color:#fff;font-size:.75rem;font-weight:800;text-align:center}
+.com-aviso .quadro{border-color:var(--cuidado);border-width:2px}
+.ordem{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.15rem}
+.ordem .nome{text-align:center}
+.mover{display:grid;place-items:center;width:2rem;height:2rem;padding:0;border:0;border-radius:50%;background:none;color:var(--texto-2);cursor:pointer}
+.mover svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.mover:hover:not(:disabled){background:var(--carta-2);color:var(--texto)}
+.mover:disabled{opacity:.25;cursor:default}
+.mover:focus-visible{outline:3px solid var(--acao);outline-offset:1px}
+.aviso-fotos{margin:.75rem 0 0;color:var(--cuidado);font-weight:700;font-size:.9375rem}
+.aviso-fotos:empty{display:none}
+@media (max-width:40rem){
+  .miniaturas{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+  .miniaturas .tirar{width:1.75rem;height:1.75rem;top:.25rem;right:.25rem}
+  .num-pagina{left:.25rem;top:.25rem}
+  .ordem .nome{font-size:.75rem}
+  #painelFotos .acoes{position:sticky;bottom:var(--nav,0px);background:var(--fundo);padding:.5rem 0;margin-top:.75rem;z-index:2}
+  #botaoLer{flex:1;min-height:3.25rem;font-size:1.0625rem}
+}
+
+/* O modo scanner: a câmera em tela cheia, a moldura da página, o obturador
+   no polegar, a última foto com a conta e Pronto. */
+body.com-scanner{overflow:hidden}
+.scanner{position:fixed;inset:0;z-index:100;background:#000;color:#fff}
+.scanner video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scanner-guia{position:absolute;left:50%;top:46%;translate:-50% -50%;width:min(78vw,62vh * .75);aspect-ratio:3 / 4;
+ border:2px solid rgb(255 255 255 / .7);border-radius:14px;box-shadow:0 0 0 100vmax rgb(0 0 0 / .28);pointer-events:none}
+.scanner-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.scanner-flash.on{animation:clique .35s ease-out}
+@keyframes clique{from{opacity:.85}to{opacity:0}}
+.scanner-topo{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:.75rem;
+ padding:calc(.75rem + env(safe-area-inset-top)) 1rem .75rem}
+.scanner-fechar{display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:0;border-radius:50%;
+ background:rgb(0 0 0 / .45);color:#fff}
+.scanner-fechar svg{width:1.25rem;height:1.25rem}
+.scanner-conta{padding:.4rem .9rem;border-radius:999px;background:rgb(0 0 0 / .45);font-weight:800}
+.scanner-pe{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+ padding:1rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgb(0 0 0 / .55))}
+.scanner-ultima{justify-self:start;display:grid;place-items:end;width:3.5rem;height:4.4rem;border-radius:10px;
+ border:2px solid #fff;background:rgb(255 255 255 / .12) center / cover no-repeat;font-weight:900;font-size:.8125rem;
+ padding:.15rem .3rem}
+.scanner-ultima:empty{visibility:hidden}
+.scanner-disparo{width:4.75rem;height:4.75rem;padding:0;border-radius:50%;border:4px solid #fff;
+ background:#fff;box-shadow:inset 0 0 0 4px #000;cursor:pointer;transition:transform .1s}
+.scanner-disparo:active{transform:scale(.92)}
+.scanner-disparo:disabled{opacity:.4}
+.scanner-disparo:focus-visible,.scanner-pronto:focus-visible,.scanner-fechar:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.scanner-pronto{justify-self:end;min-height:2.75rem;padding:0 1.1rem;border:0;border-radius:999px;background:#fff;color:#000;
+ font-family:var(--corpo);font-weight:800;font-size:1rem}
+@media (prefers-reduced-motion:reduce){.scanner-flash.on{animation:none}.scanner-disparo{transition:none}}
+@media (max-width:40rem){.ordem .nome{visibility:hidden}.ordem{grid-template-columns:auto 1fr auto}}
