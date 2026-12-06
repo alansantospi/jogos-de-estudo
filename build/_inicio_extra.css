@@ -555,16 +555,21 @@ a.jogo.cartao-materia:focus-visible{outline-color:var(--texto)}
 }
 @media (prefers-reduced-motion:reduce){.menu-aluno{animation:none}.interruptor,.interruptor::after{transition:none}}
 
-/* A barra presa: no computador, ao rolar, o topo vira uma barra flutuante
-   translúcida, com as abas, os controles e o rosto sempre à mão. */
+/* A barra presa: no computador, ao rolar, o topo gruda no alto da janela,
+   com o fundo translúcido de ponta a ponta e uma linha fina embaixo (antes
+   flutuava a meio centímetro do alto, e o conteúdo passava pela fresta). O
+   fundo é um ::before da largura da janela: o topo continua alinhado ao
+   conteúdo. No celular as abas já ficam presas embaixo. */
 @media (min-width:56rem){
-  header{position:sticky;top:.5rem;z-index:40;margin-inline:calc(var(--s-4) * -1);padding:var(--s-2) var(--s-4);
-    border-radius:var(--r-g);transition:background 200ms var(--saida),box-shadow 200ms var(--saida)}
-  body.rolou header{background:color-mix(in oklch,var(--fundo) 80%,transparent);
+  header{position:sticky;top:0;z-index:40;padding-block:var(--s-3)}
+  header::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;translate:-50% 0;
+    opacity:0;background:color-mix(in oklch,var(--fundo) 82%,transparent);
     -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
-    box-shadow:0 0 0 1px var(--risco),0 .75rem 2rem rgb(0 0 0 / .08)}
+    box-shadow:0 1px 0 var(--risco),0 .5rem 1.5rem rgb(0 0 0 / .06);transition:opacity 200ms var(--saida)}
+  body.rolou header::before{opacity:1}
   body.rolou header .sub{display:none}
 }
+@media (min-width:56rem) and (prefers-reduced-motion:reduce){header::before{transition:none}}
 @media print{.controles,.ancora-aluno{display:none!important}}
 
 /* ---------- fileiras de missões: Para a prova, Revisar o que errou, Quase lá ----------
