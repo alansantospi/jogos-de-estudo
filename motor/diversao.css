@@ -169,3 +169,24 @@ body:has(#quiz.active) .hud{flex-wrap:nowrap}
    abaixo, e chamava o toque. */
 #end .rank{display:block;background:none;color:var(--materia);padding:0;border-radius:0;
   font-size:var(--t-lg);font-weight:700;margin:0 0 var(--s-3)}
+
+/* ---------- Treino / Desafio ----------
+   O rótulo e o detalhe ("sem vidas", "abre com 2 estrelas") dividiam uma
+   pílula estreita e quebravam em linhas tortas. Agora o detalhe fica embaixo
+   do nome, e no celular as duas opções dividem a largura. */
+.mode-opt{flex-direction:column;align-items:flex-start;gap:0;line-height:1.15;border-radius:var(--r);
+  padding:var(--s-2) var(--s-4)}
+.mode-opt small{display:block}
+@media (max-width:44rem){
+  .mode-toggle{display:flex;width:100%;margin-bottom:var(--s-2)}
+  .mode-opt{flex:1}
+}
+
+/* ---------- um título por tela ----------
+   A entrada já diz o assunto ("Da carta ao celular / Dos livros copiados à
+   mão…"); o subtítulo da faixa repetia o mesmo em outras palavras. */
+header .subtitle{display:none}
+
+/* Sem aluno escolhido: o botão de perfil tem o peso dos outros da faixa. */
+.perfil-btn.sem-perfil{background:rgba(255,255,255,.22);border-color:transparent}
+.perfil-btn.sem-perfil svg{width:20px;height:20px}

@@ -227,6 +227,8 @@ function pintarEntrada(p){
       apagar.parentElement.classList.add("zona-apagar");
       inicio.appendChild(apagar.parentElement);
     }
+    // Sem nada salvo não há o que apagar: o link só assustava quem chegava.
+    if(apagar) apagar.parentElement.hidden = !p.jogou;
     mascoteParado(hero, "Entrada", "oi", _falaDaEntrada(p.jogou));
     if(!p.jogou && licoes.length){
       b.hidden = true;
