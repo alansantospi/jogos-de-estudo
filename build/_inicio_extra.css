@@ -256,8 +256,8 @@ a.agora .marca{grid-area:arte;width:5rem;height:5rem;padding:1.05rem;border-radi
 .seta:hover:not(:disabled){border-color:var(--texto)}
 .seta:disabled{opacity:.35;cursor:default}
 .grade.fila{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:11.5rem;gap:var(--s-3);
-  overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--s-4);
-  margin:0 calc(var(--s-4) * -1);padding:var(--s-2) var(--s-4) var(--s-3);scrollbar-width:none}
+  overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);
+  margin:0 calc(var(--gut) * -1);padding:var(--s-2) var(--gut) var(--s-3);scrollbar-width:none}
 .grade.fila::-webkit-scrollbar{display:none}
 .grade.fila > li{scroll-snap-align:start}
 .grade.fila a.jogo .desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -266,3 +266,57 @@ a.agora .marca{grid-area:arte;width:5rem;height:5rem;padding:1.05rem;border-radi
   .grade.fila{grid-auto-columns:9.75rem}
 }
 @media (prefers-reduced-motion:reduce){.grade.fila{scroll-behavior:auto}}
+
+/* ---------- aproveitar a tela ----------
+   No desktop a coluna tinha 52rem e sobravam ~270px vazios de cada lado; o
+   topo gastava duas linhas; o cartão "Agora" ficava com metade vazia. No
+   celular, título e saudação levavam ~170px antes do cartão, e os cartões das
+   fileiras eram altos. Sem apertar: alvos de toque e o texto do cartão ficam. */
+html,body{overflow-x:clip}           /* a fileira sangra até a borda da janela */
+/* Distância da borda da janela ao conteúdo, a mesma do .wrap: a fileira
+   começa alinhada ao texto e corre até a borda. Só com vw e rem, porque o %
+   dentro da própria fileira mediria ela mesma e o encaixe sairia torto. */
+:root{--max:52rem;--pad:var(--s-4)}
+@media (max-width:34rem){:root{--pad:var(--s-3)}}
+@media (min-width:64rem){:root{--max:74rem}}
+.grade.fila{--gut:calc(max(0px, (100vw - var(--max)) / 2) + var(--pad))}
+.agora-bicho,.agora-fala{display:none}
+
+/* Cartões das fileiras mais baixos: a arte e o nome reconhecem o jogo. */
+.grade.fila a.jogo .desc{-webkit-line-clamp:2}
+
+@media (min-width:56rem){
+  /* Topo numa linha: título, abas, perfil (em tablet não cabe, fica em duas). */
+  header{display:flex;align-items:center;gap:var(--s-4) var(--s-5);flex-wrap:wrap}
+  .cabeca{display:contents}
+  header > .cabeca > div{order:0}
+  .abas{order:1;flex:1;margin-top:0;align-items:center}
+  .chip-perfil{order:2}
+  h1{font-size:2rem;margin:0}
+}
+@media (min-width:64rem){
+  .wrap{max-width:var(--max)}
+  /* Fora dos jogos, as telas são de ler: ficam na largura de antes. */
+  .vista:not(#v-jogos):not(#v-album){max-width:52rem}
+  /* O bichinho ao lado do cartão "Agora", não numa linha própria. */
+  #v-jogos:not([hidden]){display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:var(--s-5);align-items:start}
+  #v-jogos > *{grid-column:1 / -1}
+  #v-jogos > #agora{grid-column:1;grid-row:1}
+  #v-jogos > #saudacao{grid-column:2;grid-row:1;align-self:center}
+  #v-jogos:has(#agora:empty) > #saudacao{grid-column:1 / -1}
+  #v-jogos:not(:has(#agora:empty)) .saudacao{margin:0}
+}
+@media (max-width:40rem){
+  h1{font-size:1.625rem}
+  header{margin-bottom:var(--s-4)}
+  /* O bichinho entra no cartão: espia pelo canto e a fala vira a 1ª linha. */
+  #v-jogos:has(a.agora) #saudacao{display:none}
+  .agora-lista{margin-top:var(--s-5)}
+  a.agora{position:relative;grid-template-areas:"fala fala" "arte txt" "arte ir"}
+  .agora-fala{display:block;grid-area:fala;padding-right:4rem;font-family:var(--display);font-weight:600;
+    font-size:.9375rem;line-height:1.3}
+  .agora-bicho{display:block;position:absolute;top:-1.6rem;right:var(--s-3);width:3.5rem;height:3.5rem}
+  .agora-bicho .mascote{width:100%;height:100%}
+  .grade.fila a.jogo .desc{display:none}
+  .secao-fila{margin-bottom:var(--s-4)}
+}

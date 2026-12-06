@@ -207,13 +207,15 @@ function falaDaSaudacao(d, nFig, jogou, temSugestao){
   if(!d.jogouHoje && d.atual >= 1) return "Jogue hoje para manter " + (d.atual > 1 ? "os seus " + d.atual + " dias" : "a sequência") + "!";
   return album || "Que bom te ver de novo!";
 }
-function pintarDias(){
-  const c = document.getElementById("saudacao");
+function _saudacao(){
   const h = historico(), d = diasSeguidos(h), n = figurinhasDe(h).length;
   const jogou = h.length > 0 || Object.keys(BASES).some(j => Object.keys(progressoDe(j).missions || {}).length);
-  c.innerHTML = '<div class="saudacao' + (d.jogouHoje && d.atual >= 2 ? " em-fogo" : "") + '">'
-    + bichoSvg("mascoteInicio", bichoEscolhido(n), nivelDoMascote(n), "feliz")
-    + '<p class="fala">' + esc(falaDaSaudacao(d, n, jogou, !!sugestaoAgora())) + "</p></div>";
+  return {n, fala: falaDaSaudacao(d, n, jogou, !!sugestaoAgora())};
+}
+function pintarDias(){
+  const c = document.getElementById("saudacao"), s = _saudacao();
+  c.innerHTML = '<div class="saudacao">' + bichoSvg("mascoteInicio", bichoEscolhido(s.n), nivelDoMascote(s.n), "feliz")
+    + '<p class="fala">' + esc(s.fala) + "</p></div>";
 }
 function pintarAlbum(){
   const tem = new Set(figurinhasDe(historico()));
@@ -368,6 +370,7 @@ function pintarAgora(){
   const s = sugestaoAgora();
   if(!s){ c.innerHTML = ""; return; }
   const outras = tambemComecou(s.href);
+  const sd = _saudacao();
   const nomeJogo = j => { const a = document.querySelector('.grade a.jogo[href="' + PAGINA[j] + '"] .nome');
                           return a ? a.textContent : MATERIA[j]; };
   const tambem = outras.length
@@ -383,6 +386,10 @@ function pintarAgora(){
     ? ' style="--cor-jogo:' + CORES_JOGO[corDoJogo(s.gerado)].valor + '"' : "";
   c.innerHTML = '<ul class="agora-lista"><li class="' + li + (s.criando ? " criando" : "") + '"' + cor + '>'
     + '<a class="agora" href="' + s.href + '">'
+    // No celular o bichinho espia pelo canto do cartão e a fala dele é a
+    // primeira linha: a saudação separada gastava uma linha inteira.
+    + '<span class="agora-bicho" aria-hidden="true">' + bichoSvg("mascoteAgora", bichoEscolhido(sd.n), nivelDoMascote(sd.n), "feliz") + "</span>"
+    + '<span class="agora-fala">' + esc(sd.fala) + "</span>"
     + '<svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><use href="' + ic + '"/></svg>'
     + '<span class="agora-txt"><b>' + esc(s.acao) + "</b>"
     + "<span>" + esc(jogo) + (s.motivo ? " · " + esc(s.motivo) : "") + "</span></span>"
