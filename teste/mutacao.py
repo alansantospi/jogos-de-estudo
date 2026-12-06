@@ -31,10 +31,10 @@ MUTACOES = [
      "botao.setAttribute('aria-expanded', aberto ? 'false' : 'true');",
      "botao.setAttribute('aria-expanded', 'true');"),
     ("index.html", "perfis", "apagar destruindo em vez de ir para a lixeira",
-     "const guardado = {};",
-     'const guardado = {}; if(true){ Object.values(BASES).forEach(b => '
+     "const id = p.id, guardado = {};",
+     'const id = p.id, guardado = {}; if(true){ Object.values(BASES).forEach(b => '
      'localStorage.removeItem(b + ":" + id)); gravar(PERFIS_CHAVE, '
-     'lerPerfis().filter(x => x.id !== id)); desenhar(); return; }'),
+     'lerPerfis().filter(x => x.id !== id)); return; }'),
     ("index.html", "perfis", "trocar de aluno e ficar parado na lista",
      'function escolherPerfil(id){ trocarPerfil(id); ir("jogos"); }',
      'function escolherPerfil(id){ trocarPerfil(id); }'),

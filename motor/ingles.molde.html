@@ -3636,10 +3636,12 @@ function registrarPartida(acertos, total, pontos){
     const k = HIST_CHAVE + (p ? ":" + p.id : "");
     const lista = JSON.parse(localStorage.getItem(k) || "[]");
     const antes = lista.slice();
-    lista.push({q: Date.now(), j: "ing", m: currentCategory || "all",
+    lista.push({id: typeof novoIdDePartida === "function" ? novoIdDePartida() : null, q: Date.now(), j: "ing", m: currentCategory || "all",
                 t: activeTrail || null, a: acertos, n: total, p: pontos || 0, c: bestCombo || 0});
     while(lista.length > HIST_MAX) lista.shift();
     localStorage.setItem(k, JSON.stringify(lista));
+    // Sobe para a conta já, se houver sessão (motor/envio.js); senão espera a página inicial.
+    if(typeof enviarPartida === "function") enviarPartida(lista[lista.length - 1], p, STORE_KEY);
     // Dias seguidos e figurinhas novas: a tela de fim mostra (diversao.js).
     return typeof novidadesDa === "function" ? novidadesDa(antes, lista, Date.now()) : null;
   }catch(e){ return null; }

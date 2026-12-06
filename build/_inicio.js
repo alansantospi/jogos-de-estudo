@@ -20,7 +20,9 @@ const PAGINA = {ing: "time-travel-english.html", cien: "exploradores-do-ceu.html
                 rest: "restaurante.html", micro: "microscopico.html"};
 
 const ler = k => { try { return JSON.parse(localStorage.getItem(k)); } catch(e) { return null; } };
-const gravar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} };
+/* Toda mudança daqui agenda salvar na conta (build/_dados.js). */
+const gravar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {}
+                           if(typeof agendarSincronizar === "function") agendarSincronizar(); };
 
 function lerPerfis(){ return ler(PERFIS_CHAVE) || []; }
 function perfilAtual(){
@@ -37,7 +39,7 @@ function criarPerfil(nome){
   const l = lerPerfis();
   const p = {id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
              nome: String(nome).trim().slice(0, 16) || "Aluno",
-             cor: CORES_PERFIL[l.length % CORES_PERFIL.length], criado: Date.now(),
+             cor: CORES_PERFIL[l.length % CORES_PERFIL.length], criado: Date.now(), atualizado: Date.now(),
              // Cada aluno novo começa com um bicho diferente (entre os abertos):
              // dois irmãos não ficam com o mesmo rosto.
              bicho: BICHOS_ABERTOS[l.length % BICHOS_ABERTOS.length]};
@@ -54,6 +56,7 @@ function renomearPerfil(id){
   const novo = prompt("Nome do aluno:", p.nome);
   if(novo === null) return;
   p.nome = String(novo).trim().slice(0, 16) || p.nome;
+  p.atualizado = Date.now();
   gravar(PERFIS_CHAVE, l); desenhar();
 }
 /* Apagar não destrói: guarda na lixeira. Meses de estudo não podem sumir
@@ -74,21 +77,28 @@ function apagarPerfil(id){
     alert("O nome não confere. Nada foi apagado.");
     return;
   }
-  const guardado = {};
+  _moverParaLixeira(p, Date.now());
+  // Com conta, o apagado vale em todos os aparelhos (build/_dados.js).
+  gravar(APAGADOS_CHAVE, [...(ler(APAGADOS_CHAVE) || []).filter(x => x.id !== id), {id, apagado: Date.now()}]);
+  desenhar();
+}
+
+/* Leva os dados do aluno para a lixeira deste aparelho e o tira da lista.
+   Também quando ele foi apagado em outro aparelho. */
+function _moverParaLixeira(p, quando){
+  const id = p.id, guardado = {};
   try{
-    Object.values(BASES).forEach(b => {
-      const v = localStorage.getItem(b + ":" + id);
-      if(v !== null){ guardado[b + ":" + id] = v; localStorage.removeItem(b + ":" + id); }
+    const chaves = [...Object.values(chavesDeProgresso(id, BASES)), HIST_CHAVE + ":" + id, PROVAS_CHAVE + ":" + id];
+    chaves.forEach(k => {
+      const v = localStorage.getItem(k);
+      if(v !== null){ guardado[k] = v; localStorage.removeItem(k); }
     });
-    const h = localStorage.getItem(HIST_CHAVE + ":" + id);
-    if(h !== null){ guardado[HIST_CHAVE + ":" + id] = h; localStorage.removeItem(HIST_CHAVE + ":" + id); }
     const lixo = (ler(LIXO_CHAVE) || [])
-      .filter(l => Date.now() - l.quando < LIXO_DIAS * 864e5);
-    lixo.push({id, nome: p.nome, cor: p.cor, quando: Date.now(), dados: guardado});
+      .filter(l => Date.now() - l.quando < LIXO_DIAS * 864e5 && l.id !== id);
+    lixo.push({id, nome: p.nome, cor: p.cor, bicho: p.bicho, quando: quando || Date.now(), dados: guardado});
     gravar(LIXO_CHAVE, lixo);
   }catch(e){}
   gravar(PERFIS_CHAVE, lerPerfis().filter(x => x.id !== id));
-  desenhar();
 }
 
 /* Diz em português o que se perde, antes de perguntar. */
@@ -108,16 +118,24 @@ function _quantoTem(id){
   return partes.length ? "Tem " + partes.join(", ") + "." : "Não há progresso guardado.";
 }
 
-function restaurarDaLixeira(i){
+function _restaurarLocal(i){
   const lixo = ler(LIXO_CHAVE) || [];
   const l = lixo[i];
-  if(!l) return;
+  if(!l) return null;
   const perfis = lerPerfis();
   if(!perfis.some(p => p.id === l.id))
-    perfis.push({id: l.id, nome: l.nome, cor: l.cor, criado: l.quando});
+    perfis.push({id: l.id, nome: l.nome, cor: l.cor, bicho: l.bicho, criado: l.quando, atualizado: Date.now()});
   gravar(PERFIS_CHAVE, perfis);
   Object.entries(l.dados || {}).forEach(([k, v]) => { try{ localStorage.setItem(k, v); }catch(e){} });
   gravar(LIXO_CHAVE, lixo.filter((_, n) => n !== i));
+  return l;
+}
+function restaurarDaLixeira(i){
+  const l = _restaurarLocal(i);
+  if(!l) return;
+  // Com conta: desmarca no banco e lê de volta o que ficou lá.
+  gravar(APAGADOS_CHAVE, [...(ler(APAGADOS_CHAVE) || []).filter(x => x.id !== l.id), {id: l.id, apagado: null}]);
+  gravar(REVER_CHAVE, [...new Set([...(ler(REVER_CHAVE) || []), l.id])]);
   trocarPerfil(l.id);
 }
 
@@ -1012,7 +1030,6 @@ function pintarMenuAluno(){
     // Os convites (só admin) moram na tela Conta; sem a aba, o menu leva direto a eles.
     + (typeof _admin !== "undefined" && _admin.sim && _sessao
         ? '<button type="button" class="menu-link" onclick="irAosConvites()">' + _ic("carta") + "Convites</button>" : "")
-    + '<a class="menu-link" href="recuperar.html">' + _ic("remendo") + "Recuperar progresso</a>"
     + (typeof _sessao !== "undefined" && _sessao ? '<button type="button" class="menu-link" onclick="fecharMenuAluno();sairConta()">' + _ic("porta") + "Sair da conta</button>" : "")
     + "</div>";
 }

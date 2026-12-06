@@ -76,7 +76,7 @@ function guardarBicho(id){
   const p = _perfilDoBicho();
   if(p && typeof lerPerfis === "function" && typeof gravar === "function"){
     const l = lerPerfis(), q = l.find(x => x.id === p.id);
-    if(q){ q.bicho = id; gravar(PERFIS_CHAVE, l); return; }
+    if(q){ q.bicho = id; q.atualizado = Date.now(); gravar(PERFIS_CHAVE, l); return; }
   }
   try{ localStorage.setItem(BICHO_CHAVE, id); }catch(e){}
 }

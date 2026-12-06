@@ -35,8 +35,14 @@ function lerProvas(hoje){
 }
 function marcarProva(j, iso){
   const l = lerProvas();
-  if(iso) l[j] = iso; else delete l[j];
-  try{ localStorage.setItem(PROVAS_CHAVE + _sufixoProva(), JSON.stringify(l)); }catch(e){}
+  // Tirada fica como null até a página inicial levar a mudança para a
+  // conta (build/_dados.js); "sujas" diz que há o que levar.
+  l[j] = iso || null;
+  try{
+    localStorage.setItem(PROVAS_CHAVE + _sufixoProva(), JSON.stringify(l));
+    localStorage.setItem("jogos_provas_sujas_v1" + _sufixoProva(), "1");
+  }catch(e){}
+  if(typeof agendarSincronizar === "function") agendarSincronizar();
 }
 /* "hoje", "amanhã", "sexta" (até 6 dias) ou "12/12". */
 function quandoProva(iso, hoje){

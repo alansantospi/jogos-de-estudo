@@ -64,63 +64,6 @@ async function _cliente(){
   return _sb;
 }
 
-/* Tudo o que vale a pena levar de um aparelho para outro. */
-function _tudo(){
-  const d = {perfis: lerPerfis(), progresso: {}, historico: {}};
-  lerPerfis().forEach(p => {
-    Object.entries(BASES).forEach(([j, b]) => {
-      const v = ler(b + ":" + p.id);
-      if(v) (d.progresso[p.id] = d.progresso[p.id] || {})[j] = v;
-    });
-    const h = ler(HIST_CHAVE + ":" + p.id);
-    if(h) d.historico[p.id] = h;
-  });
-  return d;
-}
-
-/* O histórico é só acrescentado, nunca reescrito: fundir por carimbo de
-   tempo evita que jogar no celular apague o que foi feito no tablet. */
-function _fundir(local, remoto){
-  const perfis = [...local.perfis];
-  (remoto.perfis || []).forEach(r => { if(!perfis.some(p => p.id === r.id)) perfis.push(r); });
-  const historico = {};
-  new Set([...Object.keys(local.historico), ...Object.keys(remoto.historico || {})])
-    .forEach(id => {
-      const vistos = new Set();
-      historico[id] = [...(local.historico[id] || []), ...((remoto.historico || {})[id] || [])]
-        .filter(x => { const k = x.q + "|" + x.j + "|" + x.m; 
-                       if(vistos.has(k)) return false; vistos.add(k); return true; })
-        .sort((a, b) => a.q - b.q);
-    });
-  /* No progresso não dá para fundir contagem sem inventar: fica o maior
-     número de acertos e de erros por item, que é o mais fiel aos dois lados. */
-  const progresso = {};
-  new Set([...Object.keys(local.progresso), ...Object.keys(remoto.progresso || {})])
-    .forEach(id => {
-      progresso[id] = {};
-      const L = local.progresso[id] || {}, R = (remoto.progresso || {})[id] || {};
-      new Set([...Object.keys(L), ...Object.keys(R)]).forEach(j => {
-        const a = L[j] || {}, b = R[j] || {};
-        const itens = {};
-        new Set([...Object.keys(a.items || {}), ...Object.keys(b.items || {})]).forEach(k => {
-          const x = (a.items || {})[k] || {e:0,h:0}, y = (b.items || {})[k] || {e:0,h:0};
-          itens[k] = {e: Math.max(x.e, y.e), h: Math.max(x.h, y.h)};
-        });
-        progresso[id][j] = {...a, ...b, items: itens,
-          missions: {...(a.missions||{}), ...(b.missions||{})},
-          trails: {...(a.trails||{}), ...(b.trails||{})}};
-      });
-    });
-  return {perfis, progresso, historico};
-}
-
-function _aplicar(d){
-  gravar(PERFIS_CHAVE, d.perfis || []);
-  Object.entries(d.progresso || {}).forEach(([id, jogos]) =>
-    Object.entries(jogos).forEach(([j, v]) => gravar(BASES[j] + ":" + id, v)));
-  Object.entries(d.historico || {}).forEach(([id, h]) => gravar(HIST_CHAVE + ":" + id, h));
-}
-
 /* As mensagens do Supabase vêm em inglês e não dizem o que fazer. */
 function _emPortugues(msg){
   const m = String(msg || "");
@@ -276,21 +219,13 @@ function _novaSessao(s){
   _sessao = s || null;
   desenhar();
   buscarMeusJogos();
+  if(_sessao) sincronizar();
 }
 async function _conferirSessao(){
   try{ const r = await (await _cliente()).auth.getSession(); _novaSessao(r.data.session); }catch(e){}
 }
 
-async function sincronizar(){
-  if(!_sessao) return;
-  const sb = await _cliente();
-  const uid = _sessao.user.id;
-  const {data} = await sb.from("familias").select("dados").eq("id", uid).maybeSingle();
-  const juntos = _fundir(_tudo(), (data && data.dados) || {perfis: [], progresso: {}, historico: {}});
-  _aplicar(juntos);
-  await sb.from("familias").upsert({id: uid, dados: juntos, atualizado: new Date().toISOString()});
-  _recado("Sincronizado agora.");
-}
+/* Salvar e ler o progresso no banco: build/_dados.js (DADOS.md). */
 
 function _recado(t){ const e = document.getElementById("contaRecado"); if(e) e.textContent = t; }
 
@@ -315,7 +250,8 @@ function pintarConta(){
   }
   c.innerHTML = _sessao
     ? '<div class="cartao"><h2>Conta</h2><p>Entrou como <b>' + esc(_sessao.user.email) + "</b></p>"
-      + '<button class="primario" onclick="sincronizar()">Sincronizar agora</button>'
+      // Salva sozinho: no lugar do botão, o estado ("Tudo salvo na conta · há 2 min").
+      + '<p id="contaStatus" class="status-conta" role="status"></p>'
       + '<button class="fantasma" onclick="sairConta()">Sair</button>'
       + '<p id="contaRecado" class="recado"></p></div>'
       + '<div id="convites"></div>'
@@ -338,7 +274,7 @@ function pintarConta(){
       + _botoesOutraConta()
       + '<p class="trocar-modo">Ainda não tem conta? <button class="link" type="button" onclick="modoConta(\'criar\')">Criar conta</button></p>'
       + '<p id="contaRecado" class="recado" role="status"></p></form>';
-  if(_sessao) pintarConvites().catch(() => {});
+  if(_sessao){ pintarConvites().catch(() => {}); pintarStatusConta(); }
 }
 
 /* ---------- convites (só admin) ---------- */
@@ -472,5 +408,6 @@ async function _retomarSessao(){
 _retomarSessao().catch(() => {}).finally(async () => {
   if(!contaLigada()) return;
   try{ (await _cliente()).auth.onAuthStateChange((evento, s) => _novaSessao(s)); }catch(e){}
-  document.addEventListener("visibilitychange", () => { if(!document.hidden) _conferirSessao(); });
+  // Voltar para a página (de um jogo, de outro app) confere a sessão e salva.
+  document.addEventListener("visibilitychange", () => { if(!document.hidden) _conferirSessao().then(() => sincronizar()); });
 });
