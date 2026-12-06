@@ -156,6 +156,13 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
   junto da cor, e vai com o jogo para cartão, destaque, matérias, missões e
   prévia. Branco translúcido sobre a cor, como os raios: o contraste do texto
   não muda; no destaque, a metade do texto fica sem padrão.
+- **Uma segunda cor para o desenho** (`--acento`), clara e contrastante com
+  o fundo do jogo, no lugar do branco em todos: amarelo no Céu verde-água,
+  verde-limão no Microscópico roxo, menta na Régua roxa, azul-claro na
+  História laranja, pêssego no Time Travel azul, e assim por diante; os
+  criados ganham uma de cinco, pelo padrão. Para dar no mínimo 3:1 contra o
+  centro da arte, o brilho do centro caiu de 78% para 92% da cor do jogo, e
+  o quadrado do desenho no destaque escurece em vez de clarear.
 - **Cartões de jogo com cara de figurinha** na página inicial: a arte é a
   cor da matéria (sólida nos dois temas, `--<matéria>-s`) com os raios das
   figurinhas e o desenho grande em branco; em pé, nas fileiras.
