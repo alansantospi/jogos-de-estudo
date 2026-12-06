@@ -96,7 +96,7 @@ if (!s || s.j !== "hist" || s.prova !== daqui(2) || !/^historia\.html#missao\//.
 pintarJogos();
 const agoraTxt = document.querySelector("#agora a.agora").innerText;
 if (!/prova/i.test(agoraTxt) || !/faltam 2 dias/i.test(agoraTxt)) falhas.push("o cartão não mostra a prova: " + agoraTxt);
-if (!/Linhas do Tempo/.test(document.querySelector("#agora .provas").innerText)) falhas.push("a linha das provas não diz o jogo");
+if (!/Prova de História/.test(document.querySelector("#agora .provas").innerText)) falhas.push("a linha das provas não diz a matéria: " + document.querySelector("#agora .provas").innerText);
 /* Selos: um por cartão; a prova vence o "falta 1 missão". */
 const selo = h => { const e = document.querySelector('a.jogo[href="' + h + '"] .selo'); return e ? e.textContent : ""; };
 if (!/^Prova /.test(selo("historia.html"))) falhas.push("o cartão do jogo com prova sem selo: " + selo("historia.html"));
@@ -108,40 +108,50 @@ if (document.querySelectorAll('a.jogo[href="historia.html"] .selo').length > 1) 
 const mini = document.querySelector('a.jogo[href="exploradores-do-ceu.html"] .mini');
 if (!/\d+ de \d+ missões/.test(mini.textContent)) falhas.push("a barra sem texto: " + mini.textContent);
 if (document.querySelector('a.jogo[href="matematica.html"] .mini').textContent) falhas.push("barra em jogo que nem começou");
-/* Marcar e tirar pela janela. */
+/* Nova prova: a matéria, o que cai, quando, o plano. */
+lerTodasProvas().forEach(p => tirarProvaPorId(p.id));
 abrirProvas();
-if (!document.getElementById("dlgProvas").open) falhas.push("a janela de provas não abriu");
-document.getElementById("provaJogo").value = "mat";
-document.getElementById("provaData").value = daqui(5);
-salvarProva();
-if (lerProvas().mat !== daqui(5)) falhas.push("marcar pela janela não guardou");
-tirarProva("mat");
-if (lerProvas().mat) falhas.push("tirar pela janela não tirou");
-/* O jeito de quem usa: o cartão do jogo, a ficha do dia, a prévia, Marcar. */
-abrirProvas();
-if (!document.getElementById("botaoMarcar").disabled) falhas.push("Marcar ligado sem jogo e dia");
-const cartaoGeo = document.querySelector('.prova-jogo[data-jogo="geo"]');
-if (!cartaoGeo) falhas.push("a janela não mostra o cartão de cada jogo");
+const dlg = document.getElementById("dlgProvas");
+if (!dlg.open) falhas.push("a janela de provas não abriu");
+if (document.getElementById("formProva").hidden) falhas.push("sem provas, a janela não abre direto em Nova prova");
+if (!document.getElementById("passoConteudos").hidden) falhas.push("o que cai apareceu antes da matéria");
+if (!document.getElementById("botaoMarcar").disabled) falhas.push("Marcar ligado sem nada escolhido");
+document.querySelector(".prova-materia.ciencias").click();
+const blocos = [...document.querySelectorAll("#provaConteudos .prova-bloco b")].map(b => b.textContent);
+if (blocos.join() !== "Exploradores do Céu,Mundo Microscópico") falhas.push("os jogos de Ciências: " + blocos.join());
+if (!document.getElementById("passoData").hidden) falhas.push("quando apareceu antes do que cai");
+document.querySelector('.prova-missao[data-j="micro"]').click();
+document.querySelector(".prova-bloco .prova-tudo").click();
+const nCeu = Object.keys(MISSOES.cien).filter(m => m !== "all" && m !== "review").length;
+if (document.getElementById("contaConteudos").textContent !== (nCeu + 1) + " conteúdos") falhas.push("a conta do que cai: " + document.getElementById("contaConteudos").textContent);
+if (!document.querySelector('.prova-missao.boa[data-j="cien"]')) falhas.push("a missão com 2 estrelas não aparece como boa");
+const datas = [...document.querySelectorAll(".prova-data b")].map(b => b.textContent);
+if (datas[0] !== "Amanhã" || !datas.includes("Daqui a uma semana") || !datas.includes("Daqui a um mês") || datas[datas.length - 1] !== "No calendário")
+  falhas.push("atalhos de data: " + datas.join());
+[...document.querySelectorAll(".prova-data")].find(b => /Daqui a uma semana/.test(b.textContent)).click();
+const plano = document.getElementById("provaPlano").textContent;
+if (!/Prova de Ciências/.test(plano) || !/Faltam 7 dias/.test(plano) || !/\d+ por dia|um por dia/.test(plano)) falhas.push("o plano: " + plano);
+const nota = document.getElementById("provaNota"); nota.value = "capítulo 3"; nota.dispatchEvent(new Event("input"));
+if (document.getElementById("botaoMarcar").disabled) falhas.push("Marcar desligado com tudo escolhido");
+document.getElementById("botaoMarcar").click();
+const pr = lerTodasProvas()[0];
+if (!pr || pr.materia !== "Ciências" || pr.dia !== daqui(7) || !pr.conteudos.cien || pr.conteudos.cien.length !== 0
+    || !pr.conteudos.micro || pr.conteudos.micro.length !== 1 || pr.nota !== "capítulo 3") falhas.push("a prova guardada: " + JSON.stringify(pr));
+const cartaoProva = [...document.querySelectorAll("#listaProvas .prova-editar")].find(b => /Prova de Ciências/.test(b.textContent));
+if (!cartaoProva || !/prontos/.test(cartaoProva.textContent) || !/capítulo 3/.test(cartaoProva.textContent)) falhas.push("a prova marcada não virou cartão com o preparo");
 else {
-  cartaoGeo.click();
-  const fichas = [...document.querySelectorAll(".prova-dia")];
-  if (fichas[0].textContent !== "Amanhã" || fichas[fichas.length - 1].textContent !== "Outro dia") falhas.push("fichas de dia: " + fichas.map(f => f.textContent).join());
-  fichas[2].click();
-  const previa = document.getElementById("provaPrevia").textContent;
-  if (!/^Prova .* · Faltam 3 dias/.test(previa.replace(/^\s+/, "")) || !/Campo e Cidade/.test(previa)) falhas.push("a prévia: " + previa);
-  if (document.getElementById("botaoMarcar").disabled) falhas.push("Marcar continua desligado com jogo e dia");
-  document.getElementById("botaoMarcar").click();
-  if (lerProvas().geo !== daqui(3)) falhas.push("marcar pelas fichas não guardou: " + JSON.stringify(lerProvas()));
-  const marcada = [...document.querySelectorAll("#listaProvas .prova-editar")].find(b => /Campo e Cidade/.test(b.textContent));
-  if (!marcada || !/Campo e Cidade/.test(marcada.textContent)) falhas.push("a prova marcada não virou cartão na janela");
-  else {
-    marcada.click();
-    if (document.getElementById("provaJogo").value !== "geo" || document.getElementById("provaData").value !== daqui(3))
-      falhas.push("tocar na prova marcada não a abre para mudar");
-    marcada.parentElement.querySelector(".prova-tirar").click();
-    if (lerProvas().geo) falhas.push("o × não tirou a prova");
-  }
+  cartaoProva.click();
+  if (document.getElementById("formProva").hidden || !document.querySelector('.prova-materia.ciencias[aria-checked="true"]'))
+    falhas.push("tocar na prova não a abre para mudar");
+  const excluir = document.querySelector(".prova-excluir");
+  if (!excluir) falhas.push("mudando a prova, não há como tirar");
+  else { excluir.click(); if (lerTodasProvas().length) falhas.push("tirar a prova não tirou"); }
 }
+/* Pelo jogo, como na tela de jogo pronto: continua valendo. */
+marcarProva("mat", daqui(5));
+if (lerProvas().mat !== daqui(5)) falhas.push("marcar pelo jogo não guardou");
+tirarProva("mat");
+if (lerProvas().mat) falhas.push("tirar pelo jogo não tirou");
 document.getElementById("dlgProvas").close();
 localStorage.clear(); pintarJogos();
 
@@ -209,7 +219,7 @@ if (fila.querySelector(".ver-todos")) falhas.push("o Ver todos ficou sem ter o q
   if (!document.getElementById("secProvas").hidden) falhas.push("com uma prova só, a fileira Para a prova apareceu");
   marcarProva("hist", daqui(9)); pintarJogos();
   const pv = nomes("filaProvas");
-  if (document.getElementById("secProvas").hidden || pv.join() !== "Exploradores do Céu,Linhas do Tempo") falhas.push("Para a prova: " + pv.join());
+  if (document.getElementById("secProvas").hidden || pv.join() !== "Ciências,História") falhas.push("Para a prova: " + pv.join());
   if (!/Faltam 2 dias/.test(document.querySelector("#filaProvas .metrica").textContent)) falhas.push("o cartão da prova não diz quanto falta");
   /* A ordem das fileiras na página. */
   const ordem = [...document.querySelectorAll("#v-jogos > .secao-fila:not([hidden])")].map(x => x.id);

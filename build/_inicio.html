@@ -205,22 +205,29 @@
 <!-- marcar a prova: aberta pela linha embaixo do cartão "Agora" -->
 <dialog id="dlgProvas" class="dlg-provas dlg-prova" aria-labelledby="tituloProvas">
   <div class="prova-cabeca">
-    <h2 id="tituloProvas">Tem prova chegando?</h2>
-    <p>Na semana da prova, o jogo dela vira o destaque da página inicial.</p>
+    <h2 id="tituloProvas">Provas</h2>
+    <p id="provaSub">Na semana da prova, o que cai vira o destaque da página inicial, um conteúdo de cada vez.</p>
   </div>
-  <ul id="listaProvas" class="provas-marcadas" aria-label="Provas marcadas"></ul>
-  <h3 class="prova-passo"><b>1</b> De qual jogo?</h3>
-  <div id="provaJogos" class="prova-jogos" role="radiogroup" aria-label="Jogo da prova"></div>
-  <input type="hidden" id="provaJogo">
-  <h3 class="prova-passo"><b>2</b> Quando é a prova?</h3>
-  <div id="provaDias" class="prova-dias" role="radiogroup" aria-label="Dia da prova"></div>
-  <label class="outro-dia" id="outroDia" hidden><span>Dia</span><input id="provaData" type="date"></label>
-  <div id="provaPrevia" class="prova-previa" aria-live="polite"></div>
+  <div id="provasMarcadas"></div>
+  <div id="formProva" class="form-prova" hidden>
+    <h3 class="prova-passo"><b>1</b> Matéria</h3>
+    <div id="provaMaterias" class="prova-materias" role="radiogroup" aria-label="Matéria da prova"></div>
+    <div id="passoConteudos" hidden>
+      <h3 class="prova-passo"><b>2</b> O que cai <small id="contaConteudos"></small></h3>
+      <p class="prova-legenda"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg> já está bom (2 estrelas ou mais)</p>
+      <div id="provaConteudos" class="prova-conteudos"></div>
+      <label class="prova-nota"><span>Anotação <small>(opcional)</small></span>
+        <input id="provaNota" maxlength="200" autocomplete="off" placeholder="Ex.: capítulo 3, páginas 40 a 52"></label>
+    </div>
+    <div id="passoData" hidden>
+      <h3 class="prova-passo"><b>3</b> Quando</h3>
+      <div id="provaDatas" class="prova-datas" role="radiogroup" aria-label="Dia da prova"></div>
+      <label class="outro-dia" id="outroDia" hidden><span>Dia</span><input id="provaData" type="date"></label>
+    </div>
+    <div id="provaPlano" class="prova-plano" aria-live="polite"></div>
+  </div>
   <p id="provaRecado" class="recado" role="status" aria-live="polite"></p>
-  <div class="prova-acoes">
-    <button class="fantasma" type="button" onclick="this.closest('dialog').close()">Fechar</button>
-    <button class="primario" type="button" id="botaoMarcar" onclick="salvarProva()" disabled>Marcar prova</button>
-  </div>
+  <div class="prova-acoes" id="provaAcoes"></div>
 </dialog>
 <script>/*MISSOES*/</script>
 <script>/*JS*/</script>

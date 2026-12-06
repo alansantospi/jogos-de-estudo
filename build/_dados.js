@@ -203,26 +203,38 @@ async function _sincProgresso(conta, aparelho){
   return mudou;
 }
 
-/* ---- 4. provas ---- */
+/* ---- 4. provas ----
+   Cada prova é uma linha (conta, aluno, id): matéria, o que cai e o dia;
+   dia null é a prova tirada. Mudou aqui: sobe o daqui. Não mudou: vale o
+   do banco. */
+function _provasDoAluno(id){
+  const l = ler(PROVAS_CHAVE + ":" + id);
+  if(Array.isArray(l)) return l;
+  const v1 = ler(PROVAS_V1 + ":" + id) || {};      // as antigas, um jogo e um dia
+  return Object.entries(v1).filter(([, d]) => d).map(([j, d]) => ({id: "jogo:" + j, materia: "", conteudos: {[j]: []}, nota: "", dia: d}));
+}
 async function _sincProvas(conta){
   let mudou = false;
   const linhas = await bancoDados.ler("provas", {eq: {conta}});
   const subir = [];
   for(const p of lerPerfis()){
     const chave = PROVAS_CHAVE + ":" + p.id, sujas = PROVAS_SUJAS_CHAVE + ":" + p.id;
-    const local = ler(chave) || {};
+    const local = _provasDoAluno(p.id);
     if(localStorage.getItem(sujas)){
-      // Mudou aqui: vale o daqui, inclusive a prova tirada (null).
-      Object.entries(local).forEach(([j, d]) => subir.push({conta, aluno: p.id, jogo: j, dia: d || null, atualizado: _iso()}));
-      const limpo = Object.fromEntries(Object.entries(local).filter(([, d]) => d));
-      gravar(chave, limpo);
+      local.forEach(x => subir.push({conta, aluno: p.id, id: x.id, materia: String(x.materia || "").slice(0, 60),
+        conteudos: {jogos: x.conteudos || {}, nota: String(x.nota || "").slice(0, 200)}, dia: x.dia || null,
+        jogo: null, atualizado: _iso(x.atualizado)}));
+      gravar(chave, local.filter(x => x.dia));
       localStorage.removeItem(sujas);
     }else{
-      const doBanco = Object.fromEntries(linhas.filter(l => l.aluno === p.id && l.dia).map(l => [l.jogo, l.dia]));
-      if(JSON.stringify(doBanco) !== JSON.stringify(local)){ gravar(chave, doBanco); mudou = true; }
+      const doBanco = linhas.filter(l => l.aluno === p.id && l.dia).map(l => ({id: l.id, materia: l.materia || "",
+        conteudos: (l.conteudos && l.conteudos.jogos) || (l.jogo ? {[l.jogo]: []} : {}), nota: (l.conteudos && l.conteudos.nota) || "",
+        dia: l.dia, atualizado: _ms(l.atualizado)}));
+      const chaveDe = l => JSON.stringify(l.map(x => [x.id, x.materia, x.conteudos, x.nota, x.dia]).sort());
+      if(chaveDe(doBanco) !== chaveDe(local.filter(x => x.dia))){ gravar(chave, doBanco); mudou = true; }
     }
   }
-  await bancoDados.gravar("provas", subir, "conta,aluno,jogo");
+  await bancoDados.gravar("provas", subir, "conta,aluno,id");
   return mudou;
 }
 

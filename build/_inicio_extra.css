@@ -702,7 +702,7 @@ a.jogo .marca,a.agora .marca,.previa .marca{color:var(--acento)}
 .prova-tirar{display:grid;place-items:center;flex:none;width:2.75rem;height:2.75rem;padding:0;border:0;border-radius:50%;background:none;color:var(--texto-2);cursor:pointer}
 .prova-tirar svg{width:1.1rem;height:1.1rem}
 .prova-tirar:hover{background:var(--risco);color:var(--texto)}
-.prova-arte,.prova-jogo-arte,.previa-prova-arte{display:grid;place-items:center;flex:none;border-radius:var(--r);color:var(--acento,#fff);
+.prova-arte,.prova-jogo-arte,.previa-prova-arte,.prova-bloco-arte{display:grid;place-items:center;flex:none;border-radius:var(--r);color:var(--acento,#fff);
   background:var(--pa),radial-gradient(circle at 50% 45%,color-mix(in oklch,var(--sol,var(--ingles-s)) 92%,white),var(--sol,var(--ingles-s)) 70%);
   background-size:var(--pt),100% 100%}
 .prova-arte{width:3rem;height:3rem}
@@ -749,3 +749,58 @@ a.jogo .marca,a.agora .marca,.previa .marca{color:var(--acento)}
   .prova-cabeca h2{font-size:1.5rem}
 }
 @media (prefers-reduced-motion:reduce){.dlg-prova{animation:none}.prova-jogo{transition:none}}
+
+/* ---------- provas com matéria, conteúdos e plano ---------- */
+.form-prova[hidden]{display:none}
+.prova-materias{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.prova-materia{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:0 var(--s-4) 0 var(--s-3);border-radius:999px;
+  border:2px solid var(--risco);background:var(--carta);color:var(--texto);font-family:var(--corpo);font-weight:800;font-size:.9375rem;cursor:pointer}
+.prova-materia .ponto{width:.9rem;height:.9rem;border-radius:50%;background:var(--ingles-s)}
+.prova-materia.ciencias .ponto{background:var(--ciencias-s)} .prova-materia.historia .ponto{background:var(--historia-s)}
+.prova-materia.arte .ponto{background:var(--arte-s)} .prova-materia.matematica .ponto{background:var(--matematica-s)}
+.prova-materia.gramatica .ponto{background:var(--gramatica-s)} .prova-materia.geografia .ponto{background:var(--geografia-s)}
+.prova-materia.outras .ponto{background:oklch(50% 0.03 265)}
+.prova-materia:hover{border-color:var(--texto-2)}
+.prova-materia[aria-checked="true"]{border-color:var(--texto);background:var(--texto);color:var(--fundo)}
+.prova-passo small{margin-left:auto;color:var(--texto-2);font-family:var(--corpo);font-weight:800;font-size:.875rem}
+.prova-legenda{display:flex;align-items:center;gap:.35rem;margin:calc(var(--s-1) * -1) 0 var(--s-2);color:var(--texto-2);font-size:.8125rem;font-weight:700}
+.prova-legenda svg{width:1rem;height:1rem;color:var(--certo,oklch(0.55 0.15 150))}
+.prova-conteudos{display:grid;gap:var(--s-2)}
+.prova-bloco{padding:var(--s-3);border-radius:var(--r-g);border:2px solid var(--risco);background:var(--carta)}
+.prova-bloco.com{border-color:color-mix(in oklch,var(--texto) 40%,var(--risco))}
+.prova-bloco header{display:flex;align-items:center;gap:var(--s-2);margin-bottom:var(--s-2)}
+.prova-bloco header b{flex:1;font-family:var(--display);font-size:1rem}
+.prova-bloco-arte{width:2.25rem;height:2.25rem;border-radius:.6rem}
+.prova-bloco-arte svg{width:1.2rem;height:1.2rem}
+.prova-tudo{min-height:2.25rem;padding:0 var(--s-3);border-radius:999px;border:2px solid var(--risco);background:none;color:var(--texto);
+  font-family:var(--corpo);font-weight:800;font-size:.8125rem;cursor:pointer}
+.prova-tudo[aria-pressed="true"]{background:var(--texto);border-color:var(--texto);color:var(--fundo)}
+.prova-missoes{display:flex;flex-wrap:wrap;gap:.4rem}
+.prova-missao{display:inline-flex;align-items:center;gap:.3rem;min-height:2.5rem;padding:0 .8rem;border-radius:999px;
+  border:2px solid var(--risco);background:var(--fundo);color:var(--texto);font-family:var(--corpo);font-weight:700;font-size:.875rem;cursor:pointer;text-align:left}
+.prova-missao svg{width:1rem;height:1rem;flex:none;color:oklch(0.55 0.15 150)}
+.prova-missao[aria-pressed="true"]{background:color-mix(in oklch,var(--texto) 88%,var(--fundo));border-color:var(--texto);color:var(--fundo)}
+.prova-missao[aria-pressed="true"] svg{color:oklch(0.85 0.15 150)}
+.prova-nota{display:grid;gap:4px;margin-top:var(--s-3);font-weight:800;font-size:.875rem;color:var(--texto-2)}
+.prova-nota small{font-weight:600}
+.prova-nota input{min-height:2.75rem;padding:0 var(--s-3);border:2px solid var(--risco);border-radius:var(--r);background:var(--fundo);color:var(--texto);font:inherit;font-weight:600}
+.prova-datas{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:var(--s-2)}
+.prova-data{display:grid;gap:1px;justify-items:start;min-height:3.25rem;padding:.45rem var(--s-3);border-radius:var(--r);border:2px solid var(--risco);
+  background:var(--carta);color:var(--texto);cursor:pointer;text-align:left;font-family:var(--corpo)}
+.prova-data b{font-size:.9375rem}
+.prova-data small{color:var(--texto-2);font-weight:700;font-size:.8125rem}
+.prova-data:hover{border-color:var(--texto-2)}
+.prova-data[aria-checked="true"]{background:var(--texto);border-color:var(--texto);color:var(--fundo)}
+.prova-data[aria-checked="true"] small{color:color-mix(in oklch,var(--fundo) 80%,var(--texto))}
+.prova-materia:focus-visible,.prova-missao:focus-visible,.prova-tudo:focus-visible,.prova-data:focus-visible{outline:3px solid var(--texto);outline-offset:2px}
+.prova-plano{display:flex;align-items:center;gap:var(--s-4);margin-top:var(--s-4);padding:var(--s-3);border-radius:var(--r-g);
+  background:color-mix(in oklch,var(--texto) 5%,var(--carta));border:2px dashed var(--risco)}
+.prova-plano:empty{display:none}
+.prova-preparo{display:flex !important;align-items:center;gap:.5rem;margin-top:3px;color:var(--texto-2);font-weight:800;font-size:.8125rem}
+.prova-preparo .agora-barra{width:6rem;background:var(--risco)}
+.prova-preparo .agora-barra::before{background:oklch(0.55 0.15 150)}
+.prova-nota-txt{color:var(--texto-2);font-size:.8125rem;font-style:italic}
+.prova-acoes .primario{display:inline-flex;align-items:center;gap:.4rem}
+.prova-acoes .primario svg{width:1.1rem;height:1.1rem}
+.prova-excluir{margin-right:auto;color:var(--alerta,oklch(0.5 0.19 25))}
+@media (max-width:40rem){.prova-datas{grid-template-columns:repeat(2,minmax(0,1fr))}}

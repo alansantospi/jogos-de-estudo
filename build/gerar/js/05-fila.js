@@ -222,18 +222,20 @@ function linhaDaProva(id){
   const outro = el("label", {class: "outro-dia-pronto", hidden: true}, el("span", {}, "Dia"), campo);
   const marcar = v => {
     v = v && /^\d{4}-\d{2}-\d{2}$/.test(v) && diasAte(v) >= 0 ? v : null;
-    marcarProva(j, v);
+    marcarProva(j, v, (estado && estado.pedido && estado.pedido.materia) || "");
     ok.textContent = v ? "Prova " + quandoProva(v) + ". " + oQueAcontece(v) : "";
     pintarFichas();
   };
   const pintarFichas = () => {
-    const atual = lerProvas()[j] || "", dias = diasProximos(6), deOutro = atual && !dias.some(d => d.iso === atual);
+    // Do jeito que se fala: amanhã, daqui a uma semana, um mês… cada um com o dia que dá.
+    const atual = lerProvas()[j] || "", dias = datasRapidas(), deOutro = atual && !dias.some(d => d.iso === atual);
     if(deOutro) outro.hidden = false;
     fichas.replaceChildren(
       ...dias.map(d => el("button", {type: "button", class: "ficha-dia", role: "radio", "aria-checked": String(d.iso === atual),
-                                    onclick: () => { outro.hidden = true; campo.value = d.iso; marcar(d.iso); }}, d.rotulo)),
+                                    onclick: () => { outro.hidden = true; campo.value = d.iso; marcar(d.iso); }},
+                          el("b", {}, d.rotulo), el("small", {}, d.dia))),
       el("button", {type: "button", class: "ficha-dia", role: "radio", "aria-checked": String(!!deOutro),
-                    onclick: () => { outro.hidden = false; campo.focus(); try{ campo.showPicker && campo.showPicker(); }catch(e){} }}, "Outro dia"),
+                    onclick: () => { outro.hidden = false; campo.focus(); try{ campo.showPicker && campo.showPicker(); }catch(e){} }}, el("b", {}, "No calendário"), el("small", {}, deOutro ? diaPorExtenso(atual) : "outro dia")),
       atual ? el("button", {type: "button", class: "ficha-dia sem", onclick: () => { campo.value = ""; outro.hidden = true; marcar(null); }}, "Sem prova") : null);
   };
   campo.addEventListener("change", () => marcar(campo.value));
