@@ -314,9 +314,9 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
 
 A tela do adulto, em registro de ferramenta, mas mostrando o jogo nascer:
 
-- **Primeira etapa**: uma frase diz o que acontece ("do caderno para o
-  jogo") e três passos (Fotografe ou cole, As missões são criadas, Revise e
-  jogue; somem no celular, onde gastavam três linhas). A área de soltar é um
+- **Primeira etapa**: uma frase só diz o que acontece ("Fotografe o caderno
+  ou cole o texto: ele vira um jogo com missões, pronto para jogar"). Três
+  passos numerados embaixo dela foram tirados: soavam burocráticos. A área de soltar é um
   convite: o desenho da câmera numa figurinha na cor do jogo, que se inclina
   ao passar o mouse ou ao arrastar um arquivo por cima.
 - **No computador (≥60rem)** a página alarga para 68rem e vira duas
