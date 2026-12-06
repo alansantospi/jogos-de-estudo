@@ -236,12 +236,6 @@ function pintarTexto(){
     el("span", {}, n ? n.toLocaleString("pt-BR") + " caracteres" : ""));
 }
 
-/* A primeira linha, quando tem cara de título: curta, sem pontuação no fim. */
-function tituloDoTexto(t){
-  const l = (String(t).split("\n").map(x => x.trim()).find(Boolean) || "").replace(/^#+\s*/, "");
-  return l.length >= 3 && l.length <= 70 && l.split(/\s+/).length <= 10 && !/[.,;:!?]$/.test(l) ? l : "";
-}
-
 /* O jogo salvo já está na conta: material novo começa outro, sem ele. */
 function largarSalvo(){
   if(estado && estado.jogoId && !estado.acrescentar){ estado = null; guardar(); }
@@ -255,7 +249,8 @@ function continuarTexto(){
   largarSalvo();
   leitura = null; guardarLeitura();
   $("material").value = t;
-  aplicarSugestao(tituloDoTexto(t), "", "da primeira linha do texto");
+  // O nome fica em branco: o plano sugere um nome de jogo, não a primeira linha.
+  aplicarSugestao("", "", "do texto");
   pintarPaginas(); contar(); guardarMaterial();
   irPara(2);
   seguir();

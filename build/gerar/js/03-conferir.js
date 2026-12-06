@@ -20,12 +20,14 @@ function aplicarPaginas(){
   contar(); guardarMaterial();
 }
 
-/* O nome e a matéria que a leitura viu impressos nas páginas. Só ocupa
-   campo vazio, ou que ainda tem a sugestão anterior: o que a pessoa
-   escreveu fica. */
+/* A matéria que a leitura viu impressa nas páginas. Só ocupa campo vazio,
+   ou que ainda tem a sugestão anterior: o que a pessoa escreveu fica. O
+   nome não vem mais do título do capítulo ("Os setores da economia"): em
+   branco, o plano sugere um nome de jogo, como os prontos ("Campo e
+   Cidade"). */
 let sugerido = {titulo: "", materia: ""};
 function sugerirNome(paginas){
-  const titulo = (paginas.find(p => p.assunto) || {}).assunto || "";
+  const titulo = "";
   const conta = {};
   paginas.forEach(p => { if(p.materia) conta[p.materia] = (conta[p.materia] || 0) + 1; });
   const materia = Object.keys(conta).sort((a, b) => conta[b] - conta[a])[0] || "";

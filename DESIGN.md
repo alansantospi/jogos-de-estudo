@@ -332,6 +332,13 @@ A tela do adulto, em registro de ferramenta, mas mostrando o jogo nascer:
   `prefers-reduced-motion`.
 - O tema escolhido vale aqui também (`build/tema_css.py`, o mesmo da página
   inicial).
+- **O nome do jogo criado** é sugerido como o dos jogos prontos, um nome de
+  jogo ("Campo e Cidade", "Mundo Microscópico") e não o título do capítulo
+  ("Os setores da economia"). A tela não ocupa mais o campo com o título
+  impresso na página nem com a primeira linha do texto: em branco, quem dá o
+  nome é o plano (`SISTEMA_PLANO`, com os nomes dos prontos de exemplo). O
+  nome escrito pela pessoa continua valendo. Embaixo da capa: "Sem nome, o
+  jogo ganha um ao ser criado".
 - **Fotos, ágil**: no celular, "Fotografar páginas" abre a câmera dentro da
   página e ela fica aberta (modo scanner, `10-scanner.js`): uma página atrás
   da outra, com a moldura da página, o obturador no polegar, a última foto

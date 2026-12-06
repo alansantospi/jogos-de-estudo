@@ -613,3 +613,4 @@ body.com-scanner{overflow:hidden}
  font-family:var(--corpo);font-weight:800;font-size:1rem}
 @media (prefers-reduced-motion:reduce){.scanner-flash.on{animation:none}.scanner-disparo{transition:none}}
 @media (max-width:40rem){.ordem .nome{visibility:hidden}.ordem{grid-template-columns:auto 1fr auto}}
+.dica-nome{margin:-.5rem 0 .9rem;color:var(--texto-2);font-size:.875rem}
