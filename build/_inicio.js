@@ -268,6 +268,7 @@ function pintarJogos(){
   });
 
   pintarFileiras();
+  pintarMissoes();
   pintarMaterias();
   pintarAgora();
   if(_vendo) pintarVer(_vendo);
@@ -396,10 +397,83 @@ function pintarMaterias(){
   _setas(sec);
 }
 
+/* ---------- fileiras de missões ----------
+   Cartões de missão, não de jogo, com a cor e o desenho do jogo dela e o
+   número que importa. Só aparecem com conteúdo, na ordem da urgência:
+   Para a prova (com duas provas ou mais; uma só, o cartão Agora já cuida),
+   Revisar o que errou (1 estrela, abaixo de 70%, a pior primeiro) e Quase lá
+   (parou no meio; 2 estrelas, a uma da terceira). Uma missão não aparece em
+   duas fileiras. */
+function _vistaDoJogo(j){
+  if(PAGINA[j]){
+    const a = document.querySelector('#v-jogos a.jogo[href="' + PAGINA[j] + '"]');
+    return {cls: a ? [...a.parentElement.classList].filter(c => c !== "alem").join(" ") : "",
+            ic: a ? a.querySelector(".marca use").getAttribute("href").slice(3) : "livro",
+            nome: a ? a.querySelector(".nome").textContent : MATERIA[j]};
+  }
+  const c = (ler(CRIADOS) || []).find(x => _idHist(x.id) === j);
+  return {cls: "gerado", ic: "livro", nome: c ? c.titulo : "Meu jogo",
+          cor: c && typeof corDoJogo === "function" ? CORES_JOGO[corDoJogo(c)].valor : ""};
+}
+function cartaoMissao(j, titulo, metrica, href, pct, rotulo){
+  const v = _vistaDoJogo(j);
+  return '<li class="' + v.cls + '"' + (v.cor ? ' style="--cor-jogo:' + v.cor + '"' : "") + '>'
+    + '<a class="jogo cartao-missao" href="' + href + '">'
+    + '<svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-' + v.ic + '"/></svg>'
+    + '<span class="jogo-da-missao">' + esc(rotulo || v.nome) + "</span>"
+    + '<span class="nome">' + esc(titulo) + "</span>"
+    + '<span class="metrica">' + metrica + "</span>"
+    + (pct != null ? '<span class="mini" style="--p:' + Math.max(pct, 4) + '%"></span>' : "")
+    + "</a></li>";
+}
+function _pintarFila(secId, ulId, rota, itens){
+  const sec = document.getElementById(secId), ul = document.getElementById(ulId);
+  if(!sec || !ul) return;
+  ul.innerHTML = itens.join("");
+  sec.hidden = !itens.length;
+  limitar(sec, rota);
+  _setas(sec);
+}
+function pintarMissoes(){
+  /* Para a prova: os jogos com prova marcada, a mais perto primeiro. */
+  const provas = Object.entries(lerProvas()).filter(([j]) => jogoDe(j)).sort((a, b) => a[1] < b[1] ? -1 : 1);
+  _pintarFila("secProvas", "filaProvas", "provas", provas.length < 2 ? [] : provas.map(([j, d]) => {
+    // O cartão é do jogo (a próxima missão já está em Continuar e no Agora).
+    let feitas = 0, total = 0, href = jogoDe(j).pagina;
+    if(PAGINA[j]){
+      const st = progressoDe(j).missions || {};
+      const ms = Object.keys(MISSOES[j] || {}).filter(m => !_ATALHO(m));
+      total = ms.length; feitas = ms.filter(m => st[m] && st[m].concluidas).length;
+      href = _passoNoJogo(j).href;
+    }
+    return cartaoMissao(j, _vistaDoJogo(j).nome, faltamDias(d) + (total ? " · " + feitas + " de " + total + " missões" : ""),
+                        href, total ? feitas / total * 100 : null, "Prova " + quandoProva(d));
+  }));
+  /* Missões dos jogos prontos (os criados ainda não guardam o andamento aqui). */
+  const fracas = [], quase = [];
+  Object.keys(PAGINA).forEach(j => {
+    const st = progressoDe(j).missions || {};
+    Object.keys(MISSOES[j] || {}).filter(m => !_ATALHO(m)).forEach(m => {
+      const d = st[m]; if(!d) return;
+      const href = PAGINA[j] + "#missao/" + encodeURIComponent(m), acc = d.melhorAcc || 0;
+      if(d.concluidas && acc && _estrelas(acc) === 1) fracas.push({j, m, acc, href});
+      else if(d.iniciada && !d.concluidas) quase.push({j, m, acc, href, ordem: 0});
+      else if(d.concluidas && _estrelas(acc) === 2) quase.push({j, m, acc, href, ordem: 1});
+    });
+  });
+  fracas.sort((a, b) => a.acc - b.acc);
+  _pintarFila("secErros", "filaErros", "erros", fracas.map(x =>
+    cartaoMissao(x.j, MISSOES[x.j][x.m], x.acc + "% de acerto · 1 estrela", x.href, x.acc)));
+  quase.sort((a, b) => a.ordem - b.ordem || b.acc - a.acc);
+  _pintarFila("secQuase", "filaQuase", "quase", quase.map(x =>
+    cartaoMissao(x.j, MISSOES[x.j][x.m], x.ordem ? "2 estrelas · falta 1" : "Parou no meio", x.href, x.ordem ? x.acc : null)));
+}
+
 /* ---------- a página inteira: "Ver todos" e cada matéria ----------
    Os mesmos cartões, copiados das fileiras, numa grade com a descrição. */
 let _vendo = null;
-const _FILAS = {continuar: ["filaContinuar", "Continuar"], meus: ["gradeMeus", "Meus jogos"], comecar: ["filaComecar", "Para começar"]};
+const _FILAS = {provas: ["filaProvas", "Para a prova"], erros: ["filaErros", "Revisar o que errou"],
+                quase: ["filaQuase", "Quase lá"], continuar: ["filaContinuar", "Continuar"], meus: ["gradeMeus", "Meus jogos"], comecar: ["filaComecar", "Para começar"]};
 function pintarVer(rota){
   _vendo = rota;
   const [tipo, chave] = rota.split("/");
@@ -481,7 +555,7 @@ function abrirPrevia(a){
 }
 document.addEventListener("mouseover", e => {
   if(!_comMouse()) return;
-  const a = e.target.closest && e.target.closest(".grade.fila a.jogo:not(.cartao-materia)");
+  const a = e.target.closest && e.target.closest(".grade.fila a.jogo:not(.cartao-materia):not(.cartao-missao)");
   if(!a || a.contains(e.relatedTarget)) return;
   clearTimeout(_previaTimer);
   _previaTimer = setTimeout(() => abrirPrevia(a), 380);
@@ -810,6 +884,7 @@ function pintarMeusJogos(){
     + '<span><span class="nome">' + esc(j.titulo) + '</span>'
     + '<span class="desc">Criado ' + haQuanto(j.criado).replace("agora há pouco", "há pouco") + '.</span></span></a></li>').join("");
   limitar(s, "meus");
+  pintarMissoes();
   pintarMaterias();
   pintarAgora(); pintarDias();
   _setas(s);

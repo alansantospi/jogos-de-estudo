@@ -161,4 +161,41 @@ ir("jogos");
 localStorage.clear(); pintarJogos();
 if (fila.querySelector(".ver-todos")) falhas.push("o Ver todos ficou sem ter o que ver");
 
-fim({ ok: falhas.length === 0, detalhes: falhas, resumo: "cartão Agora, prova, selos, matérias, ver todos, \"também começou\" e fileiras conferidos" });
+/* Fileiras de missões: cada missão numa fileira só, cada uma no lugar certo. */
+{
+  localStorage.clear();
+  const ms = Object.keys(MISSOES.cien).filter(m => m !== "all" && m !== "review");
+  localStorage.setItem("sky_progress_v1", JSON.stringify({items: {}, trails: {}, missions: {
+    [ms[0]]: {iniciada: true, concluidas: 1, melhorAcc: 50},
+    [ms[1]]: {iniciada: true, concluidas: 1, melhorAcc: 80},
+    [ms[2]]: {iniciada: true, concluidas: 0},
+    [ms[3]]: {iniciada: true, concluidas: 1, melhorAcc: 95}}}));
+  pintarJogos();
+  const nomes = id => [...document.querySelectorAll("#" + id + " .nome")].map(e => e.textContent);
+  const erros = nomes("filaErros"), quase = nomes("filaQuase");
+  if (erros.join() !== MISSOES.cien[ms[0]]) falhas.push("Revisar o que errou: " + erros.join());
+  if (quase.join() !== [MISSOES.cien[ms[2]], MISSOES.cien[ms[1]]].join()) falhas.push("Quase lá (parou no meio primeiro): " + quase.join());
+  if ([...erros, ...quase].includes(MISSOES.cien[ms[3]])) falhas.push("missão com 3 estrelas apareceu para revisar");
+  if (!/50% de acerto/.test(document.querySelector("#filaErros .metrica").textContent)) falhas.push("o cartão não diz o acerto");
+  if (!document.querySelector('#filaErros a[href="exploradores-do-ceu.html#missao/' + encodeURIComponent(ms[0]) + '"]')) falhas.push("o cartão não leva à missão");
+  /* Para a prova: só com duas provas ou mais. */
+  const daqui = n => hojeIso(new Date(Date.now() + n * 864e5));
+  marcarProva("cien", daqui(2)); pintarJogos();
+  if (!document.getElementById("secProvas").hidden) falhas.push("com uma prova só, a fileira Para a prova apareceu");
+  marcarProva("hist", daqui(9)); pintarJogos();
+  const pv = nomes("filaProvas");
+  if (document.getElementById("secProvas").hidden || pv.join() !== "Exploradores do Céu,Linhas do Tempo") falhas.push("Para a prova: " + pv.join());
+  if (!/Faltam 2 dias/.test(document.querySelector("#filaProvas .metrica").textContent)) falhas.push("o cartão da prova não diz quanto falta");
+  /* A ordem das fileiras na página. */
+  const ordem = [...document.querySelectorAll("#v-jogos > .secao-fila:not([hidden])")].map(x => x.id);
+  if (ordem.indexOf("secProvas") > ordem.indexOf("secErros") || ordem.indexOf("secErros") > ordem.indexOf("secQuase") || ordem.indexOf("secQuase") > ordem.indexOf("secMaterias"))
+    falhas.push("ordem das fileiras: " + ordem.join());
+  ir("ver/erros");
+  if (document.getElementById("verTitulo").textContent !== "Revisar o que errou" || !document.querySelector("#verGrade .cartao-missao"))
+    falhas.push("Ver todos de Revisar o que errou");
+  ir("jogos");
+  localStorage.clear(); pintarJogos();
+  if (!document.getElementById("secErros").hidden || !document.getElementById("secQuase").hidden) falhas.push("fileira de missões vazia apareceu");
+}
+
+fim({ ok: falhas.length === 0, detalhes: falhas, resumo: "cartão Agora, prova, selos, matérias, ver todos, fileiras de missões, \"também começou\" e fileiras conferidos" });
