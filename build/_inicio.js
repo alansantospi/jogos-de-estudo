@@ -539,7 +539,7 @@ function abrirPrevia(a){
   const txt = sel => { const e = a.querySelector(sel); return e ? esc(e.textContent) : ""; };
   const v = document.createElement("a");
   v.className = "previa"; v.href = href; v.tabIndex = -1; v.setAttribute("aria-hidden", "true");
-  v.style.cssText = ["--sol", "--cor", "--pa", "--pt"].map(k => k + ":" + css.getPropertyValue(k)).join(";");
+  v.style.cssText = ["--sol", "--cor", "--pa", "--pt", "--acento"].map(k => k + ":" + css.getPropertyValue(k)).join(";");
   v.innerHTML = '<span class="previa-arte">' + a.querySelector(".marca").outerHTML + (a.querySelector(".selo") ? a.querySelector(".selo").outerHTML : "") + "</span>"
     + '<span class="materia">' + txt(".materia") + "</span>"
     + '<span class="nome">' + txt(".nome") + "</span>"

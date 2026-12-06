@@ -183,7 +183,7 @@ li.gerado a{--sol:var(--cor-jogo,var(--ingles-s))}
 a.jogo{--sol:var(--ingles-s);grid-template-rows:auto auto 1fr;padding:var(--s-3) var(--s-3) var(--s-4);overflow:hidden}
 a.jogo .marca{width:100%;height:auto;aspect-ratio:16/10;padding:1.35rem;margin:0 0 var(--s-1);
   border-radius:calc(var(--r-g) - var(--s-3) + 2px);color:#fff;stroke-width:1.75;
-  background:var(--pa),radial-gradient(circle at 50% 45%,color-mix(in oklch,var(--sol) 78%,white),var(--sol) 70%);
+  background:var(--pa),radial-gradient(circle at 50% 45%,color-mix(in oklch,var(--sol) 92%,white),var(--sol) 70%);
   background-size:var(--pt),100% 100%;
   filter:drop-shadow(0 3px 0 rgb(0 0 0 / .18));
   transition:transform 200ms cubic-bezier(.3,1.5,.5,1)}
@@ -221,7 +221,7 @@ a.agora:hover{transform:translateY(-2px)}
 a.agora:active{transform:translateY(var(--labio));box-shadow:0 0 0 transparent}
 a.agora:focus-visible{outline:3px solid var(--texto);outline-offset:3px}
 a.agora .marca{grid-area:arte;width:5rem;height:5rem;padding:1.05rem;border-radius:var(--r);
-  background:var(--pa),rgb(255 255 255 / .16);background-size:var(--pt),100% 100%;
+  background:var(--pa),rgb(0 0 0 / .14);background-size:var(--pt),100% 100%;
   color:#fff;stroke-width:1.75}
 .agora-txt{grid-area:txt;display:grid;gap:2px;align-self:end}
 .agora-txt b{font-family:var(--display);font-size:1.5rem;font-weight:700;line-height:1.15;text-wrap:balance}
@@ -415,7 +415,7 @@ a.agora{position:relative;grid-template-columns:auto 1fr;grid-template-areas:"fa
   background:
     linear-gradient(90deg,rgb(0 0 0 / .3),rgb(0 0 0 / .08) 60%,transparent),
     var(--pa),
-    radial-gradient(circle at 80% 55%,color-mix(in oklch,var(--sol) 78%,white),var(--sol) 70%);
+    radial-gradient(circle at 80% 55%,color-mix(in oklch,var(--sol) 92%,white),var(--sol) 70%);
   background-size:100% 100%,var(--pt),100% 100%;
   box-shadow:0 var(--labio) 0 color-mix(in oklch,var(--sol) 55%,black)}
 #filaContinuar a.jogo:hover{box-shadow:0 calc(var(--labio) + 3px) 0 color-mix(in oklch,var(--sol) 55%,black)}
@@ -441,7 +441,7 @@ a.jogo.cartao-materia{display:flex;flex-direction:column;justify-content:flex-en
   background:
     linear-gradient(0deg,rgb(0 0 0 / .38),transparent 65%),
     var(--pa),
-    radial-gradient(circle at 72% 28%,color-mix(in oklch,var(--sol) 78%,white),var(--sol) 75%);
+    radial-gradient(circle at 72% 28%,color-mix(in oklch,var(--sol) 92%,white),var(--sol) 75%);
   background-size:100% 100%,var(--pt),100% 100%}
 a.jogo.cartao-materia .marca{position:absolute;top:var(--s-3);right:var(--s-3);width:3.25rem;height:3.25rem;
   margin:0;padding:0;aspect-ratio:auto;border-radius:0;background:none}
@@ -465,7 +465,7 @@ a.jogo.cartao-materia:focus-visible{outline-color:var(--texto)}
 .previa-arte{position:relative;display:block}
 .previa .marca{width:100%;height:auto;aspect-ratio:16/9;padding:1.6rem;margin:0 0 var(--s-1);
   border-radius:calc(var(--r-g) - var(--s-3) + 2px);color:#fff;stroke-width:1.75;
-  background:var(--pa),radial-gradient(circle at 50% 45%,color-mix(in oklch,var(--sol) 78%,white),var(--sol) 70%);
+  background:var(--pa),radial-gradient(circle at 50% 45%,color-mix(in oklch,var(--sol) 92%,white),var(--sol) 70%);
   background-size:var(--pt),100% 100%}
 .previa .selo{top:.6rem;right:.6rem}
 .previa .materia{margin-top:var(--s-1)}
@@ -584,7 +584,7 @@ a.jogo.cartao-missao{display:flex;flex-direction:column;justify-content:flex-end
   background:
     linear-gradient(0deg,rgb(0 0 0 / .34),transparent 70%),
     var(--pa),
-    radial-gradient(circle at 80% 25%,color-mix(in oklch,var(--sol) 78%,white),var(--sol) 75%);
+    radial-gradient(circle at 80% 25%,color-mix(in oklch,var(--sol) 92%,white),var(--sol) 75%);
   background-size:100% 100%,var(--pt),100% 100%;
   box-shadow:0 var(--labio) 0 color-mix(in oklch,var(--sol) 55%,black)}
 a.jogo.cartao-missao:hover{box-shadow:0 calc(var(--labio) + 3px) 0 color-mix(in oklch,var(--sol) 55%,black)}
@@ -640,3 +640,25 @@ li.p-1 a{--pa:radial-gradient(circle at 50% 100%,transparent 0 9px,rgb(255 255 2
 li.p-2 a{--pa:linear-gradient(45deg,rgb(255 255 255 / .13) 25%,transparent 25% 75%,rgb(255 255 255 / .13) 75%),linear-gradient(-45deg,rgb(255 255 255 / .13) 25%,transparent 25% 75%,rgb(255 255 255 / .13) 75%);--pt:26px 26px,26px 26px}
 li.p-3 a{--pa:repeating-linear-gradient(45deg,rgb(255 255 255 / .12) 0 6px,transparent 6px 16px),repeating-linear-gradient(-45deg,rgb(255 255 255 / .08) 0 6px,transparent 6px 16px);--pt:100% 100%,100% 100%}
 /* p-4 fica com os raios. */
+
+/* ---------- uma segunda cor para o desenho ----------
+   O desenho era branco em todos os cartões: só o fundo mudava, e tudo
+   parecia igual. Cada jogo ganha uma cor clara e contrastante para o
+   desenho (amarelo no céu verde-água, verde-limão no microscópico roxo...).
+   No mínimo 3:1 contra o centro da arte, que por isso brilha menos (92%). */
+:root{--acento:#fff}
+li.ingles a{--acento:oklch(0.9 0.11 60)}
+li.ciencias a{--acento:oklch(0.95 0.14 98)}
+li.matematica a{--acento:oklch(0.92 0.11 175)}
+li.historia a{--acento:oklch(0.93 0.06 235)}
+li.arte a{--acento:oklch(0.95 0.13 100)}
+li.gramatica a{--acento:oklch(0.93 0.07 300)}
+li.geografia a{--acento:oklch(0.92 0.13 145)}
+li.restaurante a{--acento:oklch(0.9 0.12 65)}
+li.microscopico a{--acento:oklch(0.93 0.17 125)}
+li.p-0 a,li.outras a{--acento:oklch(0.95 0.13 100)}
+li.p-1 a{--acento:oklch(0.92 0.11 175)}
+li.p-2 a{--acento:oklch(0.9 0.11 60)}
+li.p-3 a{--acento:oklch(0.93 0.07 300)}
+li.p-4 a{--acento:oklch(0.92 0.13 145)}
+a.jogo .marca,a.agora .marca,.previa .marca{color:var(--acento)}
