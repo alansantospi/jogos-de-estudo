@@ -155,10 +155,13 @@ const materiaDe = j => { const g = jogoDe(j); return g ? g.materia : "Jogo apaga
 function desenhar(){
   const p = perfilAtual();
   const chip = document.getElementById("chipPerfil");
+  // Sem aluno, o "+" vai em traço sobre a carta: branco sobre o cinza claro
+  // do escuro dava 1,9:1.
   chip.textContent = p ? inicialDe(p.nome) : "+";
-  chip.style.background = p ? "var(" + p.cor + ")" : "var(--texto-2)";
+  chip.style.background = p ? "var(" + p.cor + ")" : "";
+  chip.classList.toggle("vazio-perfil", !p);
   chip.title = p ? p.nome : "Escolher aluno";
-  document.getElementById("subtitulo").textContent = p ? "Jogando como " + p.nome : "Quem vai jogar?";
+  document.getElementById("subtitulo").textContent = p ? "Jogando como " + p.nome : "Escolha um jogo para começar.";
   pintarPerfis(); pintarDias(); pintarJogos(); pintarHistorico(); pintarAlbum(); pintarConta();
 }
 

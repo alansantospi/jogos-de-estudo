@@ -3,6 +3,7 @@
 .chip-perfil{flex:none;width:2.75rem;height:2.75rem;border-radius:999px;border:2px solid var(--risco);
   color:#fff;font-family:var(--display);font-size:1.125rem;font-weight:700;cursor:pointer}
 .chip-perfil:hover{border-color:var(--texto)}
+.chip-perfil.vazio-perfil{background:var(--carta);color:var(--texto);border-style:dashed;font-size:1.375rem}
 .abas{display:flex;gap:var(--s-2);margin-top:var(--s-4);flex-wrap:wrap}
 .aba{background:none;border:2px solid var(--risco);border-radius:999px;
   padding:var(--s-2) var(--s-4);color:var(--texto-2);cursor:pointer;
@@ -183,3 +184,36 @@ footer .legal a{color:var(--texto-2)}
 .bicho.escolhido small{background:#ffd23f!important;color:#221a33!important}
 .bicho.fig-falta{cursor:not-allowed}
 .bicho.fig-falta .mascote{filter:brightness(0);opacity:.28}
+
+/* ---------- cartão de jogo com cara de figurinha ----------
+   Os cartões eram grafite com a cor da matéria num selo de 13px: o
+   "dashboard cinza" das anti-referências, enquanto o Álbum, ao lado, era a
+   única tela com cara de jogo. Agora a arte do cartão é a cor da matéria
+   com os raios das figurinhas e o desenho grande em branco. No celular,
+   duas colunas, como no Álbum. */
+li.ingles a{--sol:var(--ingles-s)} li.ciencias a{--sol:var(--ciencias-s)}
+li.historia a{--sol:var(--historia-s)} li.arte a{--sol:var(--arte-s)}
+li.matematica a{--sol:var(--matematica-s)} li.gramatica a{--sol:var(--gramatica-s)}
+li.geografia a{--sol:var(--geografia-s)} li.restaurante a{--sol:var(--restaurante-s)}
+li.microscopico a{--sol:var(--microscopico-s)}
+li.gerado a{--sol:var(--cor-jogo,var(--ingles-s))}
+.grade{grid-template-columns:repeat(auto-fill,minmax(min(100%,11rem),1fr))}
+a.jogo{--sol:var(--ingles-s);grid-template-rows:auto auto 1fr;padding:var(--s-3) var(--s-3) var(--s-4);overflow:hidden}
+a.jogo .marca{width:100%;height:auto;aspect-ratio:16/10;padding:1.35rem;margin:0 0 var(--s-1);
+  border-radius:calc(var(--r-g) - var(--s-3) + 2px);color:#fff;stroke-width:1.75;
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%,rgb(255 255 255 / .14) 0 9deg,transparent 9deg 18deg),
+    radial-gradient(circle at 50% 45%,color-mix(in oklch,var(--sol) 78%,white),var(--sol) 70%);
+  filter:drop-shadow(0 3px 0 rgb(0 0 0 / .18));
+  transition:transform 200ms cubic-bezier(.3,1.5,.5,1)}
+a.jogo:hover .marca{transform:scale(1.03) rotate(-1deg)}
+a.jogo .materia{margin-top:var(--s-1)}
+a.jogo .nome{font-size:1.25rem;margin-top:var(--s-1)}
+a.jogo .desc{font-size:0.875rem}
+@media (max-width:30rem){
+  .grade{gap:var(--s-3)}
+  a.jogo .marca{padding:1.1rem}
+  a.jogo .nome{font-size:1.0625rem}
+  a.jogo .desc{font-size:0.8125rem;line-height:1.4}
+}
+@media (prefers-reduced-motion:reduce){a.jogo .marca{transition:none}a.jogo:hover .marca{transform:none}}

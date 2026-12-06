@@ -107,6 +107,23 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
   Sem isso os pontos eram só acertos × 100 e a sequência não valia nada.
 - **Partida de 12 questões** no máximo, nos dois motores (a etapa de trilha
   tem 8). O "Tudo misturado" do inglês tinha 54.
+- **O fim não comemora o que não foi aprendido**: abaixo de 40% (1 estrela
+  só por chegar ao fim) o título é "Fim da partida", o bichinho consola e o
+  próximo passo é "Tentar de novo"; sem vidas, "Acabaram as vidas". "Cada vez
+  melhor!" saiu: prometia melhora sem comparar com nada. `tomDoFim`.
+- **Um botão principal no fim**: com a caixa "ainda pedem atenção" na tela,
+  "Revisar só esses" é o principal e o próximo passo vira secundário; o
+  convite ao Desafio ganha dos dois. A patente é título colorido, não pílula
+  com cara de botão.
+- **Um título por tela**: a faixa colorida não tem mais subtítulo; a entrada
+  já diz o assunto. "Revisar meus erros" fica em Atalhos em todos os jogos,
+  com desenho próprio (não o dado do "Tudo misturado").
+- **Perfil sem aluno** é o desenho de uma pessoa, com o peso dos outros
+  botões da faixa (o "?" azul parecia ajuda); na página inicial, "+" em
+  traço. "Apagar progresso salvo" só aparece quando há o que apagar.
+- **Cartões de jogo com cara de figurinha** na página inicial: a arte é a
+  cor da matéria (sólida nos dois temas, `--<matéria>-s`) com os raios das
+  figurinhas e o desenho grande em branco; duas colunas no celular.
 - **Próximo passo** no fim: o botão principal sugere uma coisa só (tentar
   de novo, buscar as 3 estrelas, a próxima missão sem 90% ou a próxima
   trilha); escolher outra missão fica como secundário. `proximoPasso`, com

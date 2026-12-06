@@ -14,6 +14,13 @@
   --gramatica:oklch(0.55 0.11 82); --geografia:oklch(0.46 0.12 245);
   --restaurante:oklch(0.40 0.16 330);
   --microscopico:oklch(0.40 0.19 285);
+  /* As mesmas, sólidas nos dois temas: são fundo da arte do cartão, com o
+     desenho branco por cima, e não clareiam no escuro como as de cima. */
+  --ingles-s:oklch(0.55 0.20 265); --ciencias-s:oklch(0.525 0.15 195);
+  --matematica-s:oklch(0.52 0.22 298); --historia-s:oklch(0.575 0.18 40);
+  --arte-s:oklch(0.56 0.22 330); --gramatica-s:oklch(0.55 0.11 82);
+  --geografia-s:oklch(0.46 0.12 245); --restaurante-s:oklch(0.40 0.16 330);
+  --microscopico-s:oklch(0.40 0.19 285);
   --display:'Fredoka',ui-rounded,system-ui,sans-serif;
   --corpo:'Nunito',ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
   --s-2:0.5rem; --s-3:0.75rem; --s-4:1rem; --s-5:1.5rem; --s-6:2rem;
