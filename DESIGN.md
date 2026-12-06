@@ -162,8 +162,10 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
   (`_tema` em `build/inicio.py` reescreve os blocos escuros, com o mesmo
   peso de antes). A tela cheia vale só nesta página: o navegador sai dela
   ao abrir um jogo.
-- **Topo preso** no computador (≥56rem): ao rolar vira uma barra flutuante
-  translúcida, com desfoque e um contorno fino.
+- **Topo preso** no computador (≥56rem): ao rolar gruda no alto da janela,
+  com fundo translúcido e desfocado de ponta a ponta e uma linha fina
+  embaixo. Flutuar a meio centímetro do alto deixava uma fresta por onde o
+  conteúdo passava.
 - **Perfis com rosto.** O aluno aparece como o bichinho dele (o mesmo que
   escolhe no Álbum, com os acessórios das figurinhas dele), num círculo claro
   na cor do perfil, com aro na cor cheia: no seletor "Quem está jogando?",
