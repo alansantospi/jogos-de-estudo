@@ -116,9 +116,54 @@ if (!document.querySelector('.abas a[href="gerar.html"]')) falhas.push("o índic
   if (!/rosto/.test(rostoDoPerfil({id: "x", bicho: "robo"}, "t"))) falhas.push("rostoDoPerfil sem a classe rosto");
   if (!/data-bicho="bolinha"/.test(rostoDoPerfil({id: "x", bicho: "robo"}, "t"))) falhas.push("bicho trancado apareceu no rosto");
   if (!/data-bicho="bolinha"/.test(rostoDoPerfil({id: "x"}, "t"))) falhas.push("perfil sem bicho não ficou com a Bolinha");
+  /* O menu do aluno: abre pelo rosto, troca de aluno sem sair da página,
+     fecha com Esc e ao tocar fora. */
+  ir("jogos");
+  document.getElementById("chipPerfil").click();
+  const menu = document.getElementById("menuAluno");
+  if (menu.hidden) falhas.push("o rosto não abriu o menu");
+  if (document.getElementById("chipPerfil").getAttribute("aria-expanded") !== "true") falhas.push("aria-expanded não acompanha o menu");
+  const nomes = [...menu.querySelectorAll(".menu-perfil .menu-nome")].map(e => e.textContent);
+  if (nomes.join() !== "Ana,Bia,Cau") falhas.push("alunos no menu: " + nomes.join());
+  if (!/Bia/.test((menu.querySelector('.menu-perfil[aria-current="true"]') || {}).textContent || "")) falhas.push("o menu não marca o aluno atual");
+  [...menu.querySelectorAll(".menu-perfil")].find(b => /Cau/.test(b.textContent)).click();
+  if (perfilAtual().id !== c.id) falhas.push("trocar pelo menu não trocou o aluno");
+  if (!menu.hidden) falhas.push("depois de trocar, o menu continua aberto");
+  if (location.hash !== "#jogos") falhas.push("trocar pelo menu saiu da página: " + location.hash);
+  document.getElementById("chipPerfil").click();
+  document.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape"}));
+  if (!menu.hidden) falhas.push("Esc não fechou o menu");
+  document.getElementById("chipPerfil").click();
+  document.querySelector("h1").click();
+  if (!menu.hidden) falhas.push("tocar fora não fechou o menu");
+  document.getElementById("chipPerfil").click();
+  [...menu.querySelectorAll(".menu-link")].find(b => /Conta e login/.test(b.textContent)).click();
+  if (location.hash !== "#conta" || document.getElementById("v-conta").hidden) falhas.push("Conta e login não levou à conta");
+  ir("jogos");
+  if (document.querySelector('.aba[data-vista="conta"]')) falhas.push("a aba Conta continua nas abas");
+  /* Som: um ajuste só, ligado pela chave do menu e pelo botão do topo. */
+  localStorage.removeItem("jogos_som_mudo");
+  document.getElementById("chipPerfil").click();
+  menu.querySelector('[data-k="som"]').click();
+  if (localStorage.getItem("jogos_som_mudo") !== "1") falhas.push("a chave do som não desligou");
+  if (menu.hidden) falhas.push("ligar uma chave fechou o menu");
+  if (menu.querySelector('[data-k="som"]').getAttribute("aria-checked") !== "false") falhas.push("a chave do som não mostra desligado");
+  fecharMenuAluno();
+  document.getElementById("btnSom").click();
+  if (localStorage.getItem("jogos_som_mudo") !== "0") falhas.push("o botão do som não religou");
+  /* Tema: automático > claro > escuro, e o escuro vale mesmo com o sistema claro. */
+  localStorage.removeItem("tema"); delete document.documentElement.dataset.tema;
+  document.getElementById("btnTema").click(); document.getElementById("btnTema").click();
+  if (document.documentElement.dataset.tema !== "escuro" || localStorage.getItem("tema") !== "escuro") falhas.push("o tema não foi para escuro");
+  const fundo = getComputedStyle(document.body).backgroundColor;
+  document.getElementById("btnTema").click();
+  if (document.documentElement.dataset.tema) falhas.push("o tema não voltou ao automático");
+  if (getComputedStyle(document.body).backgroundColor === fundo && !matchMedia("(prefers-color-scheme:dark)").matches)
+    falhas.push("o tema escuro escolhido não mudou o fundo");
+  localStorage.removeItem("tema");
   localStorage.clear(); desenhar();
   if (document.querySelector("#chipPerfil .mascote")) falhas.push("sem aluno, o topo ainda mostra um rosto");
 }
 
 fim({ ok: falhas.length === 0, detalhes: falhas,
-      resumo: "isolamento, lixeira, restauração e rostos conferidos" });
+      resumo: "isolamento, lixeira, restauração, rostos, menu do aluno, som e tema conferidos" });
