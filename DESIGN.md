@@ -212,6 +212,11 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
   lugar, `@svg(viewBox|desenho)svg@` vira imagem embutida, e quatro
   variáveis resolvem quase tudo: `--moldura` (borda), `--quadro` (fundo do
   ícone), `--anda` (quem anda na barra) e `--marca` (o carimbo do acerto).
+- **As formas do fundo** (`motor/formas.css`): um círculo de cada lado e um
+  quadrado torto, quase transparentes e presos à janela, na página inicial,
+  na de criar e nas telas do jogo sem cenário (missões e lição), onde entra a
+  cor do jogo. Não se mexem e ficam nas bordas. Onde o texto pode passar por
+  cima, o contraste continua em 4,5:1 (medido em `teste/casos/cenario.js`).
 - **Salvo na conta, sem botão** (DADOS.md): com conta, a página inicial salva
   e lê sozinha (ao abrir, ao voltar para ela, ao entrar e uns segundos
   depois de cada mudança), e o jogo manda a partida assim que ela termina.
