@@ -666,7 +666,7 @@ button[disabled]{opacity:.4;cursor:not-allowed;transform:none;box-shadow:0 var(-
 .perfil-btn:hover{border-color:#fff}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;900&display=swap"><script>try{var t=localStorage.getItem("tema");if(t&&t!=="sistema")document.documentElement.dataset.tema=t;}catch(e){}</script></head>
-<body><!--%SPRITE%--><div class="stars"></div><div id="conquista" class="conquista"></div><nav class="migalhas" aria-label="Você está em">
+<body><!--%SPRITE%--><!--%CENA%--><div class="stars"></div><div id="conquista" class="conquista"></div><nav class="migalhas" aria-label="Você está em">
 <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-casa"/></svg>Jogos</a>
 <span class="migalha-sep" aria-hidden="true">/</span>
 <a href="#inicio">%MATERIA%</a>
@@ -913,7 +913,7 @@ function makeQuestions(cat,limite){
 }
 
 /* ---------- telas ---------- */
-function show(id){migalhas(id);if(id==="quiz"&&typeof mascote==="function")mascote("oi");document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function show(id){migalhas(id);if(id==="quiz"&&typeof mascote==="function")mascote("oi");document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(typeof cena==="function")cena(id);window.scrollTo(0,0)}
 function _goHome(){renderStats();renderModeToggle();show('start')}
 
 /* ---------- busca de missão ---------- */
@@ -1113,7 +1113,7 @@ function startTrailStep(){
   questions=makeQuestions(currentCategory,TAM_ETAPA);
   index=0;locked=false;updateHud();show('quiz');renderQuestion();
 }
-function updateHud(){document.getElementById('score').textContent=score;renderLives();document.getElementById('combo').textContent=combo;_acenderFoguinho(combo)}
+function updateHud(){document.getElementById('score').textContent=score;renderLives();document.getElementById('combo').textContent=combo;_acenderFoguinho(combo);if(typeof cenaPasso==="function")cenaPasso()}
 
 /* ---------- progresso da partida ---------- */
 function updateProgress(){

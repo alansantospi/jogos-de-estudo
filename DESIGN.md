@@ -192,6 +192,19 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
   questões enganam, e na dúvida fica o da matéria. Para um lugar novo, o
   arquivo e uma linha em `_LUGARES`. No cenário, o que vem depois de `<!--FRENTE-->` fica na
   frente do bichinho; a cor é `var(--sol)`, nunca fixa, no que é fundo.
+- **O cenário dentro do jogo** é o lugar da capa, deitado (1440 x 420,
+  `motor/cenarios/<lugar>.svg`; o miolo, de 500 a 940, é o que o celular
+  mostra). Na entrada fica no pé, com o bichinho dentro e o chapéu da capa;
+  na partida, mais apagado atrás do cartão, que é opaco; no fim, um quadro
+  no topo do resultado. Texto nunca passa por cima dele. `--p` vai de 0 a 1
+  com os acertos (80% já completam) e move o lugar: o navio chega, as malas
+  se empilham, os micróbios aparecem (`.surge`). Errar não desfaz nada. Por
+  ora só cais e micróbios, e só nos jogos criados; o resto tem o fundo liso.
+  O cartão da pergunta é um objeto do lugar: no cais, um cartão-postal
+  (borda de correio aéreo, selo, etiqueta de mala, a barra como rota do
+  barquinho); nos micróbios, uma lâmina (presilhas, placa de cultura, tubo
+  de ensaio). O acerto carimba o selo ou faz crescer a colônia. O miolo, os
+  textos e o verde e vermelho das respostas não mudam.
 - **Salvo na conta, sem botão** (DADOS.md): com conta, a página inicial salva
   e lê sozinha (ao abrir, ao voltar para ela, ao entrar e uns segundos
   depois de cada mudança), e o jogo manda a partida assim que ela termina.

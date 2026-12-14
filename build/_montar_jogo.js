@@ -282,7 +282,15 @@ const corDoJogo = jogo => jogo && Object.hasOwn(CORES_JOGO, jogo.cor) ? jogo.cor
 /* `id` é o da linha em `jogos`: dele saem a chave do progresso e a sala,
    para dois jogos gerados nunca dividirem progresso. `pecas` é o CSS e o JS
    da lição, de `build/licao.py`; sem elas, o jogo sai sem lição. */
-function montarJogo(molde, jogo, id, pecas){
+/* O lugar por trás das telas, o mesmo da capa; jogo sem lugar desenhado
+   fica com o fundo liso. `cenas` vem de build/jogar.py. */
+function mjCena(jogo, cenas){
+  const lugar = cenas && typeof cenarioDe === "function" ? cenarioDe(jogo.materia, jogo.titulo) : "";
+  if(!cenas || !Object.hasOwn(cenas, lugar)) return "";
+  return '<div id="cena" class="cena" data-lugar="' + lugar + '"><svg class="lugar" viewBox="0 0 1440 420" aria-hidden="true" focusable="false">'
+    + cenas[lugar].desenho + '</svg><div class="cena-bicho"></div><template id="cenaChapeu"><svg>' + cenas[lugar].chapeu + "</svg></template></div>";
+}
+function montarJogo(molde, jogo, id, pecas, cenas){
   const curto = String(id).replace(/[^a-z0-9]/gi, "").slice(0, 12).toLowerCase();
   const troca = {
     "%PATENTE%": "lives<=0&&!practiceMode?'Aprendiz':acc>=90?'Mestre':acc>=70?'Estudante':'Aprendiz'",
@@ -294,6 +302,7 @@ function montarJogo(molde, jogo, id, pecas){
   const licao = mjLicao(jogo, pecas, "gerado_" + curto + "_licao_v1");
   let s = molde
     .replace("<!--%HERO%-->", () => mjCapa(jogo, /mic-topo/.test(licao)))
+    .replace("<!--%CENA%-->", () => mjCena(jogo, cenas))
     .replace("<!--%LICAO%-->", () => licao)
     .replace("<!--%CARTOES%-->", () => mjCartoes(jogo))
     .replace("/*%BANK%*/", () => mjBank(jogo))
