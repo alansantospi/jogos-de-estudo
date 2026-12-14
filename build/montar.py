@@ -9,6 +9,7 @@ import io, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import conteudo as C
+import capas
 import icons
 import diversao
 
@@ -107,7 +108,7 @@ def montar(arq, p):
     s = s.replace("/*%NOMES%*/", C._bloco_nomes(jogo))
     s = s.replace("/*%TRAILS%*/", C._bloco_trilhas(jogo))
     s = diversao.embutir(s)
-    s = s.replace("<!--%CENA%-->", "")   # só os jogos criados têm lugar, por ora
+    s = s.replace("<!--%CENA%-->", capas.cena_do_jogo({"artes": "arte"}.get(p["id"], p["id"])))
     s = s.replace("<!--%SPRITE%-->", _sprite(s, jogo))
 
     for campo, marca in (("patente", "%PATENTE%"), ("cor", "%COR%"), ("titulo", "%TITULO%"),
@@ -143,6 +144,7 @@ def montar_ingles():
     usados |= {v.get("ic") for v in jogo["verbos"] if v.get("ic")}
     usados |= diversao.icones()
     s = diversao.embutir(s)
+    s = s.replace("<!--%CENA%-->", capas.cena_do_jogo("ingles"))
     s = s.replace("<!--%SPRITE%-->", icons.sprite(sorted(usados)))
 
     sobrou = re.findall(r"%[A-Z0-9]+%", s)

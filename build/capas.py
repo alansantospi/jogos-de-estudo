@@ -62,19 +62,47 @@ def _svg_no_css(css):
     return re.sub(r"@svg\(([^|]*)\|(.*?)\)svg@", troca, css, flags=re.S)
 
 
-def lugares():
-    """Os cenários de dentro do jogo: o desenho, o CSS (nele, `&` é a partida
-    naquele lugar) e o chapéu, que é o da capa: a linha depois de CHAPEU,
-    levada da caixa dela para a do bichinho do jogo."""
+def _lugar(arquivo, nome, chapeu):
+    css = re.sub(r"/\*.*?\*/", "", io.open(arquivo[:-4] + ".css", encoding="utf-8").read(), flags=re.S)
     # [data-lugar] repetido: estas regras vêm antes do CSS comum na página e têm de ganhar dele.
+    css = css.replace("&", 'body[data-cena="quiz"][data-lugar="%s"][data-lugar]' % nome)
+    return {"desenho": _limpo(_CHAPEU.sub("", io.open(arquivo, encoding="utf-8").read())), "css": _svg_no_css(css).strip(), "chapeu": chapeu}
+
+
+_CHAPEU = re.compile(r"<!--CHAPEU-->\n(.+)")
+
+
+def _chapeu(capa, x=65, y=144, k=1.1, texto=None):
+    """O chapéu é o da capa: a linha depois de CHAPEU, levada do bichinho de lá
+    (em x, y, na escala k) para o do jogo."""
+    m = _CHAPEU.search(texto or _ler(capa))
+    if not m:
+        raise SystemExit("build/capas/%s.svg: falta a marca <!--CHAPEU-->" % capa)
+    return '<g transform="translate(32 36) scale(%.4g) translate(%.4g %.4g)">%s</g>' % (
+        .5335 / k, -(x + 50 * k), -(y + 48.2 * k), m.group(1))
+
+
+CENARIOS = os.path.join(os.path.dirname(PASTA), "..", "motor", "cenarios")
+
+
+def lugares():
+    """Os cenários dos jogos criados: o desenho, o CSS (nele, `&` é a partida
+    naquele lugar) e o chapéu."""
     r = {}
-    for a in sorted(glob.glob(os.path.join(os.path.dirname(PASTA), "..", "motor", "cenarios", "*.svg"))):
+    for a in sorted(glob.glob(os.path.join(CENARIOS, "*.svg"))):
         nome = os.path.basename(a)[:-4]
-        m = re.search(r"<!--CHAPEU-->\n(.+)", _ler("cenario-" + nome))
-        if not m:
-            raise SystemExit("build/capas/cenario-%s.svg: falta a marca <!--CHAPEU-->" % nome)
-        css = re.sub(r"/\*.*?\*/", "", io.open(a[:-4] + ".css", encoding="utf-8").read(), flags=re.S)
-        css = css.replace("&", 'body[data-cena="quiz"][data-lugar="%s"][data-lugar]' % nome)
-        r[nome] = {"desenho": _limpo(io.open(a, encoding="utf-8").read()), "css": _svg_no_css(css).strip(),
-                   "chapeu": '<g transform="translate(32 36) scale(.485) translate(-120 -197)">%s</g>' % m.group(1)}
+        r[nome] = _lugar(a, nome, _chapeu("cenario-" + nome))
     return r
+
+
+def cena_do_jogo(capa):
+    """O cenário de um jogo feito à mão (`motor/cenarios/jogos/<capa>.svg` e
+    `.css`), já em HTML: o mesmo que `mjCena` faz para os criados."""
+    m = re.search(r'#capa-bicho" transform="translate\(([\d.]+) ([\d.]+)\)(?: scale\(([\d.]+)\))?"', _ler(capa))
+    onde = [float(v or 1) for v in m.groups()] if m else ()
+    nome, arquivo = "jogo-" + capa, os.path.join(CENARIOS, "jogos", capa + ".svg")
+    # Na capa do foguete o bichinho vai sem chapéu: o dele está no próprio cenário.
+    proprio = io.open(arquivo, encoding="utf-8").read()
+    l = _lugar(arquivo, nome, _chapeu(capa, texto=proprio) if _CHAPEU.search(proprio) else _chapeu(capa, *onde))
+    return ('<div id="cena" class="cena" data-lugar="%s"><style>%s</style><svg class="lugar" viewBox="0 0 1440 420" aria-hidden="true" focusable="false">'
+            '%s</svg><div class="cena-bicho"></div><template id="cenaChapeu"><svg>%s</svg></template></div>') % (nome, l["css"], l["desenho"], l["chapeu"])

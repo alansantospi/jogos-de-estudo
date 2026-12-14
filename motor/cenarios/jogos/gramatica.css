@@ -1,0 +1,14 @@
+/* ---------- oficina: as engrenagens giram e o guindaste encaixa o fim do verbo ---------- */
+.roda{transform:rotate(calc(var(--p) * 300deg));transition:transform 1.4s cubic-bezier(.3,.8,.3,1)}
+.roda.ao{transform:rotate(calc(var(--p) * -420deg))}
+.gancho{transform:translateY(calc((1 - var(--p)) * -96px));transition:transform 1.4s cubic-bezier(.3,.8,.3,1)}
+/* chapa da máquina: faixa de segurança, engrenagem e a caixa na esteira */
+&{--moldura:repeating-linear-gradient(-45deg,#ffd23f 0 14px,#3d2f63 14px 28px);
+  --quadro:@svg(0 0 100 100|<g fill="#c99a2e"><g id="d"><rect x="41" y="0" width="18" height="100" rx="5"/><rect x="41" y="0" width="18" height="100" rx="5" transform="rotate(36 50 50)"/><rect x="41" y="0" width="18" height="100" rx="5" transform="rotate(72 50 50)"/><rect x="41" y="0" width="18" height="100" rx="5" transform="rotate(108 50 50)"/><rect x="41" y="0" width="18" height="100" rx="5" transform="rotate(144 50 50)"/></g><circle cx="50" cy="50" r="41"/></g><circle cx="50" cy="50" r="32" fill="#7a580b"/>)svg@ center/contain no-repeat;
+  --anda:@svg(0 0 44 36|<rect x="5" y="4" width="34" height="28" rx="5" fill="#178a80" stroke="#1d2257" stroke-width="2"/><rect x="5" y="4" width="34" height="23" rx="5" fill="#2ec4b6" stroke="#1d2257" stroke-width="2"/><path fill="none" stroke="#0b3d46" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" d="M16 22l6-13 6 13M18.500 18h7"/>)svg@;
+  --marca:@svg(0 0 100 100|<g transform="translate(74 74) rotate(-10)"><path fill="#1f9d55" stroke="#fff" stroke-width="4" stroke-linejoin="round" d="M-24-18h48v36h-48z"/><circle cx="-18" cy="-12" r="2" fill="#fff"/><circle cx="18" cy="-12" r="2" fill="#fff"/><circle cx="-18" cy="12" r="2" fill="#fff"/><circle cx="18" cy="12" r="2" fill="#fff"/><path fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M-10 1l7 7L10-8"/></g>)svg@}
+& .track{height:14px;border:3px solid #57468a;background:radial-gradient(circle,#a99bd6 0 3px,transparent 3.500px) 0 50%/16px 100%,#3d2f63}
+& .fill{background:radial-gradient(circle,#fff 0 3px,transparent 3.500px) 0 50%/16px 100%,#c99a2e}
+& .fill::after{margin-top:-2.25rem}
+& .stage{border-radius:4px;background:#3d2f63;color:#fff;border-inline:6px solid #ffd23f}
+& .answer .letra{border-radius:9px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.25)}

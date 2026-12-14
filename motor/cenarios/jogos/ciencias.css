@@ -1,0 +1,13 @@
+/* ---------- base de lançamento: o foguete decola ---------- */
+.foguete{transform:translateY(calc(var(--p) * -62px));transition:transform 1.4s cubic-bezier(.3,.8,.3,1)}
+.chama{transform:scaleY(calc(.1 + var(--p) * .9));transform-origin:0 -22px;transition:transform 1s}
+/* painel da nave: metal com rebites, escotilha e o foguete na rota das estrelas */
+&{--moldura:radial-gradient(circle,#5c737d 0 2px,transparent 2.600px) 0 0/26px 10px repeat-x border-box,radial-gradient(circle,#5c737d 0 2px,transparent 2.600px) 0 100%/26px 10px repeat-x border-box,linear-gradient(135deg,#e6eef1,#a9bcc4 55%,#cfdbe0);
+  --quadro:radial-gradient(circle,var(--materia-solida) 0 54%,#0b3d46 55% 60%,#f2b632 61% 70%);--quadro-r:50%;
+  --anda:@svg(0 0 44 36|<g transform="rotate(90 22 18)"><path fill="#ff8a1f" d="M17 34c0 6 3 8 5 12 2-4 5-6 5-12z"/><path fill="#d8354f" stroke="#1d2257" stroke-width="1.800" stroke-linejoin="round" d="M14 22c-7 4-8 9-6 14l8-4zM30 22c7 4 8 9 6 14l-8-4z"/><path fill="#fff7e8" stroke="#1d2257" stroke-width="1.800" stroke-linejoin="round" d="M22-3c8 7 10 14 10 21 0 6-1 12-3 16H15c-2-4-3-10-3-16 0-7 2-14 10-21z"/><path fill="#f04a5e" d="M22-2c4 3 6 7 7.500 10.500h-15C16 5 18 1 22-2z"/><circle cx="22" cy="18" r="5" fill="#54b6ff" stroke="#f2b632" stroke-width="2"/></g>)svg@;
+  --marca:@svg(0 0 100 100|<g fill="#ffe27a" stroke="#fff" stroke-width="2.500" stroke-linejoin="round"><path d="M80 56l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/><path d="M18 8l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/><path d="M84 10l3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/><path d="M16 74l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>)svg@}
+& .track{height:4px;background:radial-gradient(circle,var(--texto-3) 0 1.800px,transparent 2.200px) 0 50%/14px 4px repeat-x}
+& .fill{background:linear-gradient(90deg,transparent,#ff8a1f 60%,#ffe27a)}
+& .fill::after{margin-top:-1.12rem}
+& .stage{border-radius:4px 14px 14px 4px;background:#0b3d46;color:#d9f4ff;border-left:6px solid #7df0cf}
+& .answer .letra{border-radius:50%;box-shadow:inset 0 0 0 3px rgba(255,255,255,.45)}

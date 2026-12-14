@@ -13,6 +13,7 @@
 <!-- a Bolinha e o pincel -->
 <path fill="none" stroke="#c97b35" stroke-width="8" stroke-linecap="round" d="M120 200l27-42"/><path fill="#d9dbe8" d="M140 160l10-15 9 6-10 15z"/><path fill="#f0476a" d="M149 146c0-11 8-13 14-24 5 12 3 22-4 30z"/>
 <use href="#capa-bicho" transform="translate(40 142)"/>
+<!--CHAPEU-->
 <path fill="#fff7e8" d="M62 162c14-13 42-14 56 0l4-18-63-1z"/><path fill="#f3dcbf" d="M60 154c20-8 42-8 61 0l1-10-63-1z"/><path fill="#fff7e8" d="M66 146l25-26 25 26z"/><path fill="#f3dcbf" d="M91 120l25 26H98z"/><path fill="#f0476a" d="M76 136l6-6 5 8-6 6zM99 131l5 5-5 5-5-6z"/>
 <!-- latas -->
 <g><path fill="#c9cbe0" d="M152 196h36v34h-36z"/><path fill="#9a9dbd" d="M176 196h12v34h-12z"/><ellipse cx="170" cy="196" rx="18" ry="5" fill="#f0476a"/><path fill="#f0476a" d="M154 197h12v13c0 6-8 6-8 0v-5c0-3-4-2-4-5z"/><path fill="#e9eaf5" d="M194 204h30v26h-30z"/><path fill="#b4b7d2" d="M214 204h10v26h-10z"/><ellipse cx="209" cy="204" rx="15" ry="4.500" fill="#2ec4b6"/><path fill="#2ec4b6" d="M210 205h10v10c0 5-7 5-7 0z"/></g>

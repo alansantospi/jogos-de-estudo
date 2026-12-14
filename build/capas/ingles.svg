@@ -10,8 +10,7 @@
 <!-- a Bolinha, aviadora -->
 <path fill="#d8354f" d="M128 214c22-8 34 6 52-4-4 14-14 22-28 20 4 6 4 12 0 18-12-12-20-16-28-18z"/>
 <use href="#capa-bicho" transform="translate(38 130) scale(1.18)"/>
-<path fill="#8c4a25" d="M46 186c-2-34 18-58 51-58s53 24 51 58c-8-10-14-18-18-22-20-7-46-7-66 0-4 4-10 12-18 22z"/><path fill="#6b3417" d="M126 138c15 9 23 26 22 48-8-10-14-18-18-22 2-9 0-18-4-26z"/>
-<path fill="#3b1a12" d="M50 152c30-12 64-12 94 0l2 10c-32-12-66-12-98 0z"/><g fill="#bff6ff" stroke="#f2b632" stroke-width="5"><circle cx="80" cy="151" r="14"/><circle cx="114" cy="151" r="14"/></g><path fill="#fff" d="M72 147l8-7 4 3-10 9zM106 147l8-7 4 3-10 9z"/>
-<path fill="#f0476a" d="M50 224c28 16 66 16 94 0l3 13c-30 17-70 17-100 0z"/>
+<!--CHAPEU-->
+<path fill="#8c4a25" d="M46 186c-2-34 18-58 51-58s53 24 51 58c-8-10-14-18-18-22-20-7-46-7-66 0-4 4-10 12-18 22z"/><path fill="#6b3417" d="M126 138c15 9 23 26 22 48-8-10-14-18-18-22 2-9 0-18-4-26z"/><path fill="#3b1a12" d="M50 152c30-12 64-12 94 0l2 10c-32-12-66-12-98 0z"/><g fill="#bff6ff" stroke="#f2b632" stroke-width="5"><circle cx="80" cy="151" r="14"/><circle cx="114" cy="151" r="14"/></g><path fill="#fff" d="M72 147l8-7 4 3-10 9zM106 147l8-7 4 3-10 9z"/><path fill="#f0476a" d="M50 224c28 16 66 16 94 0l3 13c-30 17-70 17-100 0z"/>
 <!-- nuvens -->
 <g fill="#fff"><circle cx="20" cy="270" r="22"/><circle cx="52" cy="262" r="27"/><circle cx="92" cy="272" r="26"/><circle cx="132" cy="266" r="23"/><circle cx="166" cy="276" r="22"/><circle cx="206" cy="270" r="26"/><circle cx="238" cy="278" r="18"/><path d="M0 272h240v28H0z"/></g><path fill="#cfd9ff" d="M0 286c40-12 70 8 120-2s80 4 120-4v20H0z"/>
