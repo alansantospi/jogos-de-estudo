@@ -19,9 +19,23 @@ function grupoDe(texto){
    (`CORES_POR_ASSUNTO`). Outro idioma fica no neutro, que o de Inglês é Londres. */
 const _CENARIO_DA_COR = {violeta: "ciencias", turquesa: "ciencias", azul: "geografia", laranja: "historia",
   roxo: "matematica", ocre: "portugues", rosa: "arte"};
+/* O lugar do tema, só pelo título: os desenhos das questões enganam (num jogo
+   de bactérias, o que mais aparece é comida). Vale dentro da matéria, para
+   "Migração das aves" em Ciências não ir parar no cais. */
+const _LUGARES = [
+  ["cais", ["historia", "geografia"], /migra|refugiad/],
+  ["microbios", ["ciencias"], /microbio|micro-?o?rganismo|microscop|bacteria|\bvirus|\bfungos?\b|protozoario|\bgermes?\b/],
+  ["floresta", ["geografia", "ciencias"], /\bbiomas?\b|\bclimas?\b|florest|vegetac|amazonia|mata atlantica/],
+  ["feira", ["matematica"], /\bmedidas?\b|\bmassa\b|capacidade|comprimento|temperatura|\bpesos?\b/],
+  ["palco", ["portugues", "arte"], /teatr|\bdrama|\bpalco|show de talentos/],
+  ["reino", ["portugues"], /\bmagi[ac]|narnia|\bfadas?\b|fabula|\blendas?\b|\breinos?\b|feiticeir|\bbruxas?\b|encantad|princesa|dragao|dragoes/],
+];
 function cenarioDe(materia, titulo){
-  const g = grupoDe(materia);
-  return g !== "outras" ? g : _CENARIO_DA_COR[corSugerida(materia, titulo)] || "outras";
+  const g = grupoDe(materia), t = mjSemAcento(titulo);
+  const base = g !== "outras" ? g : _CENARIO_DA_COR[corSugerida(materia, titulo)] || "outras";
+  const semMateria = !String(materia || "").trim();
+  const lugar = _LUGARES.find(([, grupos, re]) => (semMateria || grupos.includes(base)) && re.test(t));
+  return lugar ? lugar[0] : base;
 }
 const _DESENHO_GERAL = new Set(["livro", "pergunta", "letras", "lapis", "escrever", "lampada", "alvo", "pessoa", "pessoas",
   "estrela", "check", "xis", "mais", "jornal", "pasta", "fala", "cabeca", "numeros", "controle", "remendo", "trofeu"]);

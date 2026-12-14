@@ -239,7 +239,16 @@ if (fila.querySelector(".ver-todos")) falhas.push("o Ver todos ficou sem ter o q
   const casos = [["Ciências", "", "ciencias"], ["Língua Portuguesa", "", "portugues"], ["", "Sistema solar", "ciencias"],
                  ["Robótica", "", "outras"], ["Espanhol", "", "outras"], ["", "", "outras"]];
   casos.forEach(([m, t, c]) => { if (cenarioDe(m, t) !== c) falhas.push("cenário de " + (m || t || "nada") + ": " + cenarioDe(m, t)); });
-  Object.keys(GRUPOS).forEach(g => ["", "-frente"].forEach(f => { if (!document.getElementById("cenario-" + g + f)) falhas.push("falta o cenário " + g + f); }));
+  // O lugar do tema: só pelo título, e só dentro da matéria.
+  [["História", "Movimentos migratórios", "cais"], ["Ciências", "Como o ser humano usa os microrganismos", "microbios"],
+   ["Ciências", "Vírus, bactérias - Revisão", "microbios"], ["Geografia", "Climas e biomas do Brasil", "floresta"],
+   ["Matemática", "Medidas de massa, de capacidade e de temperatura", "feira"], ["Língua Portuguesa", "O mágico de Oz", "reino"],
+   ["Língua Portuguesa", "As Crônicas de Nárnia", "reino"], ["Língua Portuguesa", "Produção do texto dramático", "palco"],
+   ["", "Mundo dos vírus", "microbios"], ["Ciências", "Migração das aves", "ciencias"], ["Robótica", "Vírus de computador", "outras"],
+   ["Língua Portuguesa", "Gramática", "portugues"], ["Língua Portuguesa", "Pronomes", "portugues"], ["Inglês", "Unit 8", "ingles"],
+   ["História", null, "historia"]
+  ].forEach(([m, t, c]) => { if (cenarioDe(m, t) !== c) falhas.push("lugar de " + m + " / " + t + ": " + cenarioDe(m, t)); });
+  [...Object.keys(GRUPOS), ..._LUGARES.map(l => l[0])].forEach(g => ["", "-frente"].forEach(f => { if (!document.getElementById("cenario-" + g + f)) falhas.push("falta o cenário " + g + f); }));
   if (desenhosDaCapa(["livro", "foguete", "nao-existe", '"><img src=x>', "planeta", "lua", "gota"]).join() !== "foguete,planeta,lua")
     falhas.push("adesivos: " + desenhosDaCapa(["livro", "foguete", "nao-existe", "planeta", "lua", "gota"]).join());
   if (desenhosDaCapa(["livro", "foguete"]).join() !== "foguete,livro" || desenhosDaCapa(null).length) falhas.push("adesivos com poucos desenhos");

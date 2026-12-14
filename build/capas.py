@@ -2,7 +2,7 @@
 """As capas ilustradas, de `build/capas/`, em 240 x 300.
 
 - `<classe do cartão>.svg`: a capa de um jogo pronto.
-- `cenario-<matéria>.svg`: o fundo da capa dos jogos criados; a marca
+- `cenario-<matéria ou lugar do tema>.svg`: o fundo da capa dos jogos criados; a marca
   `<!--FRENTE-->` separa o que fica atrás e na frente do bichinho.
 - `_bichos.svg`: os bichinhos, usados por todas.
 
