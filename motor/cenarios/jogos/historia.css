@@ -1,0 +1,14 @@
+/* ---------- tipografia: a prensa desce e imprime ---------- */
+.prensa{transform:translateY(calc(var(--p) * 38px));transition:transform 1.2s cubic-bezier(.3,.8,.3,1)}
+/* página de jornal: fios duplos, foto de retícula e a carta na linha do tempo */
+&{--papel:color-mix(in oklab,#f6e6c4 86%,var(--carta));--moldura:linear-gradient(var(--papel),var(--papel)) content-box,linear-gradient(90deg,#3b1a12 0 2px,var(--papel) 2px 5px,#3b1a12 5px 6px,var(--papel) 6px calc(100% - 6px),#3b1a12 calc(100% - 6px) calc(100% - 5px),var(--papel) calc(100% - 5px) calc(100% - 2px),#3b1a12 calc(100% - 2px));
+  --quadro:radial-gradient(circle,rgba(0,0,0,.2) 0 1.300px,transparent 1.800px) 0 0/6px 6px,var(--materia-solida);--quadro-r:0;
+  --anda:@svg(0 0 44 36|<path fill="#54b6ff" stroke="#1d2257" stroke-width="1.800" stroke-linejoin="round" d="M12 12C7 2 2 2 1 4c1 8 5 12 11 14zM32 12C37 2 42 2 43 4c-1 8-5 12-11 14z"/><path fill="#fff7e8" stroke="#1d2257" stroke-width="2" stroke-linejoin="round" d="M8 10h28v20H8z"/><path fill="none" stroke="#1d2257" stroke-width="2" stroke-linejoin="round" d="M8 10l14 11 14-11"/><circle cx="22" cy="21" r="4" fill="#f0476a"/>)svg@;
+  --marca:@svg(0 0 100 100|<g transform="translate(52 76) rotate(-8)"><path fill="#fff7e8" stroke="#c22f52" stroke-width="4" d="M-44-15h88v30h-88z"/><path fill="none" stroke="#c22f52" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round" d="M-26-7h-9V7h9M-35 0h7M-19-7L-9 7M-9-7L-19 7M-4-7H7M1.500-7V7M12 7V-7h4c6 0 6 7 0 7h-4M16 0l5 7M26 7l5-14 5 14M28 3h6"/></g>)svg@}
+& .question-card{background:linear-gradient(var(--carta),var(--carta)) padding-box,linear-gradient(#3b1a12,#3b1a12) 0 0/100% 2px no-repeat border-box,linear-gradient(#3b1a12,#3b1a12) 0 5px/100% 1px no-repeat border-box,linear-gradient(#3b1a12,#3b1a12) 0 100%/100% 2px no-repeat border-box,linear-gradient(#3b1a12,#3b1a12) 0 calc(100% - 5px)/100% 1px no-repeat border-box,linear-gradient(90deg,#3b1a12 0 2px,var(--papel) 2px 5px,#3b1a12 5px 6px,var(--papel) 6px calc(100% - 6px),#3b1a12 calc(100% - 6px) calc(100% - 5px),var(--papel) calc(100% - 5px) calc(100% - 2px),#3b1a12 calc(100% - 2px)) border-box;border-radius:6px}
+& .illustration::before{box-shadow:0 0 0 4px var(--papel),0 0 0 6px #3b1a12}
+& .track{height:4px;border-radius:0;background:radial-gradient(circle,var(--texto-3) 0 3px,transparent 3.500px) 50% 50%/calc(100%/12) 8px,linear-gradient(var(--risco),var(--risco))}
+& .fill{border-radius:0;background:#3b1a12}
+:root[data-tema="escuro"] & .fill{background:#e0653a}
+& .stage{border-radius:0;background:#3b1a12;color:#fff7e8}
+& .answer .letra{border-radius:5px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.25)}

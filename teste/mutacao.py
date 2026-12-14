@@ -21,6 +21,8 @@ MUTACOES = [
     ("time-travel-english.html", "migracao", "migração ficando com o menor em vez do maior",
      "h: Math.max(atual.h | 0, v.hits | 0, v.h | 0)",
      "h: Math.min(atual.h | 999, v.hits | 999, v.h | 999)"),
+    ("time-travel-english.html", "cenario", "acerto que não move o cenário",
+     'if(typeof cenaPasso==="function") cenaPasso();', ""),
     ("gramatica.html", "licao", "checagem da lição aceitando qualquer opção",
      "var certo = botao.dataset.ok === '1';", "var certo = true;"),
     ("gramatica.html", "licao", "máquina da lição sem mexer no desenho",

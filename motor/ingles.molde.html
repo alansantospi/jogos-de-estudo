@@ -663,7 +663,7 @@ button[disabled]{opacity:.4;cursor:not-allowed;transform:none;box-shadow:0 var(-
 .perfil-btn:hover{border-color:#fff}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;900&display=swap"><script>try{var t=localStorage.getItem("tema");if(t&&t!=="sistema")document.documentElement.dataset.tema=t;}catch(e){}</script></head>
-<body><!--%SPRITE%-->
+<body><!--%SPRITE%--><!--%CENA%-->
 <div class="stars"></div><div id="achievementPop" class="achievement-pop"></div>
 <nav class="migalhas" aria-label="Você está em">
 <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-casa"/></svg>Jogos</a>
@@ -1097,13 +1097,13 @@ button[disabled]{opacity:.4;cursor:not-allowed;transform:none;box-shadow:0 var(-
         <span id="progressText">Questão 1</span>
         <span id="progressPercent">0%</span>
       </div>
-      <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+      <div class="track progress-track"><div id="progressFill" class="fill progress-fill"></div></div>
       <div id="trailMap" class="trail-map"></div>
     </div>
-    <div id="stageLabel" class="stage-label"></div><div id="fonte" class="fonte" style="display:none"></div>
+    <div id="stageLabel" class="stage stage-label"></div><div id="fonte" class="fonte" style="display:none"></div>
+          <div id="illustration" class="illustration"></div>
           <div id="question" class="question"></div>
           <div id="hint" class="hint"></div>
-          <div id="illustration" class="illustration"></div>
           <div id="audioBox"></div>
           <div id="ticketBox"></div>
           <div id="answers" class="answers"></div>
@@ -2568,6 +2568,7 @@ function show(id){migalhas(id);if(id==="quiz"&&typeof mascote==="function")masco
   const target=document.getElementById(id);
   if(target) target.classList.add("active");
   document.body.classList.toggle("quiz-mode", id==="quiz");
+  if(typeof cena==="function") cena(id);
   window.scrollTo(0,0);
 }
 function setMode(t){ document.getElementById("modeLabel").textContent=t; }
@@ -2577,6 +2578,7 @@ function updateHUD(){
   renderLives();
   const totalQ=questions.length;
   document.getElementById("bar").style.width=(totalQ ? (index/totalQ*100) : 0)+"%";
+  if(typeof cenaPasso==="function") cenaPasso();
 }
 function normalize(s){
   return s.trim().toLowerCase().replace(/[?.!]/g,"").replace(/\s+/g," ");

@@ -76,7 +76,7 @@ body[data-cena="quiz"][data-lugar]:has(#feedback.show.good) .illustration::after
 @media (min-width:44.01rem){
   /* O desenho ocupa o canto que ficava vazio ao lado da pergunta. */
   body[data-cena="quiz"][data-lugar] .illustration{float:right;width:8.5rem;height:8.5rem;padding:2.1rem;margin:-2.75rem var(--s-2) var(--s-4) var(--s-5)}
-  body[data-cena="quiz"][data-lugar] :is(.answers,.special,.feedback,.controls){clear:both}
+  body[data-cena="quiz"][data-lugar] :is(.answers,.special,#audioBox,#ticketBox,#inputBox,#specialBox,.feedback,.controls){clear:both}
 }
 
 @media (max-width:44rem){body[data-cena="quiz"][data-lugar] .question-card{border-width:7px;padding:var(--s-3)}

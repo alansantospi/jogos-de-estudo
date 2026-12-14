@@ -1,0 +1,14 @@
+/* ---------- campo e cidade: o caminhão leva a colheita ---------- */
+.caminhao{transform:translateX(calc((1 - var(--p)) * -780px));transition:transform 1.4s cubic-bezier(.3,.8,.3,1)}
+.cena .acesa{fill:color-mix(in oklch,#ffe27a calc(var(--p) * 100%),#7ea6d9);transition:fill 1s}
+/* metade campo, metade cidade; placa de estrada e o trator na pista */
+&{--moldura:linear-gradient(90deg,#5cb85c 0 48%,#33415e 52%);
+  --quadro:linear-gradient(#1f7a4a,#1f7a4a) center/calc(100% - 18px) calc(100% - 18px) no-repeat,#fff;--quadro-r:16px;
+  --anda:@svg(0 0 44 36|<path fill="#1d2257" d="M31 4h3v9h-3z"/><path fill="#f0476a" stroke="#1d2257" stroke-width="2" stroke-linejoin="round" d="M8 5h14l3 9h15v11H6z"/><path fill="#bff0ff" d="M11 8h9l2 6H11z"/><circle cx="13" cy="25" r="9" fill="#1d2257"/><circle cx="13" cy="25" r="4" fill="#ffd95a"/><circle cx="35" cy="28" r="6" fill="#1d2257"/><circle cx="35" cy="28" r="2.500" fill="#ffd95a"/>)svg@;
+  --marca:@svg(0 0 100 100|<g transform="translate(74 73)"><path fill="#ffd23f" stroke="#1d2257" stroke-width="4" stroke-linejoin="round" d="M0-26L26 0 0 26-26 0z"/><path fill="none" stroke="#1d2257" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M-9 1l6 6L9-7"/></g>)svg@}
+& .illustration::before{box-shadow:inset 0 0 0 4px #1f7a4a,0 0 0 1px var(--risco)}
+& .track{height:14px;border-radius:4px;background:linear-gradient(90deg,#ffd95a 60%,transparent 0) 0 50%/24px 2px repeat-x,#5a6a89}
+& .fill{border-radius:4px;background:linear-gradient(90deg,#ffd95a 60%,transparent 0) 0 50%/24px 2px repeat-x,#33415e}
+& .fill::after{margin-top:-1.85rem}
+& .stage{border-radius:6px;background:#1f7a4a;color:#fff;box-shadow:inset 0 0 0 2px #1f7a4a,inset 0 0 0 3.500px #fff}
+& .answer .letra{border-radius:10px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}

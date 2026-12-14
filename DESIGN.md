@@ -199,7 +199,9 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
   no topo do resultado. Texto nunca passa por cima dele. `--p` vai de 0 a 1
   com os acertos (80% já completam) e move o lugar: o navio chega, as malas
   se empilham, os micróbios aparecem (`.surge`). Errar não desfaz nada. São
-  14 lugares, só nos jogos criados; os feitos à mão têm o fundo liso.
+  14 lugares para os jogos criados e um próprio para cada jogo feito à mão,
+  em `motor/cenarios/jogos/<capa>.svg` e `.css` (`capas.cena_do_jogo`), nos
+  dois motores.
   O cartão da pergunta é um objeto do lugar: no cais, um cartão-postal
   (borda de correio aéreo, selo, etiqueta de mala, a barra como rota do
   barquinho); nos micróbios, uma lâmina (presilhas, placa de cultura, tubo

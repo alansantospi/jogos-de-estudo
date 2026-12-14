@@ -1,0 +1,10 @@
+/* lente: aro dourado, campo do microscópio e o paramécio na lâmina */
+&{--moldura:linear-gradient(135deg,#ffe08a,#f2b632 22%,#d9972b 52%,#f2b632 78%,#ffe08a);
+  --quadro:radial-gradient(circle at 32% 28%,rgba(255,255,255,.35) 0 9%,transparent 10%),radial-gradient(circle,#12898c 0 56%,#d9972b 57% 59%,#f2b632 60%);--quadro-r:50%;
+  --anda:@svg(0 0 44 36|<g stroke="#1d2257" stroke-linecap="round"><path stroke-width="2" d="M10 8L8 4M17 6l-1-4M25 5V1M33 7l2-4M10 28l-2 4M17 30l-1 4M25 31v4M33 29l2 4"/><path fill="#7df0cf" stroke-width="2" d="M3 18C4 10 14 6 24 6c11 0 18 5 18 12s-7 12-18 12C14 30 4 26 3 18z"/></g><circle cx="18" cy="19" r="5" fill="#7a4be0"/><g fill="#1d2257"><circle cx="29" cy="15" r="2"/><circle cx="36" cy="16" r="2"/></g><path fill="none" stroke="#1d2257" stroke-width="1.800" stroke-linecap="round" d="M29 21q4 3 7 0"/>)svg@;
+  --marca:@svg(0 0 100 100|<g stroke="#fff" stroke-width="2.500"><circle cx="77" cy="75" r="18" fill="#b8f06a"/><circle cx="80" cy="77" r="7" fill="#7a4be0" stroke="none"/><circle cx="19" cy="20" r="11" fill="#ff9dc0"/><circle cx="21" cy="21" r="4" fill="#c22f52" stroke="none"/><circle cx="86" cy="22" r="8" fill="#ffd23f"/><circle cx="87" cy="23" r="3" fill="#b87d2c" stroke="none"/><circle cx="16" cy="76" r="6" fill="#54b6ff"/></g>)svg@}
+& .track{height:16px;border-radius:5px;border:2px solid #a9d6e6;background:color-mix(in oklab,#e2f6ff 50%,var(--carta))}
+:root[data-tema="escuro"] & .track{background:#1d2f45}
+& .fill{border-radius:3px;background:linear-gradient(90deg,#17a3a0,#54e0d8)}
+& .stage{border-radius:4px;background:#e2f6ff;color:#1a0c4d;border-inline:10px solid #7df0cf}
+& .answer .letra{border-radius:56% 44% 48% 52%/50% 56% 44% 50%;box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}

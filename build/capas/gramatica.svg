@@ -12,6 +12,7 @@
 <path fill="#5c4108" d="M0 250h240v50H0z"/><path fill="#3d2a52" d="M26 250h16v50H26zM198 250h16v50h-16z"/>
 <!-- a Bolinha, de capacete -->
 <use href="#capa-bicho" transform="translate(120 166) scale(1.08)"/>
+<!--CHAPEU-->
 <path fill="#fff1dc" d="M128 190c2-28 20-42 46-42s44 14 46 42z"/><path fill="#e0c9a6" d="M196 153c15 6 23 19 24 37h-24c5-13 5-26 0-37z"/><path fill="#f0476a" d="M165 144h18l3 46h-24z"/><rect x="118" y="186" width="112" height="10" rx="5" fill="#fff1dc"/><path fill="#e0c9a6" d="M119 191h110c0 3-2 5-4 5H123c-2 0-4-2-4-5z"/>
 <!-- a chave -->
 <g transform="rotate(-38 96 262)"><path fill="#d9dbe8" d="M62 256h62v13H62z"/><path fill="#d9dbe8" d="M120 248c10-8 24-6 30 3l-15 4v14l15 4c-6 9-20 11-30 3-6-6-8-20 0-28z"/><path fill="#a6a9c4" d="M62 263h62v6H62z"/></g>

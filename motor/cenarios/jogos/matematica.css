@@ -1,0 +1,13 @@
+/* ---------- geometria: o compasso fecha a circunferência ---------- */
+.volta{stroke-dasharray:100 102;stroke-dashoffset:calc(101 * (1 - var(--p)));transition:stroke-dashoffset 1.2s}
+.gira{transform:rotate(calc((1 - var(--p)) * -24deg));transition:transform 1.2s}
+/* moldura de régua, janela quadriculada e o esquadro que anda na escala */
+&{--moldura:repeating-linear-gradient(90deg,#6b4a00 0 2px,transparent 2px 14px) 0 0/100% 5px no-repeat border-box,repeating-linear-gradient(90deg,#6b4a00 0 2px,transparent 2px 14px) 0 100%/100% 5px no-repeat border-box,repeating-linear-gradient(#6b4a00 0 2px,transparent 2px 14px) 0 0/5px 100% no-repeat border-box,repeating-linear-gradient(#6b4a00 0 2px,transparent 2px 14px) 100% 0/5px 100% no-repeat border-box,linear-gradient(#ffd23f,#ffd23f);
+  --quadro:linear-gradient(rgba(255,255,255,.22) 1px,transparent 1px) 0 0/14px 14px,linear-gradient(90deg,rgba(255,255,255,.22) 1px,transparent 1px) 0 0/14px 14px,var(--materia-solida);--quadro-r:8px;
+  --anda:@svg(0 0 44 36|<path fill="#7df0cf" stroke="#1d2257" stroke-width="2" stroke-linejoin="round" fill-rule="evenodd" d="M6 33V4l32 29zM13 26V18l9 8z"/><path stroke="#1d2257" stroke-width="1.600" d="M6 11h3M6 16h3M6 21h3M6 26h3"/>)svg@;
+  --marca:@svg(0 0 100 100|<g fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="43" stroke="#7df0cf" stroke-width="5" stroke-dasharray="11 9"/><g fill="#ffe27a"><circle cx="50" cy="7" r="5"/><circle cx="87" cy="71" r="5"/><circle cx="13" cy="71" r="5"/></g></g>)svg@}
+& .track{height:12px;border-radius:0;background:linear-gradient(90deg,var(--texto-3) 2px,transparent 2px) 0 100%/calc(100%/12) 100%,linear-gradient(90deg,var(--texto-3) 1px,transparent 1px) 0 100%/calc(100%/60) 45% repeat-x;border-bottom:2px solid var(--texto-3)}
+& .fill{border-radius:0;height:5px;top:5px}
+& .fill::after{margin-top:-1.75rem}
+& .stage{border-radius:3px;background:#ffd23f;color:#4a3300;border-bottom:3px solid #e5a520}
+& .answer .letra{border-radius:4px;box-shadow:inset -6px -6px 0 rgba(0,0,0,.14)}

@@ -17,7 +17,7 @@ function cena(tela){
    desfaz nada, porque a conta só soma acertos. */
 function cenaPasso(){
   const c = document.getElementById("cena"); if(!c) return;
-  const total = activeTrail ? trails[activeTrail].steps.length * TAM_ETAPA : questions.length;
+  const total = activeTrail ? trails[activeTrail].steps.length * (typeof TAM_ETAPA === "number" ? TAM_ETAPA : questions.length) : questions.length;
   c.style.setProperty("--p", Math.min(1, hits / Math.max(1, total * .8)).toFixed(3));
 }
 /* O bichinho e a fala saem da linha de cima (`mascoteParado`) e entram no

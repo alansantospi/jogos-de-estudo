@@ -31,6 +31,7 @@ ALVOS = {
     "conteudo": JOGOS,
     "navegacao": JOGOS,
     "fim": JOGOS,
+    "cenario": JOGOS,
     "perfis": ["index.html"],
     "conta": ["index.html"],
     "agora": ["index.html"],
