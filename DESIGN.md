@@ -174,8 +174,12 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
   de linha. Em Continuar e no destaque a mesma cena ocupa a direita e se
   desfaz na cor da matéria antes do texto, então o assunto principal fica
   entre y=60 e y=240. O que faz delas uma coleção: formas chapadas sem
-  contorno, sombra só em meia forma, fundo na cor da matéria e a **Bolinha**
-  em todas, fazendo algo do jogo (`_bolinha.svg`). Os nove jogos prontos têm a sua.
+  contorno, sombra só em meia forma, fundo na cor da matéria e o
+  **bichinho que o aluno escolheu** em todas, fazendo algo do jogo. Os seis
+  ficam em `_bichos.svg`, na mesma caixa e com os olhos no mesmo lugar, para
+  chapéu e óculos servirem em qualquer um (orelha e antena saem por trás do
+  chapéu); `pintarCapas` troca todos de uma vez. Bicho novo precisa do
+  desenho ali, com o id `capa-<bicho>`. Os nove jogos prontos têm a sua.
 - **Salvo na conta, sem botão** (DADOS.md): com conta, a página inicial salva
   e lê sozinha (ao abrir, ao voltar para ela, ao entrar e uns segundos
   depois de cada mudança), e o jogo manda a partida assim que ela termina.

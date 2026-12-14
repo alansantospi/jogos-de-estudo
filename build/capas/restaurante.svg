@@ -11,7 +11,7 @@
 <g fill="#fff1dc"><path d="M30 40h30a15 15 0 0 1-30 0zM90 40h30a15 15 0 0 1-30 0zM150 40h30a15 15 0 0 1-30 0zM210 40h30a15 15 0 0 1-30 0z"/></g>
 <path fill="#2c0a35" opacity=".18" d="M0 32h240v8H0z"/>
 <!-- a Bolinha, de chapéu -->
-<use href="#capa-bolinha" transform="translate(80 128) scale(1)"/>
+<use href="#capa-bicho" transform="translate(80 128) scale(1)"/>
 <g transform="translate(10 0)"><path fill="#fff" d="M92 145c-17-4-17-27 2-28 5-14 24-16 31-5 13-7 28 4 23 17 8 10-2 19-13 16z"/><path fill="#e9d9ee" d="M92 137h45v12c-14-5-31-5-45 0z"/></g>
 <!-- balcão -->
 <rect y="212" width="240" height="16" fill="#fff1dc"/><rect y="222" width="240" height="7" fill="#dcb9a8"/>
