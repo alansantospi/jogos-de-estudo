@@ -166,6 +166,16 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
 - **Cartões de jogo com cara de figurinha** na página inicial: a arte é a
   cor da matéria (sólida nos dois temas, `--<matéria>-s`) com os raios das
   figurinhas e o desenho grande em branco; em pé, nas fileiras.
+- **Capas ilustradas.** O cartão de jogo em pé é um pôster: a arte encosta
+  nas bordas e toma uns 3/4 da altura; embaixo, o nome e "Ciências · 8
+  missões" (a descrição fica na prévia e na página da matéria). A cena é
+  `build/capas/<classe do cartão>.svg`, em 240 x 300, e `build/inicio.py` a
+  põe no cartão; jogo sem arquivo, e todo jogo criado, continua com o desenho
+  de linha. Em Continuar e no destaque a mesma cena ocupa a direita e se
+  desfaz na cor da matéria antes do texto, então o assunto principal fica
+  entre y=60 e y=240. O que faz delas uma coleção: formas chapadas sem
+  contorno, sombra só em meia forma, fundo na cor da matéria e a **Bolinha**
+  em todas, fazendo algo do jogo (`_bolinha.svg`). Os nove jogos prontos têm a sua.
 - **Salvo na conta, sem botão** (DADOS.md): com conta, a página inicial salva
   e lê sozinha (ao abrir, ao voltar para ela, ao entrar e uns segundos
   depois de cada mudança), e o jogo manda a partida assim que ela termina.

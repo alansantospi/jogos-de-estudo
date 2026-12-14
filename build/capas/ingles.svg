@@ -1,0 +1,17 @@
+<rect width="240" height="300" fill="#16236e"/><path fill="#2138a0" d="M120 130 0 0h62zM120 130 106 0h56zM120 130 208 0h32v34zM120 130l120-40v60zM120 130l120 78v60zM120 130l70 170h-60zM120 130 70 300H10zM120 130 0 246v-62zM120 130 0 124V66z"/>
+<g fill="#fff"><circle cx="26" cy="36" r="2"/><circle cx="84" cy="20" r="1.500"/><circle cx="216" cy="52" r="2"/><circle cx="18" cy="150" r="1.600"/><circle cx="226" cy="168" r="2"/></g>
+<path fill="#ffe27a" d="M36 60l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM190 20l2.500 6.500 6.500 2.500-6.500 2.500-2.500 6.500-2.500-6.500-6.500-2.500 6.500-2.500z"/>
+<!-- o Big Ben -->
+<path fill="#c98a1b" d="M184 300V128h44v172z"/><path fill="#f2b632" d="M184 300V128h28v172z"/><path fill="#ffe0a0" d="M178 122h56v52h-56z"/><path fill="#e9b964" d="M220 122h14v52h-14z"/><path fill="#8c5a10" d="M178 174h56v7h-56zM178 117h56v7h-56z"/><path fill="#2e8f86" d="M182 117l24-54 24 54z"/><path fill="#1f6f69" d="M206 63l24 54h-18z"/><path fill="#f2b632" d="M204 50h4v16h-4z"/><circle cx="206" cy="148" r="20" fill="#16236e"/><circle cx="206" cy="148" r="16" fill="#fffaf0"/><path fill="none" stroke="#16236e" stroke-width="3" stroke-linecap="round" d="M206 138v10l7 5"/><g fill="#8c5a10"><path d="M191 192h7v30h-7zM203 192h7v30h-7zM191 234h7v30h-7zM203 234h7v30h-7z"/></g>
+<!-- o relógio-portal -->
+<circle cx="98" cy="142" r="90" fill="#0d1650" opacity=".5"/><circle cx="98" cy="137" r="88" fill="#ff8a4c"/><path fill="#d9622a" d="M160 75a88 88 0 1 1-124 124 94 94 0 0 0 124-124z"/><circle cx="98" cy="137" r="73" fill="#fffaf0"/><circle cx="98" cy="137" r="54" fill="#ffe3bd"/>
+<g fill="#16236e"><rect x="95" y="69" width="6" height="14" rx="3"/><rect x="95" y="191" width="6" height="14" rx="3"/><rect x="30" y="134" width="14" height="6" rx="3"/><rect x="152" y="134" width="14" height="6" rx="3"/></g><g fill="#ff8a4c"><circle cx="130" cy="81" r="3.500"/><circle cx="154" cy="105" r="3.500"/><circle cx="154" cy="169" r="3.500"/><circle cx="66" cy="81" r="3.500"/><circle cx="42" cy="105" r="3.500"/><circle cx="42" cy="169" r="3.500"/></g>
+<path stroke="#d8354f" stroke-width="7" stroke-linecap="round" d="M98 137l35-36"/><path stroke="#16236e" stroke-width="8" stroke-linecap="round" d="M98 137L78 92"/>
+<!-- a Bolinha, aviadora -->
+<path fill="#d8354f" d="M128 214c22-8 34 6 52-4-4 14-14 22-28 20 4 6 4 12 0 18-12-12-20-16-28-18z"/>
+<use href="#capa-bolinha" transform="translate(38 130) scale(1.18)"/>
+<path fill="#8c4a25" d="M46 186c-2-34 18-58 51-58s53 24 51 58c-8-10-14-18-18-22-20-7-46-7-66 0-4 4-10 12-18 22z"/><path fill="#6b3417" d="M126 138c15 9 23 26 22 48-8-10-14-18-18-22 2-9 0-18-4-26z"/>
+<path fill="#3b1a12" d="M50 152c30-12 64-12 94 0l2 10c-32-12-66-12-98 0z"/><g fill="#bff6ff" stroke="#f2b632" stroke-width="5"><circle cx="80" cy="151" r="14"/><circle cx="114" cy="151" r="14"/></g><path fill="#fff" d="M72 147l8-7 4 3-10 9zM106 147l8-7 4 3-10 9z"/>
+<path fill="#f0476a" d="M50 224c28 16 66 16 94 0l3 13c-30 17-70 17-100 0z"/>
+<!-- nuvens -->
+<g fill="#fff"><circle cx="20" cy="270" r="22"/><circle cx="52" cy="262" r="27"/><circle cx="92" cy="272" r="26"/><circle cx="132" cy="266" r="23"/><circle cx="166" cy="276" r="22"/><circle cx="206" cy="270" r="26"/><circle cx="238" cy="278" r="18"/><path d="M0 272h240v28H0z"/></g><path fill="#cfd9ff" d="M0 286c40-12 70 8 120-2s80 4 120-4v20H0z"/>

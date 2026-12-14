@@ -804,3 +804,56 @@ a.jogo .marca,a.agora .marca,.previa .marca{color:var(--acento)}
 .prova-acoes .primario svg{width:1.1rem;height:1.1rem}
 .prova-excluir{margin-right:auto;color:var(--alerta,oklch(0.5 0.19 25))}
 @media (max-width:40rem){.prova-datas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ================= capas =================
+   O cartão de jogo em pé, como um pôster: a arte encosta nas bordas e toma
+   uns 3/4 da altura; embaixo, o nome e "Ciências · 8 missões". A descrição
+   saía cortada com "…" e pesava mais que o desenho: fica na prévia e na
+   página da matéria. Os jogos com `build/capas/<classe>.svg` mostram a cena;
+   os outros, o desenho de linha na cor e na textura da matéria. */
+.capa{stroke:none}
+a.jogo:has(.capa) .marca,a.agora:has(.capa) .marca{display:none}
+a.jogo:not(.cartao-materia):not(.cartao-missao){display:flex;flex-direction:column;gap:0;padding:0 0 var(--s-4)}
+a.jogo:not(.cartao-materia):not(.cartao-missao) > .marca,
+a.jogo > .capa{flex:none;width:100%;height:auto;aspect-ratio:4/5;margin:0;border-radius:0;filter:none;
+  transition:transform 260ms var(--saida)}
+a.jogo:not(.cartao-materia):not(.cartao-missao) > .marca{padding:24%}
+a.jogo:not(.cartao-materia):not(.cartao-missao):hover > .marca,
+a.jogo:hover > .capa{transform:scale(1.04)}
+a.jogo:not(.cartao-materia):not(.cartao-missao) > span:not([class]),
+a.jogo:not(.cartao-materia):not(.cartao-missao) > .materia{position:relative;padding:0 var(--s-3);background:var(--carta)}
+a.jogo:not(.cartao-materia):not(.cartao-missao) > span:not([class]){order:1;padding-top:var(--s-3)}
+a.jogo:not(.cartao-materia):not(.cartao-missao) > .materia{order:2;align-self:stretch;margin:2px 0 0;border-radius:0;
+  color:var(--texto-2);font-family:var(--corpo);font-size:.875rem;font-weight:700;line-height:1.35}
+a.jogo:not(.cartao-materia):not(.cartao-missao) > .materia[data-missoes]::after{content:" · " attr(data-missoes)}
+a.jogo:not(.cartao-materia):not(.cartao-missao) .nome{margin:0;font-size:1.125rem;line-height:1.2;text-wrap:balance}
+.grade.fila a.jogo:not(.cartao-materia):not(.cartao-missao) .desc{display:none}
+.grade.fila .criando a.jogo:not(.cartao-materia):not(.cartao-missao) .desc{display:block}   /* "Criando…" */
+.grade-ver a.jogo .desc{margin-top:var(--s-1)}
+.grade:not(#filaContinuar) a.jogo:not(.cartao-materia):not(.cartao-missao) > .selo{top:var(--s-2);right:var(--s-2)}
+@media (max-width:30rem){
+  a.jogo:not(.cartao-materia):not(.cartao-missao) .nome{font-size:1.0625rem}
+  a.jogo:not(.cartao-materia):not(.cartao-missao) > .materia{font-size:.8125rem}
+}
+/* Deitado (Continuar) e no destaque, a cena ocupa a direita e se desfaz na
+   cor da matéria antes de chegar no texto. */
+#filaContinuar a.jogo > .capa{position:absolute;inset:0 0 0 auto;width:52%;height:100%;aspect-ratio:auto;
+  -webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 34%);mask-image:linear-gradient(90deg,transparent 4%,#000 34%)}
+#filaContinuar a.jogo > span:not([class]),#filaContinuar a.jogo > .materia{background:none;padding:0}
+#filaContinuar a.jogo > .materia{align-self:flex-start;color:#fff;font-family:var(--display);font-size:.75rem}
+#filaContinuar a.jogo > .materia::after{content:none!important}
+#filaContinuar a.jogo:has(.capa) > span:not([class]){max-width:54%;z-index:1}
+a.agora > .capa{grid-area:arte;width:4rem;height:5rem;border-radius:var(--r)}
+@media (min-width:48rem){
+  a.agora:has(.capa){overflow:hidden}
+  a.agora > .capa{grid-area:auto;position:absolute;inset:0 0 0 auto;width:min(46%,25rem);height:100%;border-radius:0;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 42%);mask-image:linear-gradient(90deg,transparent,#000 42%)}
+  .matematica a.agora > .capa{bottom:auto;height:145%}      /* mostra de cima: o chapéu e o topo do compasso */
+  .gramatica a.agora > .capa,.historia a.agora > .capa{top:auto;height:130%}      /* de baixo: a Bolinha inteira */
+  .historia a.agora > .capa{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 14%)}
+  a.agora:has(.capa) > span:not(.agora-bicho){position:relative;z-index:1}
+  a.agora:has(.capa) .agora-bicho{display:none}       /* a Bolinha já está na cena */
+  a.agora:has(.capa) .agora-txt{max-width:56%}
+}
+.previa .capa{width:100%;height:auto;aspect-ratio:16/11;border-radius:calc(var(--r-g) - var(--s-3) + 2px)}
+@media (prefers-reduced-motion:reduce){a.jogo > .capa,a.jogo > .marca{transition:none!important}a.jogo:hover > .capa,a.jogo:hover > .marca{transform:none!important}}
