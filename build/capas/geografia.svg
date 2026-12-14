@@ -13,7 +13,7 @@
 <path fill="#33415f" d="M0 246c70-22 160-22 240-6v60H0z"/><path fill="none" stroke="#ffe27a" stroke-width="5" stroke-dasharray="20 15" d="M0 280c80-16 160-16 240-4"/>
 <!-- o trator -->
 <path fill="#5a6784" d="M170 152h8v42h-8z"/><path fill="#33415f" d="M167 148h14v7h-14z"/><g fill="#fff" opacity=".8"><circle cx="180" cy="136" r="7"/><circle cx="192" cy="124" r="9"/></g>
-<use href="#capa-bolinha" transform="translate(52 122) scale(.94)"/>
+<use href="#capa-bicho" transform="translate(52 122) scale(.94)"/>
 <path fill="#f2c14e" d="M58 141c4-18 18-28 40-28s37 10 41 28z"/><path fill="#d99a2b" d="M42 144c28-12 86-12 114 0 4 4 1 8-5 7-30-8-74-8-104 0-6 1-9-3-5-7z"/><path fill="#d8354f" d="M59 136c22-7 56-7 79 0l-1-6c-22-7-55-7-77 0z"/>
 <path fill="#f0476a" d="M48 190h148c8 0 12 5 12 12v32H48z"/><path fill="#c92b4b" d="M48 218h160v16H48z"/><path fill="#ffe27a" d="M196 200h12v12h-12z"/><path fill="#c92b4b" d="M136 198h36v5h-36zM136 207h36v5h-36z"/>
 <circle cx="80" cy="234" r="40" fill="#1f2942"/><circle cx="80" cy="234" r="22" fill="#ffd95a"/><circle cx="80" cy="234" r="9" fill="#c98a1b"/><circle cx="186" cy="246" r="26" fill="#1f2942"/><circle cx="186" cy="246" r="13" fill="#ffd95a"/><circle cx="186" cy="246" r="5" fill="#c98a1b"/>

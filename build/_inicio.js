@@ -301,7 +301,15 @@ function pintarTrocaBicho(){
 function abrirTrocaBicho(){ fecharMenuAluno(); pintarTrocaBicho(); document.getElementById("dlgBicho").showModal(); }
 function escolherNaTroca(id){ guardarBicho(id); desenhar(); pintarTrocaBicho(); }
 
+/* Quem aparece nas capas é o bichinho do aluno. Todas as cenas apontam para a
+   mesma peça do sprite (`build/capas/_bichos.svg`): trocar aqui troca em todas. */
+function pintarCapas(){
+  const u = document.getElementById("capaBicho");
+  if(u) u.setAttribute("href", "#capa-" + bichoEscolhido(figurinhasDe(historico()).length));
+}
+
 function pintarJogos(){
+  pintarCapas();
   /* Selo por matéria: quantas missões já foram concluídas. */
   /* A barra na base do cartão, de ponta a ponta, como num streaming: só
      para o que já começou. O texto fica para quem ouve a tela. */

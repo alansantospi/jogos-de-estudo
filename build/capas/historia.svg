@@ -23,7 +23,7 @@
 <rect x="42" y="205" width="156" height="17" rx="4" fill="#9c4a28"/><rect x="42" y="215" width="156" height="7" rx="3" fill="#5c2413"/>
 </g>
 <!-- a Bolinha, de boina -->
-<use href="#capa-bolinha" transform="translate(12 178) scale(.96)"/>
+<use href="#capa-bicho" transform="translate(12 178) scale(.96)"/>
 <path fill="#1f7a6d" d="M27 194c2-20 24-28 46-21 18 5 26 16 21 25-18-8-44-10-67-4z"/><path fill="#15594f" d="M27 194c22-8 48-5 67 4-2 4-6 5-10 4-17-7-36-8-52-3-4 1-6-2-5-5z"/><circle cx="62" cy="169" r="4.500" fill="#15594f"/>
 <!-- os tipos -->
 <g font-family="Fredoka,sans-serif" font-weight="700" font-size="24" fill="#5c2413"><g transform="rotate(-9 152 268)"><rect x="132" y="248" width="38" height="38" rx="5" fill="#b9831f"/><rect x="132" y="244" width="38" height="36" rx="5" fill="#f7c74f"/><text x="143" y="271">R</text></g><g transform="rotate(8 196 270)"><rect x="178" y="250" width="38" height="38" rx="5" fill="#b9831f"/><rect x="178" y="246" width="38" height="36" rx="5" fill="#ffe08a"/><text x="189" y="273">G</text></g></g>

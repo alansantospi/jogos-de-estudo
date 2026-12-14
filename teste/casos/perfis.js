@@ -112,6 +112,11 @@ if (!document.querySelector('.abas a[href="gerar.html"]')) falhas.push("o índic
   if (rostos.join() !== [a.bicho, b.bicho, c.bicho].join()) falhas.push("rostos no seletor: " + rostos.join());
   trocarPerfil(b.id);
   const chip = document.querySelector("#chipPerfil .mascote");
+  /* As capas mostram o bicho do aluno da vez, e todo bicho tem desenho. */
+  const naCapa = () => document.getElementById("capaBicho").getAttribute("href");
+  if (naCapa() !== "#capa-" + b.bicho) falhas.push("as capas não mostram o bicho do aluno: " + naCapa());
+  const semCapa = BICHOS.filter(x => !document.getElementById("capa-" + x.id)).map(x => x.id);
+  if (semCapa.length) falhas.push("bicho sem desenho nas capas: " + semCapa.join());
   if (!chip || chip.dataset.bicho !== b.bicho) falhas.push("o botão do topo não mostra o rosto do aluno");
   if (!/rosto/.test(rostoDoPerfil({id: "x", bicho: "robo"}, "t"))) falhas.push("rostoDoPerfil sem a classe rosto");
   if (!/data-bicho="bolinha"/.test(rostoDoPerfil({id: "x", bicho: "robo"}, "t"))) falhas.push("bicho trancado apareceu no rosto");

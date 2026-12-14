@@ -22,6 +22,6 @@
 <path fill="#f04a5e" d="M0-86c14 12 23 25 29 39C12-40-12-40-29-47-23-61-14-74 0-86z"/><path fill="#d8354f" d="M0-86c14 12 23 25 29 39-5 2-10 3-15 4C13-60 8-74 0-86z"/>
 <rect x="-25" y="51" width="50" height="11" rx="4" fill="#0b3d46"/>
 <circle cy="-3" r="29" fill="#f2b632"/><circle cy="-3" r="23.500" fill="#0b3d46"/>
-<g transform="rotate(-28 0 -3)"><use href="#capa-bolinha" transform="translate(-23.500 -26) scale(.47)"/></g>
+<clipPath id="capa-janela"><circle cy="-3" r="23.500"/></clipPath><g clip-path="url(#capa-janela)"><g transform="rotate(-28 0 -3)"><use href="#capa-bicho" transform="translate(-23.500 -26) scale(.47)"/></g></g>
 <path fill="#fff" opacity=".3" d="M-19-12c4-9 11-13 18-13l-13 20z"/>
 </g>

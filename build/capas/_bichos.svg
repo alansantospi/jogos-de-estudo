@@ -1,0 +1,68 @@
+<!-- Os bichinhos das capas. Todos na caixa de 100 x 100, com os olhos em
+     (35,48) e (65,48), para chapéu e óculos servirem em qualquer um. O que
+     sai da cabeça (orelha, antena) sobe além da caixa e aparece por trás do
+     chapéu. As cenas usam #capa-bicho; a página troca para o escolhido. -->
+<g id="capa-cara">
+<circle fill="#1d2257" cx="35" cy="48" r="7"/><circle fill="#1d2257" cx="65" cy="48" r="7"/>
+<circle fill="#fff" cx="37.500" cy="45" r="2.600"/><circle fill="#fff" cx="67.500" cy="45" r="2.600"/>
+</g>
+<g id="capa-boca"><path fill="#1d2257" d="M39 59h22c0 9-4 14-11 14s-11-5-11-14z"/><path fill="#ff7c9c" d="M43 69c3-4 11-4 14 0-2 3-4 4-7 4s-5-1-7-4z"/></g>
+<g id="capa-bolinha">
+<path fill="#3d4fc4" d="M27 82c-8 1-12 5-11 9 1 5 22 4 23-2zM73 82c8 1 12 5 11 9-1 5-22 4-23-2z"/>
+<path fill="#6c84ff" d="M50 10c25 0 41 18 41 40S75 89 50 89 9 72 9 50s16-40 41-40z"/>
+<path fill="#4f65e6" d="M85 31c4 6 6 12 6 19 0 22-16 39-41 39-18 0-31-9-37-22 8 8 19 12 31 12 25 0 43-19 41-48z"/>
+<ellipse fill="#b9c6ff" cx="32" cy="25" rx="11" ry="6" transform="rotate(-28 32 25)"/>
+<ellipse fill="#ff8fb8" cx="23" cy="61" rx="7" ry="4.500"/><ellipse fill="#ff8fb8" cx="77" cy="61" rx="7" ry="4.500"/>
+<use href="#capa-cara"/><use href="#capa-boca"/>
+</g>
+<g id="capa-gato">
+<path fill="none" stroke="#d9711f" stroke-width="10" stroke-linecap="round" d="M84 78c18 2 22-14 14-26"/><path fill="none" stroke="#fff1dc" stroke-width="10" stroke-linecap="round" d="M100 56l-2-4"/>
+<path fill="#ffa14a" d="M8 45L2-2l36 16zM92 45L98-2 62 14z"/><path fill="#ff8fb8" d="M13 28L9 8l17 8zM87 28L91 8 74 16z"/>
+<path fill="#c75f14" d="M27 82c-8 1-12 5-11 9 1 5 22 4 23-2zM73 82c8 1 12 5 11 9-1 5-22 4-23-2z"/>
+<path fill="#ffa14a" d="M50 10c25 0 41 18 41 40S75 89 50 89 9 72 9 50s16-40 41-40z"/>
+<path fill="#e87f2a" d="M85 31c4 6 6 12 6 19 0 22-16 39-41 39-18 0-31-9-37-22 8 8 19 12 31 12 25 0 43-19 41-48z"/>
+<path fill="#d9711f" d="M46 10h8l-2 15c-1 3-3 3-4 0zM34 13l7-2 1 10c0 3-3 3-4 1zM66 13l-7-2-1 10c0 3 3 3 4 1z"/>
+<ellipse fill="#fff1dc" cx="50" cy="65" rx="21" ry="14"/>
+<path fill="none" stroke="#8a3d08" stroke-width="2.500" stroke-linecap="round" d="M2 56l17 3M3 69l16-3M98 56l-17 3M97 69l-16-3"/>
+<use href="#capa-cara"/><path fill="#d8457a" d="M45 55h10l-5 6z"/><use href="#capa-boca" transform="translate(7.500 13.500) scale(.85)"/>
+</g>
+<g id="capa-coelho">
+<path fill="#ffb3d1" d="M30 24C12 8 6-28 20-36c15-5 25 26 24 54zM70 24C88 8 94-28 80-36 65-41 55-10 56 18z"/><path fill="#f0679b" d="M30 14C20-2 16-22 22-27c8-2 14 18 15 38zM70 14C80-2 84-22 78-27c-8-2-14 18-15 38z"/>
+<circle fill="#fff" cx="93" cy="72" r="10"/>
+<path fill="#e57ba6" d="M27 80c-12 0-18 6-16 11 2 6 29 5 30-2zM73 80c12 0 18 6 16 11-2 6-29 5-30-2z"/>
+<path fill="#ffb3d1" d="M50 10c25 0 41 18 41 40S75 89 50 89 9 72 9 50s16-40 41-40z"/>
+<path fill="#f593bb" d="M85 31c4 6 6 12 6 19 0 22-16 39-41 39-18 0-31-9-37-22 8 8 19 12 31 12 25 0 43-19 41-48z"/>
+<ellipse fill="#ffe3ee" cx="32" cy="25" rx="11" ry="6" transform="rotate(-28 32 25)"/>
+<ellipse fill="#f0679b" cx="23" cy="61" rx="7" ry="4.500"/><ellipse fill="#f0679b" cx="77" cy="61" rx="7" ry="4.500"/>
+<use href="#capa-cara"/><path fill="#d8457a" d="M45 53h10l-5 5z"/><use href="#capa-boca"/><path fill="#fff" d="M44 59h12v7h-5v-6h-2v6h-5z"/>
+</g>
+<g id="capa-dino">
+<path fill="#36a869" d="M80 70c14 8 26 2 30-16 6 24-10 38-34 34z"/>
+<path fill="#ffc83d" d="M12 40L0 22l21 2L17 1l20 12L50-9l13 22L83 1l-4 23 21-2-12 18z"/><path fill="#f09a1f" d="M50-9l13 22L83 1l-4 23 21-2-12 18H70z"/>
+<path fill="#23834d" d="M27 82c-8 1-12 5-11 9 1 5 22 4 23-2zM73 82c8 1 12 5 11 9-1 5-22 4-23-2z"/>
+<path fill="#5bd68c" d="M50 10c25 0 41 18 41 40S75 89 50 89 9 72 9 50s16-40 41-40z"/>
+<path fill="#38b56d" d="M85 31c4 6 6 12 6 19 0 22-16 39-41 39-18 0-31-9-37-22 8 8 19 12 31 12 25 0 43-19 41-48z"/>
+<ellipse fill="#c2f7d5" cx="32" cy="25" rx="11" ry="6" transform="rotate(-28 32 25)"/>
+<g fill="#2a9a59"><circle cx="66" cy="22" r="4"/><circle cx="76" cy="31" r="3"/><circle cx="56" cy="19" r="2.500"/></g>
+<ellipse fill="#ff9f8a" cx="23" cy="61" rx="7" ry="4.500"/><ellipse fill="#ff9f8a" cx="77" cy="61" rx="7" ry="4.500"/>
+<use href="#capa-cara"/><use href="#capa-boca"/><path fill="#fff" d="M41 59h6l-3 5zM53 59h6l-3 5z"/>
+</g>
+<g id="capa-coruja">
+<path fill="#8a5426" d="M10 42L0-2l36 15zM90 42L100-2 64 13z"/><path fill="#c98a4f" d="M11 24L6 6l17 7zM89 24L94 6 77 13z"/>
+<path fill="#ffb02e" d="M26 84l-8 10h8l3 3 3-3h8l-6-10zM74 84l8 10h-8l-3 3-3-3h-8l6-10z"/>
+<path fill="#b87a42" d="M50 10c25 0 41 18 41 40S75 89 50 89 9 72 9 50s16-40 41-40z"/>
+<path fill="#935a2a" d="M85 31c4 6 6 12 6 19 0 22-16 39-41 39-18 0-31-9-37-22 8 8 19 12 31 12 25 0 43-19 41-48z"/>
+<path fill="#7a4720" d="M9 48c-6 12-2 28 10 34 2-12-2-24-10-34zM91 48c6 12 2 28-10 34-2-12 2-24 10-34z"/>
+<path fill="#f3d9b1" d="M28 72c6-6 38-6 44 0-4 11-12 16-22 16s-18-5-22-16z"/><path fill="none" stroke="#b87a42" stroke-width="2.500" stroke-linecap="round" d="M36 76q3 4 6 0M47 76q3 4 6 0M58 76q3 4 6 0M42 82q3 4 6 0M53 82q3 4 6 0"/>
+<circle fill="#fff1dc" cx="34" cy="48" r="18"/><circle fill="#fff1dc" cx="66" cy="48" r="18"/><use href="#capa-cara"/>
+<path fill="#ffb02e" d="M42 56c4-5 12-5 16 0l-8 13z"/><path fill="#e08a12" d="M44 59h12l-6 10z"/>
+</g>
+<g id="capa-robo">
+<path stroke="#6b83a8" stroke-width="5" d="M50 12V-16"/><circle fill="#ff5c77" cx="50" cy="-20" r="8"/><circle fill="#ffc2cc" cx="47.500" cy="-22.500" r="2.500"/>
+<rect fill="#6b83a8" x="0" y="38" width="14" height="26" rx="5"/><rect fill="#6b83a8" x="86" y="38" width="14" height="26" rx="5"/>
+<rect fill="#4d648a" x="18" y="82" width="24" height="12" rx="5"/><rect fill="#4d648a" x="58" y="82" width="24" height="12" rx="5"/>
+<rect fill="#b9cdea" x="9" y="10" width="82" height="79" rx="20"/><path fill="#8fa9cf" d="M84 16c5 4 7 9 7 15v38c0 11-9 20-20 20H29c-8 0-14-4-18-11 4 2 8 3 13 3h40c13 0 20-8 20-20z"/>
+<rect fill="#1b2450" x="18" y="28" width="64" height="51" rx="13"/><g fill="#6b83a8"><circle cx="20" cy="21" r="2.500"/><circle cx="80" cy="21" r="2.500"/></g>
+<g fill="#6ff3ff"><rect x="29" y="39" width="12" height="17" rx="6"/><rect x="59" y="39" width="12" height="17" rx="6"/><path d="M39 62h22c0 8-4 12-11 12s-11-4-11-12z"/></g>
+</g>
+<g id="capa-bicho"><use id="capaBicho" href="#capa-bolinha"/></g>
