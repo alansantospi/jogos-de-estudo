@@ -181,13 +181,16 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
   desenho ali, com o id `capa-<bicho>`. Os nove jogos prontos têm a sua.
 - **A capa dos jogos criados** é montada na hora (`build/_capa.js`), na
   página inicial e na tela de criar: o cenário da matéria
-  (`build/capas/cenario-<matéria>.svg`, oito com o neutro) na cor do jogo, o
+  (`build/capas/cenario-<matéria>.svg`, oito com o neutro) ou o lugar do tema
+  (cais, micróbios, floresta, feira, reino e palco) na cor do jogo, o
   bichinho do aluno com um acessório da matéria, e em adesivos os três
   desenhos que mais aparecem nas questões. Os que servem para qualquer
   assunto (livro, lápis) só entram se faltar. Na criação, o cenário aparece
   enquanto se escreve a matéria e os adesivos são colados quando o jogo fica
   pronto. Os desenhos vêm do campo calculado `desenhos` do banco, para não
-  baixar as questões. No cenário, o que vem depois de `<!--FRENTE-->` fica na
+  baixar as questões. O lugar sai só do título, dentro da matéria (`_LUGARES`): os desenhos das
+  questões enganam, e na dúvida fica o da matéria. Para um lugar novo, o
+  arquivo e uma linha em `_LUGARES`. No cenário, o que vem depois de `<!--FRENTE-->` fica na
   frente do bichinho; a cor é `var(--sol)`, nunca fixa, no que é fundo.
 - **Salvo na conta, sem botão** (DADOS.md): com conta, a página inicial salva
   e lê sozinha (ao abrir, ao voltar para ela, ao entrar e uns segundos
