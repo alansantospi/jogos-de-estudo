@@ -414,17 +414,6 @@ const GRUPOS = {
   matematica: {nome: "Matemática", cls: "matematica", ic: "regua"},
   portugues: {nome: "Português", cls: "gramatica", ic: "letras"},
   outras: {nome: "Outras", cls: "outras", ic: "livro"}};
-function grupoDe(texto){
-  const t = String(texto || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-  if(/^(lingua portuguesa|portugues|gramatica|redacao|literatura|ortografia)/.test(t)) return "portugues";
-  if(/^(ingles|english)/.test(t)) return "ingles";
-  if(/^cienc/.test(t)) return "ciencias";
-  if(/^matem/.test(t)) return "matematica";
-  if(/^hist/.test(t)) return "historia";
-  if(/^geog/.test(t)) return "geografia";
-  if(/^arte/.test(t)) return "arte";
-  return "outras";
-}
 /* Todos os cartões de jogo das fileiras (prontos e criados), sem repetir. */
 function _todosOsCartoes(){
   return ["filaContinuar", "gradeMeus", "filaComecar"].flatMap(id => [...document.getElementById(id).children])
@@ -767,7 +756,8 @@ function pintarAgora(){
       + feitas + " de " + lista.length + " missões</span>";
   }
   const ic = cartao ? cartao.querySelector(".marca use").getAttribute("href") : "#i-livro";
-  const capa = cartao && cartao.querySelector(".capa") ? cartao.querySelector(".capa").outerHTML : "";
+  const capa = cartao && cartao.querySelector(".capa") ? cartao.querySelector(".capa").outerHTML
+    : s.gerado ? capaCriada(s.gerado) : "";
   const cor = s.gerado && typeof CORES_JOGO !== "undefined" && typeof corDoJogo === "function"
     ? ' style="--cor-jogo:' + CORES_JOGO[corDoJogo(s.gerado)].valor + '"' : "";
   c.innerHTML = '<ul class="agora-lista"><li class="' + li + (s.criando ? " criando" : "") + '"' + cor + '>'
@@ -1129,14 +1119,14 @@ function pintarMeusJogos(){
   }
   document.getElementById("gradeMeus").innerHTML = (c
     ? '<li class="gerado criando" style="--cor-jogo:' + CORES_JOGO[corDoJogo(c)].valor + '">'
-      + '<a class="jogo" href="gerar.html#criando">'
+      + '<a class="jogo" href="gerar.html#criando">' + capaCriada(c)
       + '<svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-livro"/></svg>'
       + '<span class="materia">' + esc(c.materia || "Jogo novo") + '</span>'
       + '<span><span class="nome">' + esc(c.titulo || "Seu jogo") + '</span>'
       + '<span class="desc">Criando…</span></span></a></li>' : "") + l.map(j =>
     // A cor sai da tabela pela chave: o que vem do banco nunca entra no CSS.
     '<li class="gerado ' + padraoDe(j.id) + '" style="--cor-jogo:' + CORES_JOGO[corDoJogo(j)].valor + '">'
-    + '<a class="jogo" href="jogar.html?id=' + encodeURIComponent(j.id) + '">'
+    + '<a class="jogo" href="jogar.html?id=' + encodeURIComponent(j.id) + '">' + capaCriada(j)
     + '<svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-livro"/></svg>'
     + (selo => selo ? '<span class="selo ' + selo.cls + '">' + esc(selo.txt) + "</span>" : "")(
         seloDoJogo(_idHist(j.id), provas, 0, 0, !jogados.has(_idHist(j.id))))
@@ -1160,7 +1150,7 @@ async function buscarMeusJogos(){
     contaSemSessao = !s.session;
     pintarMeusJogos();
     if(!s.session) return;
-    const {data, error} = await sb.from("jogos").select("id,titulo,materia,criado,cor:conteudo->>cor,missoes:conteudo->missoes")
+    const {data, error} = await sb.from("jogos").select("id,titulo,materia,criado,desenhos,cor:conteudo->>cor,missoes:conteudo->missoes")
       .order("criado", {ascending: false});
     if(error) return;
     gravar(CRIADOS, data);

@@ -1,0 +1,12 @@
+<!-- Sítio arqueológico. A cor é a do jogo (--sol). -->
+<rect width="240" height="300" style="fill:var(--sol)"/>
+<path style="fill:color-mix(in oklch,var(--sol) 86%,white)" d="M0 0h240v60C190 92 150 60 98 84S30 112 0 104z"/>
+<circle cx="120" cy="150" r="92" style="fill:color-mix(in oklch,var(--sol) 70%,#ffe9b8)"/><circle cx="120" cy="150" r="66" style="fill:color-mix(in oklch,var(--sol) 45%,#ffe9b8)"/>
+<path style="fill:color-mix(in oklch,var(--sol) 72%,#6b3a1a)" d="M-34 236L44 146l78 90zM122 236l66-74 66 74z"/><path style="fill:color-mix(in oklch,var(--sol) 56%,#3b1a12)" d="M44 146l78 90H62zM188 162l66 74h-52z"/>
+<g><path fill="#fff1dc" d="M8 150h34v96H8z"/><path fill="#dcc3a6" d="M30 150h12v96H30zM14 156h4v90h-4zM23 156h4v90h-4z"/><rect x="2" y="138" width="46" height="13" rx="3" fill="#fff7e8"/><rect x="2" y="146" width="46" height="5" fill="#dcc3a6"/></g>
+<g><path fill="#fff1dc" d="M198 188l10-8 8 6 8-9 8 7v62h-34z"/><path fill="#dcc3a6" d="M220 181l4-4 8 7v62h-12zM204 192h4v54h-4zM212 192h4v54h-4z"/></g>
+<!--FRENTE-->
+<path fill="#f0bf62" d="M0 246c44-14 88 4 130-2s76-10 110 0v56H0z"/><path fill="#d99a3a" d="M0 268c50-14 96 6 140-2s66-8 100 0v34H0z"/>
+<g><path fill="#b98a4e" d="M70 168c4-28 22-44 50-44s46 16 50 44z"/><path fill="#9a6c34" d="M146 130c14 8 22 21 24 38h-24c4-13 4-26 0-38z"/><path fill="#5c2f14" d="M71 160c30-8 68-8 98 0l1 10c-30-8-70-8-100 0z"/><path fill="#d4a561" d="M50 173c36-16 104-16 140 0 6 4 2 10-5 9-38-9-92-9-130 0-7 1-11-5-5-9z"/></g>
+<g><path fill="#e0653a" d="M20 218c-8 10-10 22-4 32 4 7 32 7 36 0 6-10 4-22-4-32z"/><path fill="#b84822" d="M40 216l8 2c8 10 10 22 4 32-2 4-10 5-18 5 12-12 13-26 6-39z"/><path fill="#1d2257" d="M14 230h40l1 7H13z"/><path stroke="#fff1dc" stroke-width="2.500" fill="none" d="M15 233.500l5-2 5 4 5-4 5 4 5-4 5 4 5-4 4 2"/><rect x="17" y="210" width="34" height="9" rx="4" fill="#e0653a"/></g>
+<g transform="rotate(24 196 236)"><rect x="192" y="188" width="8" height="46" rx="3" fill="#a8652a"/><rect x="184" y="182" width="24" height="9" rx="4.500" fill="#5c2f14"/><path fill="#d9dbe8" d="M180 232h32v18c0 12-8 20-16 26-8-6-16-14-16-26z"/><path fill="#a6a9c4" d="M196 232h16v18c0 12-8 20-16 26z"/></g>

@@ -116,8 +116,7 @@ function acompanhar(parar){
   return olhando;
 }
 
-/* O bichinho do aluno de agora acompanha a criação: espia da capa
-   enquanto cria e pula quando fica pronto. */
+/* O bichinho do aluno de agora, que aparece na capa. */
 function bichoDoAluno(){
   try{
     const l = JSON.parse(localStorage.getItem("jogos_perfis_v1")) || [];
@@ -149,8 +148,9 @@ function pintarCriando(){
   $("criando").style.setProperty("--tom", CORES_JOGO[k].valor);
   $("prontaMateria").textContent = p.materia || "";
   $("prontaNome").textContent = p.titulo || "Seu jogo";
-  const bicho = $("bichoCriando");
-  if(bicho && typeof bichoSvg === "function" && !bicho.firstChild) bicho.innerHTML = bichoSvg("mascoteCriando", bichoDoAluno(), 0, "feliz");
+  // Os adesivos saem das questões: só entram, colados um a um, com o jogo pronto.
+  pintarCena($("cenaPronta"), {materia: p.materia, titulo: p.titulo,
+                               desenhos: e && filaTerminou() ? contarDesenhos(e.questoes.filter(q => q.estado === "aprovada")) : []});
   const caixa = $("andamento");
   const missoes = e ? Object.entries(e.partes || {}) : [], licoes = e ? Object.entries(e.licao || {}) : [];
   if(!e || !filaTerminou()){
@@ -177,8 +177,6 @@ function pintarCriando(){
     _comemorado = chave;
     const capa = $("capaPronta");
     capa.classList.remove("festa"); void capa.offsetWidth; capa.classList.add("festa");
-    const m = document.getElementById("mascoteCriando");
-    if(m){ m.classList.remove("pula"); void m.getBoundingClientRect(); m.classList.add("pula"); }
   }
   const naoVieram = [...missoes.filter(([, x]) => x.estado === "falhou").map(([id]) => ["missao", id]),
                      ...licoes.filter(([, x]) => x.estado === "falhou").map(([id]) => ["licao", id])];
@@ -236,7 +234,7 @@ function linhaDaProva(id){
                           el("b", {}, d.rotulo), el("small", {}, d.dia))),
       el("button", {type: "button", class: "ficha-dia", role: "radio", "aria-checked": String(!!deOutro),
                     onclick: () => { outro.hidden = false; campo.focus(); try{ campo.showPicker && campo.showPicker(); }catch(e){} }}, el("b", {}, "No calendário"), el("small", {}, deOutro ? diaPorExtenso(atual) : "outro dia")),
-      atual ? el("button", {type: "button", class: "ficha-dia sem", onclick: () => { campo.value = ""; outro.hidden = true; marcar(null); }}, "Sem prova") : null);
+      ...(atual ? [el("button", {type: "button", class: "ficha-dia sem", onclick: () => { campo.value = ""; outro.hidden = true; marcar(null); }}, "Sem prova")] : []));
   };
   campo.addEventListener("change", () => marcar(campo.value));
   pintarFichas();

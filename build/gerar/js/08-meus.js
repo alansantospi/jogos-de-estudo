@@ -3,7 +3,7 @@
 /* Portas para a conta, trocadas pelo teste. */
 async function listarJogosConta(){
   const sb = await cliente();
-  const {data, error} = await sb.from("jogos").select("id,titulo,materia,questoes,link,criado,atualizado,cor:conteudo->>cor")
+  const {data, error} = await sb.from("jogos").select("id,titulo,materia,questoes,link,criado,atualizado,desenhos,cor:conteudo->>cor,missoes:conteudo->missoes")
     .order("atualizado", {ascending: false});
   if(error) throw new Error(error.message);
   return data;

@@ -113,7 +113,7 @@
   <!-- A capa é o card que vai aparecer na página inicial, já na cor do jogo. -->
   <p class="rotulo-previa">A capa do seu jogo</p>
   <div class="capa" id="capa">
-    <svg class="marca-capa" aria-hidden="true"><use href="#i-livro"/></svg>
+    <span class="caixa-cena" id="cenaCapa"></span>
     <label class="capa-materia"><span class="so-leitor">Matéria</span>
       <input id="materia" placeholder="Matéria" list="materias" autocomplete="off" maxlength="60"></label>
     <label class="capa-nome"><span class="so-leitor">Nome do jogo</span>
@@ -186,8 +186,7 @@
 <section id="criando" data-e="5" hidden>
   <h1 tabindex="-1" id="tituloCriando">Criando o jogo</h1>
   <div class="capa capa-pronta" id="capaPronta">
-    <span class="bicho-criando" id="bichoCriando" aria-hidden="true"></span>
-    <svg class="marca-capa" aria-hidden="true"><use href="#i-livro"/></svg>
+    <span class="caixa-cena" id="cenaPronta"></span>
     <span class="pilula-materia" id="prontaMateria"></span>
     <strong class="nome-pronto" id="prontaNome"></strong>
   </div>
