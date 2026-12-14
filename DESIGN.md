@@ -198,13 +198,18 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
   na partida, mais apagado atrás do cartão, que é opaco; no fim, um quadro
   no topo do resultado. Texto nunca passa por cima dele. `--p` vai de 0 a 1
   com os acertos (80% já completam) e move o lugar: o navio chega, as malas
-  se empilham, os micróbios aparecem (`.surge`). Errar não desfaz nada. Por
-  ora só cais e micróbios, e só nos jogos criados; o resto tem o fundo liso.
+  se empilham, os micróbios aparecem (`.surge`). Errar não desfaz nada. São
+  14 lugares, só nos jogos criados; os feitos à mão têm o fundo liso.
   O cartão da pergunta é um objeto do lugar: no cais, um cartão-postal
   (borda de correio aéreo, selo, etiqueta de mala, a barra como rota do
   barquinho); nos micróbios, uma lâmina (presilhas, placa de cultura, tubo
   de ensaio). O acerto carimba o selo ou faz crescer a colônia. O miolo, os
   textos e o verde e vermelho das respostas não mudam.
+  Para um lugar novo: `motor/cenarios/<lugar>.svg` e `.css`, mais a capa
+  com o chapéu depois de `<!--CHAPEU-->`. No CSS, `&` é o cartão daquele
+  lugar, `@svg(viewBox|desenho)svg@` vira imagem embutida, e quatro
+  variáveis resolvem quase tudo: `--moldura` (borda), `--quadro` (fundo do
+  ícone), `--anda` (quem anda na barra) e `--marca` (o carimbo do acerto).
 - **Salvo na conta, sem botão** (DADOS.md): com conta, a página inicial salva
   e lê sozinha (ao abrir, ao voltar para ela, ao entrar e uns segundos
   depois de cada mudança), e o jogo manda a partida assim que ela termina.

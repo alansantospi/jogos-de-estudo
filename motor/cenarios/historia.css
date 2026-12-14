@@ -1,0 +1,11 @@
+/* diário de expedição: capa de lona, fotografia presa com fita e a lupa na trilha */
+&{--moldura:repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 2px,transparent 2px 6px) border-box,repeating-linear-gradient(0deg,rgba(0,0,0,.1) 0 2px,transparent 2px 6px) border-box,linear-gradient(#b98a4e,#9a6c34);
+  --quadro:linear-gradient(var(--materia-solida),var(--materia-solida)) 50% 9px/calc(100% - 18px) calc(100% - 38px) no-repeat,#fff7e8;--quadro-r:3px;
+  --anda:@svg(0 0 44 36|<path stroke="#1d2257" stroke-width="9" stroke-linecap="round" d="M29 24l9 8"/><path stroke="#a8652a" stroke-width="5" stroke-linecap="round" d="M29 24l9 8"/><circle cx="19" cy="15" r="12" fill="#bdf2ff" stroke="#1d2257" stroke-width="6"/><circle cx="19" cy="15" r="12" fill="none" stroke="#ffd23f" stroke-width="3"/><path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" d="M12 14c1-4 3-6 6-6"/>)svg@;
+  --marca:@svg(0 0 100 100|<g transform="translate(66 74) rotate(-12)" fill="none" stroke="#c22f52" stroke-width="4"><rect x="-30" y="-15" width="60" height="30" rx="6" fill="#fff7e8" fill-opacity=".92"/><path stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M-11 0l8 8L12-8"/></g>)svg@}
+& .illustration{rotate:-3deg;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
+@media (min-width:44.01rem){& .illustration{padding:1.5rem 2.1rem 2.9rem}}
+& .track{height:6px;border-radius:0;background:repeating-linear-gradient(90deg,#b98a4e 0 10px,transparent 10px 18px)}
+& .fill{border-radius:0;background:#b98a4e}
+& .stage{border-radius:2px;background:#ffe9b8;color:#5c2f14;border-bottom:3px solid #d99a3a}
+& .answer .letra{border-radius:42% 58% 48% 52%/55% 45% 55% 45%}

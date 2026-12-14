@@ -1,0 +1,10 @@
+/* quadro de galeria: moldura dourada, paleta e o pincel que pinta o arco-íris */
+&{--moldura:linear-gradient(135deg,#f7dc8a,#d9a43a 18%,#f3cf6a 34%,#b97f1e 52%,#f3cf6a 70%,#d9a43a 84%,#f7dc8a);
+  --quadro:radial-gradient(circle at 78% 70%,var(--carta) 0 8%,transparent 8.600%),radial-gradient(circle at 24% 26%,#ffd23f 0 9%,transparent 9.600%),radial-gradient(circle at 50% 12%,#54b6ff 0 8%,transparent 8.600%),radial-gradient(circle at 12% 56%,#ff9dc0 0 8%,transparent 8.600%),radial-gradient(circle at 76% 22%,#7ccb62 0 8%,transparent 8.600%),linear-gradient(var(--materia-solida),var(--materia-solida));--quadro-r:54% 46% 40% 60%/52% 50% 50% 48%;
+  --anda:@svg(0 0 44 36|<g transform="rotate(-32 22 18)" stroke="#1d2257" stroke-width="1.800" stroke-linejoin="round"><path fill="#c97b35" d="M16 15h27v5H16z"/><path fill="#d9dbe8" d="M11 13h7v9h-7z"/><path fill="#f0476a" d="M11 12.500C6 12 3 16 0 21c5 2 9 1.500 11 1z"/></g>)svg@;
+  --marca:@svg(0 0 100 100|<g stroke="#fff" stroke-width="2.500"><path fill="#ffd23f" d="M74 62c8-5 18 1 17 9s8 4 8 12-8 8-13 6-8 8-15 6-5-9-12-10-9-9-4-13 4-4 5-7 7-1 14-3z"/><circle cx="18" cy="86" r="8" fill="#54b6ff"/><circle cx="90" cy="46" r="5" fill="#ff7a9c"/><circle cx="36" cy="94" r="4" fill="#7ccb62"/></g>)svg@}
+& .track{height:12px}
+& .fill{background:linear-gradient(90deg,#f0476a,#ff9d3c,#ffd23f,#7ccb62,#54b6ff,#b48cff) 0 0/46rem 100%}
+& .fill::after{margin-top:-1.75rem;right:-2.4rem}
+& .stage{border-radius:255px 15px 225px 15px/15px 225px 15px 255px;border:2px solid var(--materia-borda)}
+& .answer .letra{border-radius:60% 40% 52% 48%/46% 58% 42% 54%}

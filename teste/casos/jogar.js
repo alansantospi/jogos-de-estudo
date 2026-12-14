@@ -103,12 +103,18 @@ for (let k = 0; k < 40; k++) {
 if (vistas < 6) falhas.push("a trilha passou por só " + vistas + " questões");
 if (!/^gerado_0f8e9a2b1c3d_progress_v1/.test(STORE)) falhas.push("chave do progresso: " + STORE);
 
-/* O cenário: este jogo não tem lugar no título, então o fundo é liso; com
-   um lugar, ele vem com chapéu, cresce só com acertos e vai para o fim. */
-if (document.getElementById("cena")) falhas.push("jogo sem lugar ganhou cenário");
-if (mjCena({materia: "Ciências", titulo: "Plantas"}, CENAS) !== "" || mjCena({materia: "História", titulo: "Migração"}, null) !== "")
+/* O cenário: sem tema no título, o lugar é o da matéria. Cada um dos 14 vem
+   com chapéu e moldura, cresce só com acertos e vai para o fim. */
+if (document.getElementById("cena")?.dataset.lugar !== "ciencias") falhas.push("o jogo não ganhou o lugar da matéria");
+if (mjCena({materia: "História", titulo: "Migração"}, null) !== "")
   falhas.push("cenário onde não devia haver");
-for (const [m, t, l] of [["História", "Migração", "cais"], ["Ciências", "Vírus", "microbios"]]) {
+const LUGARES = [["História", "Migração", "cais"], ["Ciências", "Vírus", "microbios"], ["Ciências", "Floresta", "floresta"],
+  ["Matemática", "Medidas de massa", "feira"], ["Língua Portuguesa", "O mágico de Oz", "reino"], ["Língua Portuguesa", "Produção do texto dramático", "palco"],
+  ["Ciências", "Plantas", "ciencias"], ["História", "Primeiros povos", "historia"], ["Geografia", "Relevo do Brasil", "geografia"],
+  ["Matemática", "Frações", "matematica"], ["Língua Portuguesa", "Pronomes", "portugues"], ["Inglês", "Unit 8", "ingles"],
+  ["Arte", "Cores e formas", "arte"], ["Robótica", "Robôs em ação", "outras"]];
+if (Object.keys(CENAS).sort().join() !== LUGARES.map(x => x[2]).sort().join()) falhas.push("lugares sem teste ou sem desenho: " + Object.keys(CENAS));
+for (const [m, t, l] of LUGARES) {
   document.getElementById("cena")?.remove();
   document.body.insertAdjacentHTML("afterbegin", mjCena({materia: m, titulo: t}, CENAS));
   const c = document.getElementById("cena"), p = () => parseFloat(getComputedStyle(c).getPropertyValue("--p"));
@@ -118,6 +124,7 @@ for (const [m, t, l] of [["História", "Migração", "cais"], ["Ciências", "Ví
   if (!c.querySelector(".cena-bicho .mascote.vestido .m-corpo > g:last-child path")) falhas.push(l + ": o bichinho ficou sem chapéu");
   _startCategory("celula");
   if (document.body.dataset.cena !== "quiz" || p() !== 0) falhas.push(l + ": a partida não começa do zero");
+  if (getComputedStyle(document.querySelector(".question-card")).backgroundImage === "none") falhas.push(l + ": o cartão ficou sem moldura");
   const desenho = () => getComputedStyle(document.getElementById("illustration"), "::after").animationName;   // a opacidade, no primeiro instante, ainda é 0
   if (document.body.dataset.lugar !== l || desenho() !== "none") falhas.push(l + ": o cartão já nasce carimbado");
   resolve(true, ""); const um = p();

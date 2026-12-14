@@ -1,0 +1,14 @@
+/* A cortina começa quase fechada e abre com os acertos. */
+.cortina-e,.cortina-d{transition:transform 1.4s cubic-bezier(.3,.8,.3,1)}
+.cortina-e{transform:scaleX(calc(2.1 - 1.1 * var(--p)))}
+.cortina-d{transform-origin:1440px 0;transform:scaleX(calc(2.1 - 1.1 * var(--p)))}
+/* ingresso: moldura de camarim com lâmpadas, estrela e o aplauso */
+&{--moldura:radial-gradient(circle,#fff6cf 0 3px,#ffd23f 3.500px 4px,transparent 4.500px) 50% 0/26px 10px repeat-x border-box,radial-gradient(circle,#fff6cf 0 3px,#ffd23f 3.500px 4px,transparent 4.500px) 50% 100%/26px 10px repeat-x border-box,radial-gradient(circle,#fff6cf 0 3px,#ffd23f 3.500px 4px,transparent 4.500px) 0 50%/10px 26px repeat-y border-box,radial-gradient(circle,#fff6cf 0 3px,#ffd23f 3.500px 4px,transparent 4.500px) 100% 50%/10px 26px repeat-y border-box,linear-gradient(#a81d3c,#a81d3c);
+  --quadro:radial-gradient(circle,#ffe9a8 0 46%,#ffd23f 47% 57%,#d9304f 58%);--quadro-r:50%;
+  --anda:@svg(0 0 44 36|<path fill="#fff7e8" stroke="#1d2257" stroke-width="2" stroke-linejoin="round" d="M8 4c9 3 19 3 28 0 2 17-4 28-14 31C12 32 6 21 8 4z"/><path fill="none" stroke="#1d2257" stroke-width="2.500" stroke-linecap="round" d="M13 14c1-3 5-3 6 0M25 14c1-3 5-3 6 0"/><path fill="#f0476a" stroke="#1d2257" stroke-width="1.500" d="M14 20c5 2 11 2 16 0-1 6-4 9-8 9s-7-3-8-9z"/>)svg@;
+  --marca:@svg(0 0 100 100|<g transform="translate(50 84) rotate(-5)"><path fill="#ffd23f" stroke="#fff" stroke-width="3" stroke-linejoin="round" d="M-46-12h92l-8 12 8 12h-92l8-12z"/><g fill="none" stroke="#7a1230" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"><path d="M-31-6V6h5c5 0 5-6 0-6 4 0 4-6 0-6zM-17 6V-6h4c5 0 5 6 0 6h-4m4 0l5 6M-3 6L1-6 5 6M-1.500 2h5M9-6l4 12 4-12"/><circle cx="27" r="6"/></g></g>)svg@}
+& .illustration{color:#7a1230}
+& .track{height:10px;background:repeating-linear-gradient(90deg,#f3c1cb 0 8px,#f9dfe4 8px 16px)}
+& .fill{background:repeating-linear-gradient(90deg,#d9304f 0 8px,#a81d3c 8px 16px)}
+& .stage{border-radius:4px;color:#4a2c00;background:radial-gradient(circle at 0 50%,var(--carta) 0 6px,transparent 6.500px),radial-gradient(circle at 100% 50%,var(--carta) 0 6px,transparent 6.500px),#ffd23f;padding-inline:1.1rem}
+& .answer .letra{border-radius:999px}

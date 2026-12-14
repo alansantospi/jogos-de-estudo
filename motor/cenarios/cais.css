@@ -1,0 +1,28 @@
+/* ---------- cais: o navio chega ---------- */
+.navio{transform-origin:808px 302px;transition:transform 1.4s cubic-bezier(.3,.8,.3,1);
+  transform:translate(calc((1 - var(--p)) * -190px),calc((1 - var(--p)) * -66px)) scale(calc(.26 + .74 * var(--p)))}
+.navio-balanca{transform-origin:808px 302px;animation:c-balanca 5s ease-in-out infinite}
+.cena .janela{fill:color-mix(in oklch,#ffe27a calc(var(--p) * 100%),#54b6ff);transition:fill 1.2s}
+.bandeirinhas{opacity:calc((var(--p) - .9) * 10);transition:opacity .8s .6s}
+.fumaca{opacity:.8;animation:c-fumaca 4s ease-in-out infinite alternate}
+.c-luz{fill:url(#cLuz);opacity:calc(.25 + var(--p) * .75);transition:opacity 1s}
+@keyframes c-balanca{0%,100%{transform:rotate(-.7deg)}50%{transform:translateY(4px) rotate(.7deg)}}
+@keyframes c-fumaca{to{transform:translate(-10px,-6px)}}
+
+/* cartão-postal: borda de correio aéreo, selo, etiqueta de mala e a rota */
+&{--c1:color-mix(in oklab,#e8425f 82%,var(--carta));--c2:color-mix(in oklab,#fff7e8 78%,var(--carta));--c3:color-mix(in oklab,#3a62c9 85%,var(--carta));--anda:@svg(0 0 44 36|<path fill='#f0476a' d='M15 4h6v10h-6zM25 4h6v10h-6z'/><path fill='#fff' stroke='#1d2257' stroke-width='2' d='M9 13h28v9H9z'/><circle cx='16' cy='17.5' r='1.8' fill='#54b6ff'/><circle cx='23' cy='17.5' r='1.8' fill='#54b6ff'/><circle cx='30' cy='17.5' r='1.8' fill='#54b6ff'/><path fill='#2c3480' stroke='#1d2257' stroke-width='2' stroke-linejoin='round' d='M2 21h40c-1 6-4 10-7 13H9C6 31 3 27 2 21z'/><path fill='#f0476a' d='M5.500 28h33c-1 2-2 3.700-3.500 5H9c-1.500-1.300-2.700-3-3.500-5z'/>)svg@}
+& .question-card{background:linear-gradient(var(--carta),var(--carta)) padding-box,
+  repeating-linear-gradient(-45deg,var(--c1) 0 16px,var(--c2) 16px 32px,var(--c3) 32px 48px,var(--c2) 48px 64px) border-box}
+& .track{height:4px;border-radius:0;background:repeating-linear-gradient(90deg,var(--texto-3) 0 9px,transparent 9px 17px)}
+& .track::after{content:"";position:absolute;right:-1.2rem;bottom:0;width:1.25rem;height:1.7rem;background:@svg(0 0 24 32|<path fill='#f0476a' stroke='#fff' stroke-width='2' d='M12 1c6 0 11 5 11 11 0 8-11 19-11 19S1 20 1 12C1 6 6 1 12 1z'/><circle cx='12' cy='12' r='4' fill='#fff'/>)svg@ center/contain no-repeat}
+& .fill{z-index:1;border-radius:0}
+& .fill::after{margin-top:-1.75rem}
+& .stage{border-radius:0;padding:var(--s-1) var(--s-4) var(--s-1) 2rem;color:#4a2c00;
+  background:radial-gradient(circle at 1.1rem 50%,var(--carta) 0 4px,#ffd23f 4.5px);clip-path:polygon(.8rem 0,100% 0,100% 100%,.8rem 100%,0 50%)}
+& .illustration{rotate:3deg}
+& .illustration::before{--f:4px;
+  background:linear-gradient(var(--materia-solida),var(--materia-solida)) center/calc(100% - 1.4rem) calc(100% - 1.4rem) no-repeat,#f1e3c8;
+  -webkit-mask:linear-gradient(#000 0 0) center/calc(100% - 2*var(--f)) calc(100% - 2*var(--f)) no-repeat,radial-gradient(circle,#000 calc(var(--f) - .4px),transparent var(--f)) 0 0/calc(2.4*var(--f)) calc(2.4*var(--f)) round;
+  mask:linear-gradient(#000 0 0) center/calc(100% - 2*var(--f)) calc(100% - 2*var(--f)) no-repeat,radial-gradient(circle,#000 calc(var(--f) - .4px),transparent var(--f)) 0 0/calc(2.4*var(--f)) calc(2.4*var(--f)) round}
+& .illustration::after{left:-42%;top:auto;bottom:-10%;width:105%;height:63%;rotate:-14deg;background:@svg(0 0 150 90|<g fill='none' stroke='#2c3480' stroke-width='3.500' stroke-linecap='round'><circle cx='45' cy='45' r='39'/><circle cx='45' cy='45' r='27'/><path d='M92 26q9-8 18 0t18 0 18 0M94 40q9-8 18 0t18 0 16 0M94 54q9-8 18 0t18 0 16 0M92 68q9-8 18 0t18 0 18 0'/><path stroke-width='6' stroke-linejoin='round' d='M33 46l9 9 16-19'/></g>)svg@ center/contain no-repeat;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
+@media (max-width:44rem){& .illustration::after{left:58%;bottom:0;width:130%;height:78%}}

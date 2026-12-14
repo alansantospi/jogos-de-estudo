@@ -1,0 +1,15 @@
+/* O ônibus chega com os acertos. */
+.onibus{transform:translateX(calc((1 - var(--p)) * -860px));transition:transform 1.4s cubic-bezier(.3,.8,.3,1)}
+/* cabine telefônica: moldura vermelha com letreiro, janela e o ônibus na rua */
+&{--moldura:linear-gradient(90deg,#e8394d,#e8394d 60%,#c92a40);
+  --quadro:linear-gradient(90deg,transparent calc(33.300% - 2px),#e8394d 0 calc(33.300% + 2px),transparent 0 calc(66.600% - 2px),#e8394d 0 calc(66.600% + 2px),transparent 0),linear-gradient(transparent calc(50% - 2px),#e8394d 0 calc(50% + 2px),transparent 0),linear-gradient(#bdeaff,#bdeaff);--quadro-r:12px;
+  --anda:@svg(0 0 44 36|<path fill="#e8394d" stroke="#1d2257" stroke-width="2" stroke-linejoin="round" d="M2 3h36c3 0 4 2 4 4v23H2z"/><path fill="#bdf2ff" d="M6 7h8v7H6zM17 7h8v7h-8zM28 7h10v7H28zM6 19h8v6H6zM28 19h10v6H28z"/><path fill="#1d2257" d="M17 18h8v12h-8z"/><path stroke="#fff7e8" stroke-width="1.800" d="M3 16.500h38"/><circle cx="11" cy="31" r="4.500" fill="#1d2257"/><circle cx="33" cy="31" r="4.500" fill="#1d2257"/><circle cx="11" cy="31" r="1.800" fill="#fff"/><circle cx="33" cy="31" r="1.800" fill="#fff"/>)svg@;
+  --marca:@svg(0 0 100 100|<g transform="translate(52 70) rotate(-6)"><path fill="#ffd23f" stroke="#fff" stroke-width="3" stroke-linejoin="round" d="M-40-15h80v30H-6l-12 11V15h-22z"/><g fill="none" stroke="#1d2257" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M-28-8l6 8 6-8M-22 0v8M4-8H-6V8H4M-6 0H2M25-6c-4-4-12-2-11 3s11 3 11 8-9 5-12 1"/></g></g>)svg@}
+& .illustration::before{box-shadow:inset 0 0 0 8px #e8394d}
+& .illustration{color:#1d2257}
+& .question-card::before{content:"";display:block;position:absolute;left:12%;right:38%;top:-1.15rem;height:1.3rem;border-radius:10px 10px 0 0;background:radial-gradient(circle,#fff7e8 0 3px,transparent 3.500px) 50% 45%/22px 100%,#c92a40}
+& .track{height:12px;background:linear-gradient(90deg,#fff 60%,transparent 0) 0 50%/22px 2px repeat-x,#4a4f70}
+& .fill{background:linear-gradient(90deg,#fff 60%,transparent 0) 0 50%/22px 2px repeat-x,#23264a}
+& .fill::after{margin-top:-1.7rem}
+& .stage{border-radius:4px;background:#23264a;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+& .answer .letra{border-radius:6px;border-top:5px solid rgba(0,0,0,.22)}

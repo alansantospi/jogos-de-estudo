@@ -1,0 +1,10 @@
+/* livro aberto: capa e folhas na borda, letra capitular e a pena que escreve */
+&{--capa:color-mix(in oklab,#c22f52 88%,#000);--moldura:linear-gradient(90deg,var(--capa) 0 4px,#fff7e8 4px 6px,#d9c5a4 6px 7px,#fff7e8 7px 9px,#d9c5a4 9px 10px,var(--capa) 10px calc(100% - 10px),#d9c5a4 calc(100% - 10px) calc(100% - 9px),#fff7e8 calc(100% - 9px) calc(100% - 7px),#d9c5a4 calc(100% - 7px) calc(100% - 6px),#fff7e8 calc(100% - 6px) calc(100% - 4px),var(--capa) calc(100% - 4px));
+  --quadro:linear-gradient(var(--materia-solida),var(--materia-solida)) center/calc(100% - 22px) calc(100% - 22px) no-repeat,repeating-linear-gradient(45deg,#ffd23f 0 4px,#f7e3a8 4px 8px);--quadro-r:6px;
+  --anda:@svg(0 0 44 36|<path fill="#fff" stroke="#1d2257" stroke-width="2" stroke-linejoin="round" d="M12 27C12 14 24 3 41 2c0 14-9 25-24 26z"/><path fill="none" stroke="#8a8fae" stroke-width="2" stroke-linecap="round" d="M14 27C20 17 27 10 35 6"/><path stroke="#1d2257" stroke-width="3" stroke-linecap="round" d="M6 34l7-8"/>)svg@;
+  --marca:@svg(0 0 100 100|<path fill="#f0476a" stroke="#fff" stroke-width="3" stroke-linejoin="round" d="M64 2h26v62L77 52 64 64z"/><path fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M70 26l5 5 9-11"/>)svg@}
+& .track{height:4px;background:linear-gradient(90deg,var(--risco),var(--risco))}
+& .fill{background:var(--texto);border-radius:0}
+& .fill::after{margin-top:-2.05rem;right:-2.1rem}
+& .stage{border-radius:0;background:none;color:var(--materia-forte);border-bottom:3px double var(--materia-borda);padding-inline:0}
+& .answer .letra{border-radius:4px;outline:2px solid color-mix(in oklab,#ffd23f 70%,var(--carta));outline-offset:-6px}
