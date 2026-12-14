@@ -33,6 +33,10 @@ if (c.parentElement !== document.querySelector("#end .result")) falhas.push("o l
 show("categories");
 if (document.body.dataset.cena || getComputedStyle(c).display !== "none") falhas.push("o cenário apareceu na lista de missões");
 
+/* A busca já ficou colada nos botões Treino e Desafio, por cima da borda deles. */
+const vao = document.querySelector("#categories .busca").getBoundingClientRect().top - document.querySelector("#categories .mode-opt").getBoundingClientRect().bottom;
+if (!(vao >= 8)) falhas.push("a busca está colada nos botões de modo: " + vao + "px");
+
 /* As formas do fundo: só onde não há cenário, e com o texto mais claro ainda
    legível (4,5:1) por cima delas, nos dois temas. */
 const formas = () => getComputedStyle(document.body, "::after").display;
