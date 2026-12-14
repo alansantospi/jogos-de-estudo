@@ -25,6 +25,17 @@ function pintarCapa(){
   const k = corAtual();
   $("app").style.setProperty("--tom", CORES_JOGO[k].valor);
   corPedido.atualizar(k, !$("cor").value);
+  pintarCena($("cenaCapa"), {materia: $("materia").value, titulo: $("titulo").value});
+}
+/* A mesma capa que o jogo terá na página inicial (`_capa.js`). Só refaz
+   quando muda, que isto roda a cada tecla. */
+function pintarCena(caixa, jogo){
+  const chave = [cenarioDe(jogo.materia, jogo.titulo), ...desenhosDaCapa(jogo.desenhos)].join();
+  const bicho = "#capa-" + bichoDoAluno(), peca = document.getElementById("capaBicho");
+  if(document.getElementById(bicho.slice(1)) && peca.getAttribute("href") !== bicho) peca.setAttribute("href", bicho);
+  if(caixa.dataset.chave === chave) return;
+  caixa.dataset.chave = chave;
+  caixa.innerHTML = capaCriada(jogo, "cena");
 }
 function escolherCor(k){ $("cor").value = k; pintarCapa(); guardarMaterial(); }
 

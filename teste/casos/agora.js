@@ -233,4 +233,19 @@ if (fila.querySelector(".ver-todos")) falhas.push("o Ver todos ficou sem ter o q
   if (!document.getElementById("secErros").hidden || !document.getElementById("secQuase").hidden) falhas.push("fileira de missões vazia apareceu");
 }
 
+/* A capa do jogo criado: o cenário da matéria (o neutro para o que não
+   conhece) e até três adesivos, só de desenho que existe. */
+{
+  const casos = [["Ciências", "", "ciencias"], ["Língua Portuguesa", "", "portugues"], ["", "Sistema solar", "ciencias"],
+                 ["Robótica", "", "outras"], ["Espanhol", "", "outras"], ["", "", "outras"]];
+  casos.forEach(([m, t, c]) => { if (cenarioDe(m, t) !== c) falhas.push("cenário de " + (m || t || "nada") + ": " + cenarioDe(m, t)); });
+  Object.keys(GRUPOS).forEach(g => ["", "-frente"].forEach(f => { if (!document.getElementById("cenario-" + g + f)) falhas.push("falta o cenário " + g + f); }));
+  if (desenhosDaCapa(["livro", "foguete", "nao-existe", '"><img src=x>', "planeta", "lua", "gota"]).join() !== "foguete,planeta,lua")
+    falhas.push("adesivos: " + desenhosDaCapa(["livro", "foguete", "nao-existe", "planeta", "lua", "gota"]).join());
+  if (desenhosDaCapa(["livro", "foguete"]).join() !== "foguete,livro" || desenhosDaCapa(null).length) falhas.push("adesivos com poucos desenhos");
+  const d = document.createElement("div"); d.innerHTML = capaCriada({materia: "História", desenhos: ["castelo", '"><img src=x>']});
+  if (d.querySelectorAll(".adesivo").length !== 1 || d.querySelector("img")) falhas.push("capa criada com desenho que não existe");
+  if (contarDesenhos([{icone: "lua"}, {icone: "sol"}, {icone: "sol"}, {}]).join() !== "sol,lua") falhas.push("contarDesenhos fora de ordem");
+}
+
 fim({ ok: falhas.length === 0, detalhes: falhas, resumo: "cartão Agora, prova, selos, matérias, ver todos, fileiras de missões, \"também começou\" e fileiras conferidos" });

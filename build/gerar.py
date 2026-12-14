@@ -13,7 +13,7 @@ import io, os, re, sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RAIZ, "build"))
-import diversao
+import capas, diversao
 
 conta = io.open(os.path.join(RAIZ, "build", "_conta.js"), encoding="utf-8").read()
 m = re.search(r"^const CONTA = \{.*?^\};", conta, re.S | re.M)
@@ -42,7 +42,7 @@ if "/*%CORES%*/" not in html:
     raise SystemExit("build/gerar/: falta a fenda /*%CORES%*/")
 # A data da prova: o mesmo guardado que a página inicial lê (`_provas.js`).
 provas = io.open(os.path.join(RAIZ, "build", "_provas.js"), encoding="utf-8").read()
-html = html.replace("/*%CORES%*/", cores.group(0) + "\n" + diversao.tempo_js() + provas + diversao.bicho_js())
+html = html.replace("/*%CORES%*/", cores.group(0) + "\n" + capas.js() + diversao.tempo_js() + provas + diversao.bicho_js())
 
 # O jogo montado a partir da revisão é o mesmo que a fila monta no servidor.
 esteira = io.open(os.path.join(RAIZ, "supabase", "functions", "_esteira", "conteudo.js"), encoding="utf-8").read()
@@ -53,15 +53,14 @@ if "/*%CONTEUDO%*/" not in html:
     raise SystemExit("build/gerar/: falta a fenda /*%CONTEUDO%*/")
 html = html.replace("/*%CONTEUDO%*/", re.sub(r"^export ", "", bloco.group(0), flags=re.M))
 
-# Os desenhos são os mesmos dos jogos (`icons.py`): só os que a tela usa.
+# Os desenhos são os mesmos dos jogos (`icons.py`): todos, que a capa do jogo
+# pronto leva em adesivo os das questões dele.
 sys.path.insert(0, os.path.join(RAIZ, "build"))
 from icons import _P
-USADOS = ["mais", "camera", "escrever", "livro", "xis", "check", "alerta", "relogio", "seta-baixo",
-          "controle", "pessoa"]
 if "/*SPRITE*/" not in html:
     raise SystemExit("build/gerar/: falta a fenda /*SPRITE*/")
 html = html.replace("/*SPRITE*/", "".join(
-    '<symbol id="i-%s" viewBox="0 0 24 24">%s</symbol>' % (n, _P[n]) for n in USADOS))
+    '<symbol id="i-%s" viewBox="0 0 24 24">%s</symbol>' % (n, _P[n]) for n in sorted(_P)) + "<defs>" + capas.desenhos(jogos=False) + "</defs>")
 
 # O bichinho (que acompanha a criação) com o visual dos jogos.
 html = html.replace("</style>", diversao.bicho_css() + "</style>", 1)

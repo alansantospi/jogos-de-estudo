@@ -252,8 +252,6 @@ button{font:inherit;font-weight:800;cursor:pointer}
  border-radius:var(--r-g);background:var(--tom);color:#fff;overflow:hidden;
  box-shadow:0 4px 0 color-mix(in oklch,var(--tom) 62%,black);
  transition:background-color .35s var(--saida),box-shadow .35s var(--saida)}
-.capa .marca-capa{position:absolute;right:1rem;top:1rem;width:2.75rem;height:2.75rem;padding:.6rem;border-radius:50%;
- background:rgb(255 255 255 / .18);stroke-width:2}
 .capa label{display:block;font-size:inherit}
 .capa input{background:none;border:0;border-radius:8px;color:#fff;padding:0;box-shadow:none;caret-color:#fff}
 .capa input::placeholder{color:rgb(255 255 255 / .82)}
@@ -490,7 +488,6 @@ a.botao{text-decoration:none;font-weight:800}
    repeating-conic-gradient(from 0deg at 88% 30%,rgb(255 255 255 / .09) 0 9deg,transparent 9deg 18deg),
    radial-gradient(circle at 88% 30%,color-mix(in oklch,var(--tom) 74%,white),var(--tom) 70%);
  min-height:9rem;align-content:end}
-.capa .marca-capa{width:3.5rem;height:3.5rem;padding:.75rem;border-radius:var(--r);background:rgb(255 255 255 / .18)}
 .rotulo-previa{margin:.25rem 0 .5rem;font-size:.8125rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--texto-2)}
 
 /* "Conferir a leitura": a caixa de marcar do tamanho certo. */
@@ -508,12 +505,9 @@ a.botao{text-decoration:none;font-weight:800}
   .solta:not(.cheia){min-height:16rem}
 }
 
-/* Criando: o título à vista, o bichinho espiando, as missões se montando. */
+/* Criando: o título à vista, a capa, as missões se montando. */
 #tituloCriando{margin-bottom:.75rem}
 .capa-pronta{position:relative;overflow:visible;min-height:11rem}
-.bicho-criando{position:absolute;right:1.25rem;bottom:-1.1rem;width:4.5rem;height:4.5rem;z-index:1}
-.bicho-criando .mascote{width:100%;height:100%}
-.capa-pronta .marca-capa{right:auto;left:auto;top:1rem;right:1rem}
 .missoes-andamento{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.4rem}
 .missoes-andamento li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.75rem;
  padding:.6rem .85rem;border-radius:var(--r);background:var(--carta);border:1px solid var(--risco)}
@@ -531,7 +525,20 @@ a.botao{text-decoration:none;font-weight:800}
 @keyframes brilho{to{background-position:-150% 0}}
 @keyframes gira{to{transform:rotate(360deg)}}
 @keyframes entra-check{from{transform:scale(.4)}}
-/* Pronto: os raios giram uma volta e a capa dá um pulo. */
+/* A cena da capa, à direita, se desfazendo na cor do jogo antes do texto. */
+.capa{min-height:12.5rem}
+.caixa-cena{--sol:var(--tom);position:absolute;inset:0 0 0 auto;width:min(58%,13rem);border-radius:0 var(--r-g) var(--r-g) 0;overflow:hidden;pointer-events:none;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%)}
+.cena{display:block;width:100%;height:100%}
+.capa > :not(.caixa-cena){position:relative;z-index:1}
+.capa-materia,.pilula-materia{max-width:56%}
+.capa-materia input,.pilula-materia{background:color-mix(in oklch,var(--tom) 55%,black)}
+.capa-nome,.nome-pronto{max-width:62%}
+.capa-nome input{font-size:1.5rem;text-overflow:ellipsis}
+.festa .adesivo{animation:cola .5s cubic-bezier(.3,1.6,.5,1) calc(.25s + var(--i) * .16s) both;transform-box:fill-box;transform-origin:center}
+@keyframes cola{from{opacity:0;transform:scale(1.9) rotate(14deg)}}
+@media (prefers-reduced-motion:reduce){.festa .adesivo{animation:none}}
+/* Pronto: a capa dá um pulo e os adesivos são colados. */
 .capa-pronta.festa{animation:festa .7s cubic-bezier(.3,1.5,.5,1)}
 @keyframes festa{0%{transform:scale(.96)}55%{transform:scale(1.03) rotate(-.6deg)}100%{transform:none}}
 #criando.pronto #tituloCriando{color:var(--texto)}

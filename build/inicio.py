@@ -5,14 +5,17 @@ O índice é o único lugar que enxerga as quatro matérias, então é ali que
 moram o seletor de aluno e o histórico. Ele lê o localStorage dos quatro
 jogos — mesma origem — em vez de manter uma cópia própria.
 """
-import glob, io, json, os, re, sys
+import io, json, re, sys
 sys.path.insert(0, "build")
-import icons, diversao, tema_css
+import capas, icons, diversao, tema_css
 
 USADOS = ["livro", "terra", "prensa", "nota", "regua", "letras", "globo", "comida", "lupa", "mais",
           "controle", "relogio", "pessoa", "som", "mudo", "tema", "sol", "lua", "expandir", "encolher", "check", "porta", "remendo", "carta", "xis"]
 # O álbum e o aviso de dias seguidos: os desenhos das figurinhas.
 USADOS += sorted(diversao.icones() - set(USADOS))
+
+# Os adesivos das capas dos jogos criados: o desenho de qualquer questão.
+USADOS += sorted(set(icons._P) - set(USADOS))
 
 SPRITE = {
  "livro": '<path d="M4 5.5A2 2 0 0 1 6 4h6v15H6a2 2 0 0 0-2 1.5z"/><path d="M20 5.5A2 2 0 0 0 18 4h-6v15h6a2 2 0 0 1 2 1.5z"/>',
@@ -45,23 +48,14 @@ for n in USADOS:
 sprite = "".join('<symbol id="i-%s" viewBox="0 0 24 24">%s</symbol>' % (n, SPRITE[n]) for n in USADOS)
 
 def _capas(html):
-    """A capa ilustrada de um jogo pronto é `build/capas/<classe do cartão>.svg`,
-    desenhada em 240 x 300. O desenho entra uma vez no sprite e o cartão ganha
-    um `.capa`; jogo sem arquivo continua com o desenho de linha."""
-    desenhos = []
-    for arq in sorted(glob.glob("build/capas/*.svg")):
-        nome = os.path.basename(arq)[:-4]
-        arte = re.sub(r"<!--.*?-->|\n", "", io.open(arq, encoding="utf-8").read())
-        if nome.startswith("_"):            # peça usada pelas capas, já com id
-            desenhos.append(arte)
-            continue
-        desenhos.append('<g id="capa-%s" stroke="none">%s</g>' % (nome, arte))
+    """Põe a capa de cada jogo pronto no cartão dele (ver `capas.py`)."""
+    for nome in capas.dos_jogos():
         html, n = re.subn(r'(<li class="%s"><a class="jogo" [^>]*>\s*)(<svg class="marca")' % re.escape(nome),
                           r'\1<svg class="capa" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
                           r'<use href="#capa-%s"/></svg>\2' % nome, html)
         if n != 1:
             raise SystemExit("build/capas/%s.svg: não achei o cartão dela em _inicio.html" % nome)
-    return html, "".join(desenhos)
+    return html
 
 def _selos(tokens):
     """O selo de matéria leva texto branco no claro e o fundo escuro no escuro
@@ -86,15 +80,14 @@ def _selos(tokens):
 _selos(tokens)
 
 html = html.replace("/*TOKENS*/", tema_css.aplicar(tokens + extra) + diversao.bicho_css())
-html, capas = _capas(html)
-html = html.replace("/*SPRITE*/", sprite + capas)
+html = _capas(html).replace("/*SPRITE*/", sprite + capas.desenhos())
 html = html.replace("/*MISSOES*/", "const MISSOES = " + json.dumps(missoes, ensure_ascii=False) + ";")
 # As cores dos jogos criados: as mesmas com que `_montar_jogo.js` os monta.
 montar = io.open("build/_montar_jogo.js", encoding="utf-8").read()
 cores = re.search(r"/\*CORES>\*/.*?/\*<CORES\*/", montar, re.S)
 if not cores:
     raise SystemExit("build/_montar_jogo.js: não achei o bloco /*CORES>*/ ... /*<CORES*/")
-html = html.replace("/*JS*/", cores.group(0) + "\n" + diversao.conquistas_js() + diversao.tempo_js() + diversao.bicho_js() + provas + progresso + js + conta + dados)
+html = html.replace("/*JS*/", cores.group(0) + "\n" + capas.js() + diversao.conquistas_js() + diversao.tempo_js() + diversao.bicho_js() + provas + progresso + js + conta + dados)
 
 io.open("index.html", "w", encoding="utf-8").write(html)
 print("  %-24s perfis, historico e conta (%d KB)" % ("index", len(html) // 1024))

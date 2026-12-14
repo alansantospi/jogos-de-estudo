@@ -170,8 +170,7 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
   nas bordas e toma uns 3/4 da altura; embaixo, o nome e "Ciências · 8
   missões" (a descrição fica na prévia e na página da matéria). A cena é
   `build/capas/<classe do cartão>.svg`, em 240 x 300, e `build/inicio.py` a
-  põe no cartão; jogo sem arquivo, e todo jogo criado, continua com o desenho
-  de linha. Em Continuar e no destaque a mesma cena ocupa a direita e se
+  põe no cartão; jogo pronto sem arquivo continua com o desenho de linha. Em Continuar e no destaque a mesma cena ocupa a direita e se
   desfaz na cor da matéria antes do texto, então o assunto principal fica
   entre y=60 e y=240. O que faz delas uma coleção: formas chapadas sem
   contorno, sombra só em meia forma, fundo na cor da matéria e o
@@ -180,6 +179,16 @@ Feita para o app crescer em matérias e em conteúdo por matéria.
   chapéu e óculos servirem em qualquer um (orelha e antena saem por trás do
   chapéu); `pintarCapas` troca todos de uma vez. Bicho novo precisa do
   desenho ali, com o id `capa-<bicho>`. Os nove jogos prontos têm a sua.
+- **A capa dos jogos criados** é montada na hora (`build/_capa.js`), na
+  página inicial e na tela de criar: o cenário da matéria
+  (`build/capas/cenario-<matéria>.svg`, oito com o neutro) na cor do jogo, o
+  bichinho do aluno com um acessório da matéria, e em adesivos os três
+  desenhos que mais aparecem nas questões. Os que servem para qualquer
+  assunto (livro, lápis) só entram se faltar. Na criação, o cenário aparece
+  enquanto se escreve a matéria e os adesivos são colados quando o jogo fica
+  pronto. Os desenhos vêm do campo calculado `desenhos` do banco, para não
+  baixar as questões. No cenário, o que vem depois de `<!--FRENTE-->` fica na
+  frente do bichinho; a cor é `var(--sol)`, nunca fixa, no que é fundo.
 - **Salvo na conta, sem botão** (DADOS.md): com conta, a página inicial salva
   e lê sozinha (ao abrir, ao voltar para ela, ao entrar e uns segundos
   depois de cada mudança), e o jogo manda a partida assim que ela termina.

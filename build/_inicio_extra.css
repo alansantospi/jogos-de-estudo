@@ -851,6 +851,7 @@ a.agora > .capa{grid-area:arte;width:4rem;height:5rem;border-radius:var(--r)}
   .matematica a.agora > .capa{bottom:auto;height:145%}      /* mostra de cima: o chapéu e o topo do compasso */
   .gramatica a.agora > .capa,.historia a.agora > .capa{top:auto;height:130%}      /* de baixo: o bicho inteiro */
   .historia a.agora > .capa{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 14%)}
+  .gerado a.agora > .capa{bottom:auto;width:min(46%,20rem);height:116%}      /* adesivos e rosto inteiros */
   a.agora:has(.capa) > span:not(.agora-bicho){position:relative;z-index:1}
   a.agora:has(.capa) .agora-bicho{display:none}       /* ele já está na cena */
   a.agora:has(.capa) .agora-txt{max-width:56%}

@@ -1,0 +1,47 @@
+# -*- coding: utf-8 -*-
+"""As capas ilustradas, de `build/capas/`, em 240 x 300.
+
+- `<classe do cartão>.svg`: a capa de um jogo pronto.
+- `cenario-<matéria>.svg`: o fundo da capa dos jogos criados; a marca
+  `<!--FRENTE-->` separa o que fica atrás e na frente do bichinho.
+- `_bichos.svg`: os bichinhos, usados por todas.
+
+Cada desenho entra uma vez no sprite da página, com id.
+"""
+import glob, io, os, re
+
+PASTA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "capas")
+
+
+def _arquivos():
+    return sorted(os.path.basename(a)[:-4] for a in glob.glob(os.path.join(PASTA, "*.svg")))
+
+
+def _ler(nome):
+    return io.open(os.path.join(PASTA, nome + ".svg"), encoding="utf-8").read()
+
+
+_limpo = lambda t: re.sub(r"<!--.*?-->|\n", "", t, flags=re.S)
+
+
+def dos_jogos():
+    return [n for n in _arquivos() if not n.startswith(("_", "cenario-"))]
+
+
+def desenhos(jogos=True):
+    """Os desenhos para o sprite. A tela de criar dispensa os dos jogos prontos."""
+    r = [_limpo(_ler("_bichos"))]
+    for n in _arquivos():
+        if not n.startswith("cenario-"):
+            continue
+        partes = _ler(n).split("<!--FRENTE-->")
+        if len(partes) != 2:
+            raise SystemExit("build/capas/%s.svg: falta a marca <!--FRENTE-->" % n)
+        r += ['<g id="%s%s">%s</g>' % (n, s, _limpo(p)) for s, p in zip(("", "-frente"), partes)]
+    if jogos:
+        r += ['<g id="capa-%s" stroke="none">%s</g>' % (n, _limpo(_ler(n))) for n in dos_jogos()]
+    return "".join(r)
+
+
+def js():
+    return io.open(os.path.join(os.path.dirname(PASTA), "_capa.js"), encoding="utf-8").read()

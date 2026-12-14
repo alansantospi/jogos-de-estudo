@@ -36,7 +36,7 @@ function lembrarJogo(id, c){
     localStorage.setItem("jogo_gerado_" + id, JSON.stringify(c));
     const antes = (lerDe("jogos_criados_v1") || []).find(j => j.id === id);
     const lista = (lerDe("jogos_criados_v1") || []).filter(j => j.id !== id);
-    lista.unshift({id, titulo: c.titulo, materia: c.materia, cor: c.cor, questoes: c.questoes.length,
+    lista.unshift({id, titulo: c.titulo, materia: c.materia, cor: c.cor, desenhos: contarDesenhos(c.questoes), questoes: c.questoes.length,
                    criado: antes ? antes.criado : new Date().toISOString(), atualizado: new Date().toISOString()});
     localStorage.setItem("jogos_criados_v1", JSON.stringify(lista));
   }catch(e){}

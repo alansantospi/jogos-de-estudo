@@ -1,0 +1,10 @@
+<!-- Lousa com figuras. A cor é a do jogo (--sol). -->
+<rect width="240" height="300" style="fill:var(--sol)"/>
+<path style="fill:color-mix(in oklch,var(--sol) 86%,white)" d="M0 0h240v66C194 98 150 64 98 90S34 120 0 112z"/>
+<rect x="14" y="126" width="212" height="122" rx="10" fill="#b5722e"/><rect x="22" y="134" width="196" height="106" rx="5" style="fill:color-mix(in oklch,var(--sol) 46%,black)"/>
+<g fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" opacity=".85"><path d="M34 212l18-34 18 34zM34 158h16M42 150v16M60 150l12 12M72 150l-12 12M178 156h18M178 164h18"/><circle cx="194" cy="196" r="15"/><path d="M194 196l11-10"/></g>
+<!--FRENTE-->
+<g><path fill="#1d2257" d="M86 152h68v20c-20-9-48-9-68 0z"/><path fill="#2c3480" d="M120 118l62 25-62 24-62-24z"/><path fill="#1d2257" d="M120 167l62-24v5l-62 24-62-24v-5z"/><circle cx="120" cy="143" r="4" fill="#ffd23f"/><path fill="none" stroke="#ffd23f" stroke-width="3.500" stroke-linecap="round" d="M120 143l48 8v22"/><path fill="#ffd23f" d="M163 172h10l3 17h-16z"/></g>
+<rect y="244" width="240" height="56" style="fill:color-mix(in oklch,var(--sol) 52%,black)"/><rect y="240" width="240" height="13" fill="#fff1dc"/><rect y="248" width="240" height="5" fill="#dcc3a6"/>
+<g><path fill="#ff7a59" d="M8 206h36v36H8z"/><path fill="#ffa98f" d="M8 206l11-11h36l-11 11z"/><path fill="#c9472f" d="M44 206l11-11v36l-11 11z"/><path fill="#7df0cf" d="M66 208l17 34H49z"/><path fill="#3fc7a2" d="M66 208l17 34H70z"/></g>
+<g><path fill="#54b6ff" d="M160 214h30v24c0 8-30 8-30 0z"/><path fill="#2b86d1" d="M181 214h9v24c0 3-3 5-9 6z"/><ellipse cx="175" cy="214" rx="15" ry="5.500" fill="#a5dbff"/><circle cx="212" cy="222" r="20" fill="#ffd23f"/><path fill="#f09a1f" d="M226 208a20 20 0 1 1-32 22 24 24 0 0 0 32-22z"/></g>
