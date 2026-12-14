@@ -1,0 +1,29 @@
+<rect width="240" height="300" fill="#b8441a"/>
+<path fill="#cf5622" d="M0 0h240v222H0z"/>
+<path fill="#e2702f" d="M28 222V94a92 92 0 0 1 184 0v128z"/>
+<path fill="#ffd48a" d="M44 222V98a76 76 0 0 1 152 0v124z"/>
+<circle cx="150" cy="88" r="27" fill="#fff0c4"/>
+<path fill="#f0a552" d="M44 190l20-20 14 8V138l12-16 12 16v36l18-12 22 16v-50h8v-12h14v12h8v40l24 14v40H44z"/>
+<path fill="#8c3013" d="M0 222h240v78H0z"/><path fill="#a33b17" d="M0 222h240v9H0zM0 258h240v4H0z"/>
+<!-- folhas no varal -->
+<path fill="none" stroke="#5c1f10" stroke-width="3" d="M0 30c70 26 170 26 240 0"/>
+<g><path fill="#fff7e4" d="M14 37l34 8-7 42-34-7z"/><path fill="#fff7e4" d="M196 46l33-9 9 42-34 8z"/>
+<g fill="none" stroke="#7a4a35" stroke-width="3.500"><path d="M19 49l20 4M17 58l20 4M15 67l14 3M205 56l20-5M207 65l20-5M209 74l13-3"/></g>
+<g fill="#f2b632"><rect x="28" y="36" width="6" height="13" rx="2"/><rect x="209" y="36" width="6" height="13" rx="2"/></g></g>
+<!-- a prensa -->
+<g>
+<path fill="#5c2413" d="M50 74h22v184H50zM168 74h22v184h-22z"/><path fill="#7d361d" d="M50 74h14v184H50zM168 74h14v184h-14z"/>
+<rect x="38" y="60" width="164" height="28" rx="6" fill="#7d361d"/><rect x="38" y="60" width="164" height="11" rx="5" fill="#9c4a28"/>
+<path fill="#5c2413" d="M34 252h54v14H34zM152 252h54v14h-54z"/>
+<rect x="108" y="84" width="24" height="54" fill="#d9a441"/><path fill="none" stroke="#9a6a1c" stroke-width="5" d="M108 98l24-8M108 112l24-8M108 126l24-8"/>
+<path fill="none" stroke="#3b1a12" stroke-width="9" stroke-linecap="round" d="M120 122l66 16"/><circle cx="190" cy="139" r="9" fill="#e8394d"/>
+<rect x="78" y="138" width="84" height="18" rx="4" fill="#3b1a12"/><rect x="78" y="138" width="84" height="7" rx="3" fill="#63301f"/>
+<path fill="#fff7e4" d="M82 176h86l12 24H70z"/><path fill="#f1dfbd" d="M70 200h110v5H70z"/>
+<g fill="#3b1a12" font-family="Fredoka,sans-serif" font-weight="700" font-size="25"><text x="90" y="197">A</text><text x="116" y="197">B</text><text x="141" y="197">C</text></g>
+<rect x="42" y="205" width="156" height="17" rx="4" fill="#9c4a28"/><rect x="42" y="215" width="156" height="7" rx="3" fill="#5c2413"/>
+</g>
+<!-- a Bolinha, de boina -->
+<use href="#capa-bolinha" transform="translate(12 178) scale(.96)"/>
+<path fill="#1f7a6d" d="M27 194c2-20 24-28 46-21 18 5 26 16 21 25-18-8-44-10-67-4z"/><path fill="#15594f" d="M27 194c22-8 48-5 67 4-2 4-6 5-10 4-17-7-36-8-52-3-4 1-6-2-5-5z"/><circle cx="62" cy="169" r="4.500" fill="#15594f"/>
+<!-- os tipos -->
+<g font-family="Fredoka,sans-serif" font-weight="700" font-size="24" fill="#5c2413"><g transform="rotate(-9 152 268)"><rect x="132" y="248" width="38" height="38" rx="5" fill="#b9831f"/><rect x="132" y="244" width="38" height="36" rx="5" fill="#f7c74f"/><text x="143" y="271">R</text></g><g transform="rotate(8 196 270)"><rect x="178" y="250" width="38" height="38" rx="5" fill="#b9831f"/><rect x="178" y="246" width="38" height="36" rx="5" fill="#ffe08a"/><text x="189" y="273">G</text></g></g>

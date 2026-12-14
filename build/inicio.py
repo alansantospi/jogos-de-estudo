@@ -5,7 +5,7 @@ O índice é o único lugar que enxerga as quatro matérias, então é ali que
 moram o seletor de aluno e o histórico. Ele lê o localStorage dos quatro
 jogos — mesma origem — em vez de manter uma cópia própria.
 """
-import io, json, re, sys
+import glob, io, json, os, re, sys
 sys.path.insert(0, "build")
 import icons, diversao, tema_css
 
@@ -44,6 +44,25 @@ for n in USADOS:
 
 sprite = "".join('<symbol id="i-%s" viewBox="0 0 24 24">%s</symbol>' % (n, SPRITE[n]) for n in USADOS)
 
+def _capas(html):
+    """A capa ilustrada de um jogo pronto é `build/capas/<classe do cartão>.svg`,
+    desenhada em 240 x 300. O desenho entra uma vez no sprite e o cartão ganha
+    um `.capa`; jogo sem arquivo continua com o desenho de linha."""
+    desenhos = []
+    for arq in sorted(glob.glob("build/capas/*.svg")):
+        nome = os.path.basename(arq)[:-4]
+        arte = re.sub(r"<!--.*?-->|\n", "", io.open(arq, encoding="utf-8").read())
+        if nome.startswith("_"):            # peça usada pelas capas, já com id
+            desenhos.append(arte)
+            continue
+        desenhos.append('<g id="capa-%s" stroke="none">%s</g>' % (nome, arte))
+        html, n = re.subn(r'(<li class="%s"><a class="jogo" [^>]*>\s*)(<svg class="marca")' % re.escape(nome),
+                          r'\1<svg class="capa" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+                          r'<use href="#capa-%s"/></svg>\2' % nome, html)
+        if n != 1:
+            raise SystemExit("build/capas/%s.svg: não achei o cartão dela em _inicio.html" % nome)
+    return html, "".join(desenhos)
+
 def _selos(tokens):
     """O selo de matéria leva texto branco no claro e o fundo escuro no escuro
     (`_inicio_extra.css`). Mede cada matéria nos dois temas: o branco sobre a
@@ -67,7 +86,8 @@ def _selos(tokens):
 _selos(tokens)
 
 html = html.replace("/*TOKENS*/", tema_css.aplicar(tokens + extra) + diversao.bicho_css())
-html = html.replace("/*SPRITE*/", sprite)
+html, capas = _capas(html)
+html = html.replace("/*SPRITE*/", sprite + capas)
 html = html.replace("/*MISSOES*/", "const MISSOES = " + json.dumps(missoes, ensure_ascii=False) + ";")
 # As cores dos jogos criados: as mesmas com que `_montar_jogo.js` os monta.
 montar = io.open("build/_montar_jogo.js", encoding="utf-8").read()

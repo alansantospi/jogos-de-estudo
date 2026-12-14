@@ -1,0 +1,17 @@
+<rect width="240" height="300" fill="#7a580b"/><path fill="#96700f" d="M0 0h240v226H0z"/>
+<g fill="#b08521"><path d="M0 0h240v12H0z"/><circle cx="34" cy="102" r="30"/><circle cx="214" cy="176" r="26"/></g>
+<g stroke="#b08521" stroke-width="13"><path d="M34 62v80M-6 102h80M6 74l56 56M6 130l56-56M214 140v72M178 176h72M189 151l50 50M189 201l50-50"/></g><circle cx="34" cy="102" r="12" fill="#96700f"/><circle cx="214" cy="176" r="11" fill="#96700f"/>
+<!-- o guindaste -->
+<path fill="#3d2a52" d="M0 24h240v16H0z"/><path fill="#57407a" d="M0 24h240v6H0z"/><rect x="140" y="18" width="44" height="28" rx="6" fill="#f0476a"/><path fill="#c92b4b" d="M140 36h44v4c0 4-3 6-6 6h-32c-3 0-6-2-6-6z"/>
+<path stroke="#3d2a52" stroke-width="5" d="M162 46v22"/><path fill="none" stroke="#3d2a52" stroke-width="5" stroke-linejoin="round" d="M130 94l32-28 32 28"/>
+<g font-family="Fredoka,sans-serif" font-weight="700" text-anchor="middle">
+<g transform="rotate(5 162 112)"><rect x="126" y="92" width="72" height="50" rx="9" fill="#158a88"/><rect x="126" y="88" width="72" height="47" rx="9" fill="#2ec4b6"/><text x="162" y="123" font-size="33" fill="#073f42">EI</text></g>
+<!-- a esteira -->
+<rect x="12" y="180" width="112" height="50" rx="9" fill="#c9472f"/><rect x="12" y="175" width="112" height="48" rx="9" fill="#ff7a59"/><text x="68" y="210" font-size="33" fill="#4d140b">CANT</text></g>
+<rect y="228" width="240" height="22" rx="4" fill="#3d2a52"/><rect y="228" width="240" height="8" fill="#57407a"/><g fill="#b9a5da"><circle cx="20" cy="243" r="5"/><circle cx="60" cy="243" r="5"/><circle cx="100" cy="243" r="5"/><circle cx="140" cy="243" r="5"/><circle cx="180" cy="243" r="5"/><circle cx="220" cy="243" r="5"/></g>
+<path fill="#5c4108" d="M0 250h240v50H0z"/><path fill="#3d2a52" d="M26 250h16v50H26zM198 250h16v50h-16z"/>
+<!-- a Bolinha, de capacete -->
+<use href="#capa-bolinha" transform="translate(120 166) scale(1.08)"/>
+<path fill="#fff1dc" d="M128 190c2-28 20-42 46-42s44 14 46 42z"/><path fill="#e0c9a6" d="M196 153c15 6 23 19 24 37h-24c5-13 5-26 0-37z"/><path fill="#f0476a" d="M165 144h18l3 46h-24z"/><rect x="118" y="186" width="112" height="10" rx="5" fill="#fff1dc"/><path fill="#e0c9a6" d="M119 191h110c0 3-2 5-4 5H123c-2 0-4-2-4-5z"/>
+<!-- a chave -->
+<g transform="rotate(-38 96 262)"><path fill="#d9dbe8" d="M62 256h62v13H62z"/><path fill="#d9dbe8" d="M120 248c10-8 24-6 30 3l-15 4v14l15 4c-6 9-20 11-30 3-6-6-8-20 0-28z"/><path fill="#a6a9c4" d="M62 263h62v6H62z"/></g>

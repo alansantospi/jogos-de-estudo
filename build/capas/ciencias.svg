@@ -1,0 +1,27 @@
+<rect width="240" height="300" fill="#04515a"/>
+<path fill="#066670" d="M0 0h240v88C190 120 150 92 98 122S30 168 0 160z"/>
+<path fill="#087d84" d="M0 0h240v34C196 70 148 40 100 66S34 98 0 92z"/>
+<g fill="#fff"><circle cx="24" cy="34" r="2"/><circle cx="62" cy="62" r="1.500"/><circle cx="96" cy="20" r="2"/><circle cx="222" cy="140" r="2"/><circle cx="30" cy="128" r="2.200"/><circle cx="206" cy="184" r="1.600"/><circle cx="56" cy="176" r="1.500"/><circle cx="132" cy="44" r="1.500"/><circle cx="18" cy="198" r="1.600"/><circle cx="226" cy="26" r="1.500"/></g>
+<g fill="#ffe27a"><path d="M40 74l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M206 156l2.500 6.500 6.500 2.500-6.500 2.500-2.500 6.500-2.500-6.500-6.500-2.500 6.500-2.500z"/></g>
+<g transform="translate(22 -10) scale(.94)">
+<circle cx="186" cy="78" r="50" fill="#fff" opacity=".1"/>
+<circle cx="186" cy="78" r="38" fill="#ffedb0"/>
+<path fill="#f0c766" d="M212 50a38 38 0 1 1-58 48 42 42 0 0 0 58-48z"/>
+<g fill="#e2b452"><circle cx="176" cy="64" r="7"/><circle cx="198" cy="88" r="9"/><circle cx="172" cy="94" r="5"/><circle cx="196" cy="58" r="4"/></g>
+</g>
+<circle cx="112" cy="372" r="156" fill="#fff" opacity=".12"/>
+<circle cx="112" cy="372" r="144" fill="#2c9bf0"/>
+<path fill="#7ddc7a" d="M10 271c20-18 46-30 70-35 14 5 6 15-5 18-13 4-6 16-22 20-12 3-10 18-22 26H0v-18zM132 229c26 4 56 18 76 38 8 14-4 18-14 12-12-8-22 2-32-6-9-8-2-16-14-20-14-5-30-18-16-24zM88 284c14-10 34-6 40 4 3 6 0 9-2 12H82c-2-6 0-11 6-16z"/>
+<path fill="#156fc4" opacity=".35" d="M240 300V304L229 288C206 258 176 238 140 230c44 18 72 42 84 70z"/>
+<g fill="#fff"><circle cx="52" cy="252" r="14"/><circle cx="70" cy="240" r="17"/><circle cx="86" cy="254" r="13"/><circle cx="36" cy="262" r="10"/><rect x="34" y="252" width="62" height="18" rx="9"/></g>
+<g transform="translate(100 160) rotate(28) scale(.96)">
+<path fill="#ff8a1f" d="M-19 58C-20 82-8 92 0 112 8 92 20 82 19 58z"/><path fill="#ffe27a" d="M-10 58C-11 72-4 80 0 92 4 80 11 72 10 58z"/>
+<path fill="#d8354f" d="M-34 18C-56 32-60 52-56 70c8-10 18-13 28-14zM34 18C56 32 60 52 56 70c-8-10-18-13-28-14z"/>
+<path fill="#fff7e8" d="M0-86C28-62 38-34 38-4c0 24-6 44-14 58h-48C-32 40-38 20-38-4c0-30 10-58 38-82z"/>
+<path fill="#e3d3c4" d="M0-86C28-62 38-34 38-4c0 24-6 44-14 58H6C18 30 24 6 20-24 17-50 10-70 0-86z"/>
+<path fill="#f04a5e" d="M0-86c14 12 23 25 29 39C12-40-12-40-29-47-23-61-14-74 0-86z"/><path fill="#d8354f" d="M0-86c14 12 23 25 29 39-5 2-10 3-15 4C13-60 8-74 0-86z"/>
+<rect x="-25" y="51" width="50" height="11" rx="4" fill="#0b3d46"/>
+<circle cy="-3" r="29" fill="#f2b632"/><circle cy="-3" r="23.500" fill="#0b3d46"/>
+<g transform="rotate(-28 0 -3)"><use href="#capa-bolinha" transform="translate(-23.500 -26) scale(.47)"/></g>
+<path fill="#fff" opacity=".3" d="M-19-12c4-9 11-13 18-13l-13 20z"/>
+</g>

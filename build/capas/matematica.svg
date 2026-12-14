@@ -1,0 +1,15 @@
+<rect width="240" height="300" fill="#5a22b0"/><path fill="#6f30cc" d="M0 0h240v232H0z"/>
+<path stroke="#8a52e0" stroke-width="1.500" d="M24 0v232M54 0v232M84 0v232M114 0v232M144 0v232M174 0v232M204 0v232M234 0v232M0 22h240M0 52h240M0 82h240M0 112h240M0 142h240M0 172h240M0 202h240"/>
+<!-- o que o compasso desenha -->
+<path fill="#8a52e0" d="M130 188a78 78 0 1 1 0-1z" transform="translate(44 -62)"/><circle cx="96" cy="126" r="78" fill="#8a52e0"/><circle cx="96" cy="126" r="78" fill="none" stroke="#7df0cf" stroke-width="5" stroke-dasharray="13 9" stroke-linecap="round"/>
+<path fill="#4a1a96" d="M0 232h240v68H0z"/><path fill="#6328bd" d="M0 232h240v7H0z"/>
+<!-- a régua -->
+<g transform="rotate(-7 120 262)"><rect x="-16" y="250" width="280" height="34" rx="4" fill="#c98a1b"/><rect x="-16" y="246" width="280" height="33" rx="4" fill="#ffd23f"/><path stroke="#6b4505" stroke-width="3" d="M4 247v15M20 247v9M36 247v9M52 247v15M68 247v9M84 247v9M100 247v15M116 247v9M132 247v9M148 247v15M164 247v9M180 247v9M196 247v15M212 247v9M228 247v9"/></g>
+<!-- o compasso -->
+<g><path fill="#d9dbe8" d="M160 52l14 4-30 152-8 24-1-27z"/><path fill="#a6a9c4" d="M167 54l7 2-30 152-8 24z"/><path fill="#e9eaf5" d="M162 56l14-4 42 142-12 4z"/><path fill="#a6a9c4" d="M169 54l7-2 42 142-6 2z"/><path fill="#f0476a" d="M204 190l16-5 8 26-5 17-11-12z"/><path fill="#1d2257" d="M219 217l4 11-7-7z"/><path fill="#f2b632" d="M148 118l48-1v10l-50 1z"/><rect x="161" y="18" width="14" height="30" rx="6" fill="#f2b632"/><circle cx="168" cy="54" r="17" fill="#2ec4b6"/><circle cx="168" cy="54" r="7" fill="#0b5c58"/></g>
+<!-- os sólidos e a Bolinha -->
+<path fill="#ff7a59" d="M44 178h72v66H44z"/><path fill="#ffa07f" d="M44 178l20-18h72l-20 18z"/><path fill="#c9472f" d="M116 178l20-18v66l-20 18z"/>
+<use href="#capa-bolinha" transform="translate(38 76) scale(1.02)"/>
+<g transform="rotate(-9 89 78)"><path fill="#7df0cf" d="M89 26l32 56H57z"/><path fill="#3fc7a2" d="M89 26l32 56H98z"/><path fill="#fff1dc" d="M55 78h68v8H55z"/><circle cx="89" cy="26" r="6" fill="#ffd23f"/></g>
+<path fill="#7df0cf" d="M22 194l28 52H-6z"/><path fill="#3fc7a2" d="M22 194l28 52H28z"/>
+<path fill="#54b6ff" d="M158 214h32v32c0 9-32 9-32 0z"/><path fill="#2b86d1" d="M180 214h10v32c0 3-4 5-10 6z"/><ellipse cx="174" cy="214" rx="16" ry="6" fill="#a5dbff"/>

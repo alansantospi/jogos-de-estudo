@@ -1,0 +1,11 @@
+<!-- A Bolinha, a personagem de todas as capas. Caixa de 100 x 100, centro em 50,50. -->
+<g id="capa-bolinha">
+<path fill="#3d4fc4" d="M27 82c-8 1-12 5-11 9 1 5 22 4 23-2zM73 82c8 1 12 5 11 9-1 5-22 4-23-2z"/>
+<path fill="#6c84ff" d="M50 10c25 0 41 18 41 40S75 89 50 89 9 72 9 50s16-40 41-40z"/>
+<path fill="#4f65e6" d="M85 31c4 6 6 12 6 19 0 22-16 39-41 39-18 0-31-9-37-22 8 8 19 12 31 12 25 0 43-19 41-48z"/>
+<ellipse fill="#b9c6ff" cx="32" cy="25" rx="11" ry="6" transform="rotate(-28 32 25)"/>
+<circle fill="#1d2257" cx="35" cy="48" r="7"/><circle fill="#1d2257" cx="65" cy="48" r="7"/>
+<circle fill="#fff" cx="37.500" cy="45" r="2.600"/><circle fill="#fff" cx="67.500" cy="45" r="2.600"/>
+<ellipse fill="#ff8fb8" cx="23" cy="61" rx="7" ry="4.500"/><ellipse fill="#ff8fb8" cx="77" cy="61" rx="7" ry="4.500"/>
+<path fill="#1d2257" d="M39 59h22c0 9-4 14-11 14s-11-5-11-14z"/><path fill="#ff7c9c" d="M43 69c3-4 11-4 14 0-2 3-4 4-7 4s-5-1-7-4z"/>
+</g>

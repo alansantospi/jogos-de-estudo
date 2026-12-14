@@ -314,6 +314,9 @@ function pintarJogos(){
     e.innerHTML = comecou ? '<span class="so-leitor">' + feitas + " de " + lista.length + " missões</span>" : "";
     e.style.setProperty("--p", Math.max(feitas / (lista.length || 1) * 100, 4) + "%");
     porSelo(e.closest("a.jogo"), seloDoJogo(g, provas, feitas, lista.length));
+    // "Ciências · 8 missões": a conta entra pelo CSS, para o texto da matéria
+    // continuar sendo só a matéria (é por ele que os jogos se agrupam).
+    e.closest("a.jogo").querySelector(".materia").dataset.missoes = lista.length + (lista.length === 1 ? " missão" : " missões");
   });
 
   pintarFileiras();
@@ -585,7 +588,7 @@ function abrirPrevia(a){
   const v = document.createElement("a");
   v.className = "previa"; v.href = href; v.tabIndex = -1; v.setAttribute("aria-hidden", "true");
   v.style.cssText = ["--sol", "--cor", "--pa", "--pt", "--acento"].map(k => k + ":" + css.getPropertyValue(k)).join(";");
-  v.innerHTML = '<span class="previa-arte">' + a.querySelector(".marca").outerHTML + (a.querySelector(".selo") ? a.querySelector(".selo").outerHTML : "") + "</span>"
+  v.innerHTML = '<span class="previa-arte">' + (a.querySelector(".capa") || a.querySelector(".marca")).outerHTML + (a.querySelector(".selo") ? a.querySelector(".selo").outerHTML : "") + "</span>"
     + '<span class="materia">' + txt(".materia") + "</span>"
     + '<span class="nome">' + txt(".nome") + "</span>"
     + (txt(".desc") ? '<span class="desc">' + txt(".desc") + "</span>" : "") + prog
@@ -756,10 +759,11 @@ function pintarAgora(){
       + feitas + " de " + lista.length + " missões</span>";
   }
   const ic = cartao ? cartao.querySelector(".marca use").getAttribute("href") : "#i-livro";
+  const capa = cartao && cartao.querySelector(".capa") ? cartao.querySelector(".capa").outerHTML : "";
   const cor = s.gerado && typeof CORES_JOGO !== "undefined" && typeof corDoJogo === "function"
     ? ' style="--cor-jogo:' + CORES_JOGO[corDoJogo(s.gerado)].valor + '"' : "";
   c.innerHTML = '<ul class="agora-lista"><li class="' + li + (s.criando ? " criando" : "") + '"' + cor + '>'
-    + '<a class="agora" href="' + s.href + '">'
+    + '<a class="agora" href="' + s.href + '">' + capa
     // No celular o bichinho espia pelo canto do cartão e a fala dele é a
     // primeira linha: a saudação separada gastava uma linha inteira.
     + '<span class="agora-bicho" aria-hidden="true">' + bichoSvg("mascoteAgora", bichoEscolhido(sd.n), nivelDoMascote(sd.n), "feliz") + "</span>"

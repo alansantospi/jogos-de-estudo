@@ -1,0 +1,18 @@
+<rect width="240" height="300" fill="#8a1a86"/><path fill="#a5279f" d="M0 0h240v236H0z"/>
+<!-- o mural, na abóbada -->
+<path fill="#6d1170" d="M18 236V112a102 102 0 0 1 204 0v124z"/><path fill="#fff1dc" d="M28 236V112a92 92 0 0 1 184 0v124z"/>
+<path fill="#8fdcf5" d="M28 196v-84a92 92 0 0 1 184 0v62c-34-22-62 2-96-8-34-9-58 4-88 30z"/>
+<circle cx="154" cy="74" r="25" fill="#ffd23f"/><path fill="#ffb02e" d="M170 55a25 25 0 1 1-38 32 29 29 0 0 0 38-32z"/>
+<path fill="none" stroke="#f0476a" stroke-width="11" d="M42 176c4-56 36-92 78-92"/><path fill="none" stroke="#ff9d3c" stroke-width="11" d="M53 178c4-50 32-83 67-83"/><path fill="none" stroke="#ffe27a" stroke-width="11" d="M64 178c4-43 27-72 56-72"/>
+<g fill="#fff"><circle cx="106" cy="94" r="11"/><circle cx="122" cy="86" r="15"/><circle cx="139" cy="95" r="10"/><rect x="95" y="92" width="54" height="14" rx="7"/></g>
+<path fill="#5cc97a" d="M28 192c30-26 56-36 88-26 34 10 62-14 96 8v62H28z"/><path fill="#3fa862" d="M28 214c50-24 96 6 184-22v44H28z"/>
+<g fill="#6d1170"><ellipse cx="150" cy="140" rx="10" ry="8" transform="rotate(-18 150 140)"/><ellipse cx="184" cy="132" rx="10" ry="8" transform="rotate(-18 184 132)"/><path d="M154 138V98l40-9v42h-6v-27l-28 6v28z"/></g>
+<!-- andaime -->
+<path fill="#4a0b4f" d="M0 236h240v64H0z"/><rect y="228" width="240" height="13" fill="#e5a04a"/><rect y="236" width="240" height="6" fill="#a8652a"/>
+<path fill="none" stroke="#7a3c86" stroke-width="7" d="M22 242v58M218 242v58M22 246l98 54M218 246l-98 54"/>
+<!-- a Bolinha e o pincel -->
+<path fill="none" stroke="#c97b35" stroke-width="8" stroke-linecap="round" d="M120 200l27-42"/><path fill="#d9dbe8" d="M140 160l10-15 9 6-10 15z"/><path fill="#f0476a" d="M149 146c0-11 8-13 14-24 5 12 3 22-4 30z"/>
+<use href="#capa-bolinha" transform="translate(40 142)"/>
+<path fill="#fff7e8" d="M62 162c14-13 42-14 56 0l4-18-63-1z"/><path fill="#f3dcbf" d="M60 154c20-8 42-8 61 0l1-10-63-1z"/><path fill="#fff7e8" d="M66 146l25-26 25 26z"/><path fill="#f3dcbf" d="M91 120l25 26H98z"/><path fill="#f0476a" d="M76 136l6-6 5 8-6 6zM99 131l5 5-5 5-5-6z"/>
+<!-- latas -->
+<g><path fill="#c9cbe0" d="M152 196h36v34h-36z"/><path fill="#9a9dbd" d="M176 196h12v34h-12z"/><ellipse cx="170" cy="196" rx="18" ry="5" fill="#f0476a"/><path fill="#f0476a" d="M154 197h12v13c0 6-8 6-8 0v-5c0-3-4-2-4-5z"/><path fill="#e9eaf5" d="M194 204h30v26h-30z"/><path fill="#b4b7d2" d="M214 204h10v26h-10z"/><ellipse cx="209" cy="204" rx="15" ry="4.500" fill="#2ec4b6"/><path fill="#2ec4b6" d="M210 205h10v10c0 5-7 5-7 0z"/></g>
