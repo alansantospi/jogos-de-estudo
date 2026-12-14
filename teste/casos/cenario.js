@@ -33,4 +33,26 @@ if (c.parentElement !== document.querySelector("#end .result")) falhas.push("o l
 show("categories");
 if (document.body.dataset.cena || getComputedStyle(c).display !== "none") falhas.push("o cenário apareceu na lista de missões");
 
+/* As formas do fundo: só onde não há cenário, e com o texto mais claro ainda
+   legível (4,5:1) por cima delas, nos dois temas. */
+const formas = () => getComputedStyle(document.body, "::after").display;
+if (formas() === "none") falhas.push("a lista de missões ficou sem as formas do fundo");
+const tela = Object.assign(document.createElement("canvas"), {width: 1, height: 1}).getContext("2d", {willReadFrequently: true});
+const luz = (...cores) => { tela.clearRect(0, 0, 1, 1); cores.forEach(x => { tela.fillStyle = x; tela.fillRect(0, 0, 1, 1); });
+  const [r, g, b] = [...tela.getImageData(0, 0, 1, 1).data].map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+  return .2126 * r + .7152 * g + .0722 * b; };
+const prova = document.body.appendChild(document.createElement("i"));
+const cor = v => { prova.style.color = v; return getComputedStyle(prova).color; };
+for (const tema of ["claro", "escuro"]) {
+  document.documentElement.dataset.tema = tema;
+  for (const n of [1, 2, 3]) for (const t of ["--texto-2", "--texto-3"]) {
+    const [x, y] = [luz(cor("var(" + t + ")")), luz(cor("var(--fundo)"), cor("var(--tom-" + n + ")"))].sort((a, b) => b - a);
+    const c = (x + .05) / (y + .05);
+    if (!(c >= 4.5)) falhas.push(t + " sobre a forma " + n + " no " + tema + ": " + c.toFixed(2));
+  }
+}
+prova.remove(); delete document.documentElement.dataset.tema;
+show("start");
+if (formas() !== "none") falhas.push("as formas do fundo apareceram junto do cenário");
+
 fim({ok: !falhas.length, detalhes: falhas, resumo: c.dataset.lugar.slice(5) + ": entrada, partida, cartão e fim conferidos"});

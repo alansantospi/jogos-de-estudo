@@ -23,8 +23,8 @@ def bicho_js():
 
 
 def bicho_css():
-    """O bichinho e a figurinha: o visual que os jogos e a página inicial dividem."""
-    return _ler("bicho.css") + _ler("figurinha.css")
+    """O bichinho, a figurinha e as formas do fundo: o visual que os jogos e a página inicial dividem."""
+    return _ler("bicho.css") + _ler("figurinha.css") + _ler("formas.css")
 
 
 def tempo_js():

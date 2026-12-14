@@ -1,0 +1,32 @@
+/* ---------- as formas do fundo ----------
+   Um círculo de cada lado e um quadrado torto, quase transparentes e presos
+   à janela: a página rola por cima. Ficam nas bordas, fora da coluna de
+   leitura. Nas telas do jogo que têm cenário (`data-cena`) elas saem. Na
+   página inicial são rosa e azul; no jogo, a cor dele entra no lugar. */
+:root{--forma-1:var(--materia-solida,oklch(0.60 0.23 345));--forma-2:oklch(0.60 0.19 250);--forma-3:var(--materia-solida,oklch(0.60 0.23 345));--forma-luz:13%}
+body{--tom-1:color-mix(in oklab,var(--forma-1) var(--forma-luz),transparent);--tom-2:color-mix(in oklab,var(--forma-2) var(--forma-luz),transparent);--tom-3:color-mix(in oklab,var(--forma-3) var(--forma-luz),transparent)}
+/* Sem margem larga o texto passa por cima. No claro, o cinza não aguenta fundo
+   mais escuro (4,5:1): a forma fica tão luminosa quanto a página, só colorida. */
+@media (max-width:90rem){
+  :root[data-tema="claro"] body{--tom-1:oklch(from var(--forma-1) .978 .028 h);--tom-2:oklch(from var(--forma-2) .978 .028 h);--tom-3:oklch(from var(--forma-3) .978 .028 h)}
+}
+@media (max-width:90rem) and (prefers-color-scheme:light){
+  :root:not([data-tema="escuro"]) body{--tom-1:oklch(from var(--forma-1) .978 .028 h);--tom-2:oklch(from var(--forma-2) .978 .028 h);--tom-3:oklch(from var(--forma-3) .978 .028 h)}
+}
+body::before,body::after{content:"";position:fixed;z-index:-1;pointer-events:none}
+body::before{inset:0;background:
+  radial-gradient(circle 9rem at -2.5rem 46%,var(--tom-1) 99%,transparent),
+  radial-gradient(circle 13rem at calc(100% + 4rem) 64%,var(--tom-2) 99%,transparent)}
+body::after{width:7.5rem;height:7.5rem;top:15vh;right:max(1.5rem,calc(50vw - 46rem));border-radius:1.1rem;rotate:-24deg;
+  background:var(--tom-3)}
+:root[data-tema="escuro"]{--forma-luz:20%}
+@media (prefers-color-scheme:dark){:root:not([data-tema="claro"]){--forma-luz:20%}}
+body[data-cena]::before,body[data-cena]::after{display:none}
+/* No celular não sobra margem: menores, e o quadrado sai pela borda. */
+@media (max-width:44rem){
+  body::before{background:
+    radial-gradient(circle 5.5rem at -2rem 52%,var(--tom-1) 99%,transparent),
+    radial-gradient(circle 7.5rem at calc(100% + 3rem) 78%,var(--tom-2) 99%,transparent)}
+  body::after{width:5rem;height:5rem;top:12vh;right:-1.75rem;border-radius:.9rem}
+}
+@media print{body::before,body::after{display:none}}
