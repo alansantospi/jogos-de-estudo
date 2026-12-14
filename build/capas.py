@@ -45,3 +45,22 @@ def desenhos(jogos=True):
 
 def js():
     return io.open(os.path.join(os.path.dirname(PASTA), "_capa.js"), encoding="utf-8").read()
+
+
+def lugar_js():
+    """A escolha do lugar pelo título, recortada de `_capa.js`."""
+    return js().split("/*LUGAR>*/")[1].split("/*<LUGAR*/")[0]
+
+
+def lugares():
+    """Os cenários de dentro do jogo. O chapéu é o da capa: o primeiro grupo
+    depois de FRENTE, levado da caixa dela para a do bichinho do jogo."""
+    r = {}
+    for a in sorted(glob.glob(os.path.join(os.path.dirname(PASTA), "..", "motor", "cenarios", "*.svg"))):
+        nome = os.path.basename(a)[:-4]
+        chapeu = _ler("cenario-" + nome).split("<!--FRENTE-->")[1].strip().split("\n")[0]
+        if not re.match(r"<g>.*</g>$", chapeu):
+            raise SystemExit("build/capas/cenario-%s.svg: o chapéu tem de ser o primeiro <g> depois de FRENTE" % nome)
+        r[nome] = {"desenho": _limpo(io.open(a, encoding="utf-8").read()),
+                   "chapeu": '<g transform="translate(32 36) scale(.485) translate(-120 -197)">%s</g>' % chapeu}
+    return r

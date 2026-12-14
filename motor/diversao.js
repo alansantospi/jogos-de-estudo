@@ -270,6 +270,7 @@ function mascoteParado(onde, sufixo, estado, fala){
     const m = linha.querySelector("svg");
     m.setAttribute("class", "mascote " + estado + (estado === "fogo" ? " em-fogo" : "") + " pula");
     linha.querySelector(".mascote-fala").textContent = fala;
+    if(typeof _bichoNaCena === "function") _bichoNaCena(onde);
   }catch(e){}
 }
 

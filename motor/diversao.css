@@ -190,3 +190,8 @@ header .subtitle{display:none}
 /* Sem aluno escolhido: o botão de perfil tem o peso dos outros da faixa. */
 .perfil-btn.sem-perfil{background:rgba(255,255,255,.22);border-color:transparent}
 .perfil-btn.sem-perfil svg{width:20px;height:20px}
+
+/* A frase do resultado usava a cor de texto da faixa colorida: branca, sumia no tema claro. */
+#endText{color:var(--texto-2);opacity:1;font-size:var(--t-md)}
+/* O ✓ e o ✗ entram no canto da alternativa: o texto longo passava por baixo. */
+#quiz :is(.answer.correct,.answer.wrong){padding-right:3.25rem}

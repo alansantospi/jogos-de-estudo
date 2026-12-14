@@ -4,6 +4,7 @@
    do aluno e, em adesivos, os desenhos que mais aparecem nas questões. Os
    que servem para qualquer assunto só entram se faltar. Nada do banco vira
    marcação: o nome do desenho precisa existir no sprite. */
+/*LUGAR>*/
 function grupoDe(texto){
   const t = String(texto || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
   if(/^(lingua portuguesa|portugues|gramatica|redacao|literatura|ortografia)/.test(t)) return "portugues";
@@ -37,6 +38,7 @@ function cenarioDe(materia, titulo){
   const lugar = _LUGARES.find(([, grupos, re]) => (semMateria || grupos.includes(base)) && re.test(t));
   return lugar ? lugar[0] : base;
 }
+/*<LUGAR*/
 const _DESENHO_GERAL = new Set(["livro", "pergunta", "letras", "lapis", "escrever", "lampada", "alvo", "pessoa", "pessoas",
   "estrela", "check", "xis", "mais", "jornal", "pasta", "fala", "cabeca", "numeros", "controle", "remendo", "trofeu"]);
 const _ADESIVOS = [{x: 48, y: 108, r: -10, c: "#ffd23f"}, {x: 192, y: 108, r: 9, c: "#7df0cf"}, {x: 120, y: 78, r: -3, c: "#ff9d7a"}];

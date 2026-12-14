@@ -107,6 +107,7 @@ def montar(arq, p):
     s = s.replace("/*%NOMES%*/", C._bloco_nomes(jogo))
     s = s.replace("/*%TRAILS%*/", C._bloco_trilhas(jogo))
     s = diversao.embutir(s)
+    s = s.replace("<!--%CENA%-->", "")   # só os jogos criados têm lugar, por ora
     s = s.replace("<!--%SPRITE%-->", _sprite(s, jogo))
 
     for campo, marca in (("patente", "%PATENTE%"), ("cor", "%COR%"), ("titulo", "%TITULO%"),

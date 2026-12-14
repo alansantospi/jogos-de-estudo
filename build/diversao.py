@@ -53,7 +53,7 @@ def envio_js():
 def embutir(molde):
     if molde.count(MARCA) != 1:
         raise SystemExit("molde sem %s (ou com mais de um)" % MARCA)
-    bloco = ("<style>" + bicho_css() + _ler("diversao.css") + "</style>\n<script>"
-             + conquistas_js() + "\n" + bicho_js() + "\n" + _ler("diversao.js") + "\n"
+    bloco = ("<style>" + bicho_css() + _ler("diversao.css") + _ler("cenario.css") + "</style>\n<script>"
+             + conquistas_js() + "\n" + bicho_js() + "\n" + _ler("diversao.js") + "\n" + _ler("cenario.js") + "\n"
              + _ler("progresso.js") + "\n" + envio_js() + "</script>")
     return molde.replace(MARCA, bloco)

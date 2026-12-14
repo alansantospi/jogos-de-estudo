@@ -103,4 +103,33 @@ for (let k = 0; k < 40; k++) {
 if (vistas < 6) falhas.push("a trilha passou por só " + vistas + " questões");
 if (!/^gerado_0f8e9a2b1c3d_progress_v1/.test(STORE)) falhas.push("chave do progresso: " + STORE);
 
+/* O cenário: este jogo não tem lugar no título, então o fundo é liso; com
+   um lugar, ele vem com chapéu, cresce só com acertos e vai para o fim. */
+if (document.getElementById("cena")) falhas.push("jogo sem lugar ganhou cenário");
+if (mjCena({materia: "Ciências", titulo: "Plantas"}, CENAS) !== "" || mjCena({materia: "História", titulo: "Migração"}, null) !== "")
+  falhas.push("cenário onde não devia haver");
+for (const [m, t, l] of [["História", "Migração", "cais"], ["Ciências", "Vírus", "microbios"]]) {
+  document.getElementById("cena")?.remove();
+  document.body.insertAdjacentHTML("afterbegin", mjCena({materia: m, titulo: t}, CENAS));
+  const c = document.getElementById("cena"), p = () => parseFloat(getComputedStyle(c).getPropertyValue("--p"));
+  if (c?.dataset.lugar !== l) { falhas.push("lugar de " + t + ": " + c?.dataset.lugar); continue; }
+  _goHome();
+  if (document.body.dataset.cena !== "start" || p() !== 1) falhas.push(l + ": a entrada não mostra o lugar inteiro");
+  if (!c.querySelector(".cena-bicho .mascote.vestido .m-corpo > g:last-child path")) falhas.push(l + ": o bichinho ficou sem chapéu");
+  _startCategory("celula");
+  if (document.body.dataset.cena !== "quiz" || p() !== 0) falhas.push(l + ": a partida não começa do zero");
+  const desenho = () => getComputedStyle(document.getElementById("illustration"), "::after").animationName;   // a opacidade, no primeiro instante, ainda é 0
+  if (document.body.dataset.lugar !== l || desenho() !== "none") falhas.push(l + ": o cartão já nasce carimbado");
+  resolve(true, ""); const um = p();
+  if (desenho() !== "c-carimba") falhas.push(l + ": o acerto não carimbou o cartão");
+  resolve(false, "");
+  if (desenho() !== "none") falhas.push(l + ": o erro carimbou o cartão");
+  if (!(um > 0) || p() !== um) falhas.push(l + ": acerto " + um + ", depois do erro " + p());
+  hits = 99; updateHud(); if (p() !== 1) falhas.push(l + ": passou do fim: " + p());
+  endGame();
+  if (c.parentElement !== document.querySelector("#end .result") || !c.querySelector(".mascote-fala").textContent) falhas.push(l + ": o lugar não foi para o resultado");
+  show("categories");
+  if (document.body.dataset.cena || getComputedStyle(c).display !== "none") falhas.push(l + ": o cenário apareceu na lista de missões");
+}
+
 fim({ok: !falhas.length, detalhes: falhas, resumo: vistas + " questões e a lição montadas no navegador"});

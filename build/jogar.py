@@ -11,7 +11,7 @@ import io, json, os, re, sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RAIZ, "build"))
-import icons, licao, diversao
+import capas, icons, licao, diversao
 
 ler = lambda *p: io.open(os.path.join(RAIZ, *p), encoding="utf-8").read()
 
@@ -37,6 +37,9 @@ html = html.replace("/*%MOLDE%*/", json.dumps(molde, ensure_ascii=False).replace
 html = html.replace("/*%LICAO%*/", json.dumps({"css": licao.CSS, "js": licao.JS},
                                               ensure_ascii=False).replace("</", "<\\/"))
 montar = ler("build", "_montar_jogo.js")
+# Os lugares por dentro do jogo (motor/cenarios/) e a escolha deles, a mesma da capa.
+html = html.replace("/*%LUGARES%*/", "const CENAS = " + json.dumps(capas.lugares(), ensure_ascii=False).replace("</", "<\\/")
+                    + ";\n" + capas.lugar_js())
 if re.search(r"</script", montar, re.I):
     raise SystemExit("build/_montar_jogo.js: o texto </script fecharia a tag que o recebe")
 html = html.replace("/*%MONTAR%*/", montar)
