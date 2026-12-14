@@ -1,0 +1,13 @@
+/* O líquido do frasco sobe com os acertos. */
+.liquido{transform:translateY(calc((1 - var(--p)) * 104px));transition:transform 1.2s}
+/* prancheta de laboratório: presilha, béquer e o termômetro que sobe */
+&{--moldura:linear-gradient(160deg,#b9c2d8,#8d99b5);
+  --quadro:linear-gradient(color-mix(in oklab,#bdeaff 70%,var(--materia-solida)) 0 30%,color-mix(in oklab,var(--materia-solida) 55%,#3ecf97) 30% 36%,var(--materia-solida) 36%);--quadro-r:10px 10px 34px 34px;
+  --anda:@svg(0 0 44 36|<g fill="none" stroke="#1d2257" stroke-width="5"><ellipse cx="22" cy="18" rx="19" ry="7"/><ellipse cx="22" cy="18" rx="19" ry="7" transform="rotate(60 22 18)"/><ellipse cx="22" cy="18" rx="19" ry="7" transform="rotate(120 22 18)"/></g><g fill="none" stroke="#7df0cf" stroke-width="2.500"><ellipse cx="22" cy="18" rx="19" ry="7"/><ellipse cx="22" cy="18" rx="19" ry="7" transform="rotate(60 22 18)"/><ellipse cx="22" cy="18" rx="19" ry="7" transform="rotate(120 22 18)"/></g><circle cx="22" cy="18" r="5" fill="#f0476a" stroke="#1d2257" stroke-width="2"/>)svg@;
+  --marca:@svg(0 0 100 100|<g stroke="#fff" stroke-width="2"><circle cx="24" cy="20" r="9" fill="#7df0cf"/><circle cx="44" cy="9" r="6" fill="#ffd23f"/><circle cx="66" cy="18" r="10" fill="#3ecf97"/><circle cx="84" cy="8" r="5" fill="#ff7a9c"/><circle cx="84" cy="72" r="8" fill="#ffd23f"/><circle cx="16" cy="76" r="7" fill="#ff7a9c"/></g>)svg@}
+& .question-card::before{content:"";display:block;position:absolute;left:50%;top:-1.35rem;width:8rem;height:2rem;margin-left:-4rem;background:@svg(0 0 128 32|<path fill="#6d7b95" d="M44 12a20 12 0 0 1 40 0h28a10 10 0 0 1 10 10v10H6V22a10 10 0 0 1 10-10z"/><circle cx="64" cy="11" r="5" fill="#e6ecf5"/><path fill="#e6ecf5" fill-opacity=".6" d="M16 17h96a4 4 0 0 1 0 4H16a4 4 0 0 1 0-4z"/>)svg@ center/contain no-repeat}
+& .track{height:1rem;border:3px solid #b9c2d8;background:var(--fundo)}
+& .fill{background:linear-gradient(#ff8fa3,#f0476a 45%)}
+& .stage{border-radius:4px;border-left:6px solid #3ecf97}
+& .illustration::before{box-shadow:inset 0 0 0 6px color-mix(in oklab,#bdeaff 85%,var(--materia-solida))}
+& .answer .letra{border-radius:10px 10px 50% 50%/10px 10px 36% 36%}

@@ -287,7 +287,7 @@ const corDoJogo = jogo => jogo && Object.hasOwn(CORES_JOGO, jogo.cor) ? jogo.cor
 function mjCena(jogo, cenas){
   const lugar = cenas && typeof cenarioDe === "function" ? cenarioDe(jogo.materia, jogo.titulo) : "";
   if(!cenas || !Object.hasOwn(cenas, lugar)) return "";
-  return '<div id="cena" class="cena" data-lugar="' + lugar + '"><svg class="lugar" viewBox="0 0 1440 420" aria-hidden="true" focusable="false">'
+  return '<div id="cena" class="cena" data-lugar="' + lugar + '"><style>' + cenas[lugar].css + '</style><svg class="lugar" viewBox="0 0 1440 420" aria-hidden="true" focusable="false">'
     + cenas[lugar].desenho + '</svg><div class="cena-bicho"></div><template id="cenaChapeu"><svg>' + cenas[lugar].chapeu + "</svg></template></div>";
 }
 function montarJogo(molde, jogo, id, pecas, cenas){

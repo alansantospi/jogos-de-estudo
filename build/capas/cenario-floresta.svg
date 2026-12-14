@@ -9,6 +9,7 @@
 <g><path fill="#fff" d="M30 112c2-16 24-20 32-6 14-4 24 8 18 20H24c-10-2-6-16 6-14z"/><path stroke="#bdeaff" stroke-width="4" stroke-linecap="round" d="M36 134l-4 10M52 134l-4 10M68 134l-4 10"/></g>
 <path fill="#4fae5c" d="M0 246c60-10 180-10 240 0v30H0z"/>
 <!--FRENTE-->
+<!--CHAPEU-->
 <g><path fill="#7ccb62" d="M72 168c2-34 22-48 48-48s46 14 48 48c-30-9-66-9-96 0z"/><path fill="#4fae5c" d="M142 124c16 8 25 22 26 44-8-2-16-4-24-5 6-14 5-28-2-39z"/><path fill="#2f7d45" d="M72 156c30-10 66-10 96 0l1 13c-30-9-68-9-98 0z"/><g transform="translate(152 150)" fill="#ff7a9c"><circle cx="0" cy="-8" r="6.500"/><circle cx="8" cy="-2" r="6.500"/><circle cx="5" cy="7" r="6.500"/><circle cx="-5" cy="7" r="6.500"/><circle cx="-8" cy="-2" r="6.500"/><circle r="5" fill="#ffd23f"/></g></g>
 <path fill="#54b6ff" d="M0 264c50-8 190-8 240 0v36H0z"/><path fill="none" stroke="#bdeaff" stroke-width="4" stroke-linecap="round" d="M84 272h28M132 268h22M100 286h34M156 282h20"/>
 <path fill="#4fae5c" d="M0 240c34-6 62 4 74 22-18 8-34 22-38 38H0zM240 240c-30-6-56 4-66 20 16 8 30 22 34 40h32z"/>

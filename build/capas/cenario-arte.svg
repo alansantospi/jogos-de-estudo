@@ -4,6 +4,7 @@
 <circle cx="120" cy="160" r="92" style="fill:color-mix(in oklch,var(--sol) 68%,white)"/>
 <g fill="#ffd23f"><path d="M16 140c8-12 24-8 26 4s-10 16-8 26-16 8-20-4-4-18 2-26z"/></g><circle cx="48" cy="180" r="5" fill="#ffd23f"/><path fill="#7df0cf" d="M204 138c14-6 28 4 26 18s-14 8-18 16-18 2-18-12 2-18 10-22z"/><circle cx="196" cy="188" r="5" fill="#7df0cf"/>
 <!--FRENTE-->
+<!--CHAPEU-->
 <g><path fill="#e8394d" d="M72 170c0-32 24-48 56-44 28 4 42 22 36 40-28-12-62-12-92 4z"/><path fill="#b8243a" d="M72 170c30-16 64-16 92-4-1 6-5 8-11 7-24-8-50-7-72 2-6 2-10 0-9-5z"/><path stroke="#b8243a" stroke-width="6" stroke-linecap="round" d="M124 126l3-9"/></g>
 <rect y="244" width="240" height="56" style="fill:color-mix(in oklch,var(--sol) 50%,black)"/><rect y="240" width="240" height="13" fill="#e5a04a"/><rect y="248" width="240" height="5" fill="#a8652a"/>
 <g><path fill="#c97b35" d="M14 178h5l-3 66h-6zM58 178h5l6 66h-6z"/><rect x="6" y="176" width="64" height="50" rx="3" fill="#fff7e8"/><path fill="#8fdcf5" d="M11 181h54v40H11z"/><circle cx="52" cy="193" r="6" fill="#ffd23f"/><path fill="#5cc97a" d="M11 208c14-12 24-8 32-2s14 4 22-2v17H11z"/><path fill="#a8652a" d="M4 226h68v6H4z"/></g>

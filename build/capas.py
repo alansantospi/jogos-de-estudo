@@ -8,7 +8,7 @@
 
 Cada desenho entra uma vez no sprite da página, com id.
 """
-import glob, io, os, re
+import glob, io, os, re, urllib.parse
 
 PASTA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "capas")
 
@@ -52,15 +52,29 @@ def lugar_js():
     return js().split("/*LUGAR>*/")[1].split("/*<LUGAR*/")[0]
 
 
+def _svg_no_css(css):
+    """`@svg(caixa|desenho)svg@` vira imagem embutida. Minúsculo no código dos
+    caracteres: `%3E%` pareceria uma fenda do molde."""
+    def troca(m):
+        svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='%s'>%s</svg>" % (m.group(1), m.group(2).replace('"', "'"))
+        cod = urllib.parse.quote(svg, safe=" ='/:;,()")
+        return 'url("data:image/svg+xml,%s")' % re.sub(r"%[0-9A-F]{2}", lambda x: x.group(0).lower(), cod)
+    return re.sub(r"@svg\(([^|]*)\|(.*?)\)svg@", troca, css, flags=re.S)
+
+
 def lugares():
-    """Os cenários de dentro do jogo. O chapéu é o da capa: o primeiro grupo
-    depois de FRENTE, levado da caixa dela para a do bichinho do jogo."""
+    """Os cenários de dentro do jogo: o desenho, o CSS (nele, `&` é a partida
+    naquele lugar) e o chapéu, que é o da capa: a linha depois de CHAPEU,
+    levada da caixa dela para a do bichinho do jogo."""
+    # [data-lugar] repetido: estas regras vêm antes do CSS comum na página e têm de ganhar dele.
     r = {}
     for a in sorted(glob.glob(os.path.join(os.path.dirname(PASTA), "..", "motor", "cenarios", "*.svg"))):
         nome = os.path.basename(a)[:-4]
-        chapeu = _ler("cenario-" + nome).split("<!--FRENTE-->")[1].strip().split("\n")[0]
-        if not re.match(r"<g>.*</g>$", chapeu):
-            raise SystemExit("build/capas/cenario-%s.svg: o chapéu tem de ser o primeiro <g> depois de FRENTE" % nome)
-        r[nome] = {"desenho": _limpo(io.open(a, encoding="utf-8").read()),
-                   "chapeu": '<g transform="translate(32 36) scale(.485) translate(-120 -197)">%s</g>' % chapeu}
+        m = re.search(r"<!--CHAPEU-->\n(.+)", _ler("cenario-" + nome))
+        if not m:
+            raise SystemExit("build/capas/cenario-%s.svg: falta a marca <!--CHAPEU-->" % nome)
+        css = re.sub(r"/\*.*?\*/", "", io.open(a[:-4] + ".css", encoding="utf-8").read(), flags=re.S)
+        css = css.replace("&", 'body[data-cena="quiz"][data-lugar="%s"][data-lugar]' % nome)
+        r[nome] = {"desenho": _limpo(io.open(a, encoding="utf-8").read()), "css": _svg_no_css(css).strip(),
+                   "chapeu": '<g transform="translate(32 36) scale(.485) translate(-120 -197)">%s</g>' % m.group(1)}
     return r

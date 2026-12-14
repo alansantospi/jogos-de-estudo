@@ -5,6 +5,7 @@
 <path style="fill:color-mix(in oklch,var(--sol) 60%,black)" d="M-30 250L48 138l70 112zM112 250l76-120 84 120z"/><path style="fill:color-mix(in oklch,var(--sol) 44%,black)" d="M48 138l70 112H62l-6-60zM188 130l84 120h-70l-8-66z"/>
 <path fill="#fff" d="M48 138l22 35-12-5-9 10-10-9-12 4zM188 130l26 37-15-5-9 11-11-11-15 6z"/>
 <!--FRENTE-->
+<!--CHAPEU-->
 <g><path fill="#2f9e57" d="M76 168c0-28 20-46 44-46s44 18 44 46z"/><path fill="#217a41" d="M142 128c14 8 22 22 22 40h-22c4-14 4-28 0-40z"/><path fill="#217a41" d="M72 164c30-10 72-10 108 2 8 4 6 12-2 12-34-8-72-8-104 0-8 0-10-10-2-14z"/><circle cx="120" cy="147" r="10" fill="#ffd23f"/><path fill="#1d2257" d="M120 139l4 8-4 8-4-8z"/></g>
 <path fill="#7ccb62" d="M0 238c50-14 100 8 146 2s66-8 94-2v62H0z"/><path fill="#4fae5c" d="M0 262c56-14 100 6 146 0s66-6 94 0v38H0z"/>
 <g><path fill="#8c5a2b" d="M24 178h9v76h-9z"/><path fill="#e5a04a" d="M8 186h42l12 10-12 10H8z"/><path fill="#c97b35" d="M50 210H14L4 219l10 9h36z"/><path stroke="#6b3a1a" stroke-width="3" stroke-linecap="round" d="M16 196h28M20 219h22"/></g>

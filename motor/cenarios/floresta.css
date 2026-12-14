@@ -1,0 +1,13 @@
+/* O sol sobe atrás das árvores conforme os acertos. */
+.sobe{transform:translateY(calc((1 - var(--p)) * 110px));transition:transform 1.2s}
+/* caderno de explorador: capa de couro costurada, folha prensada e a trilha da tartaruga */
+&{--folha:#2f9e57;
+  --moldura:repeating-linear-gradient(90deg,transparent 0 10px,#f7d9a8 10px 18px) 0 4px/100% 2px no-repeat border-box,repeating-linear-gradient(90deg,transparent 0 10px,#f7d9a8 10px 18px) 0 calc(100% - 4px)/100% 2px no-repeat border-box,linear-gradient(#8c5a2b,#6b3a1a);
+  --quadro:radial-gradient(circle at 30% 25%,#5fc277,#2f9e57 60%);--quadro-r:72% 8% 72% 8%;
+  --anda:@svg(0 0 44 36|<path fill="#7ccb62" stroke="#1d2257" stroke-width="2" d="M34 20c2-7 9-8 9-1s-5 8-9 7zM9 26l-3 7h7l3-6zM27 26l3 7h6l-3-8z"/><path fill="#2f9e57" stroke="#1d2257" stroke-width="2" d="M4 27C4 13 12 6 20 6s16 7 16 21z"/><path fill="none" stroke="#1f7a48" stroke-width="2.500" d="M13 10l3 8-5 8M27 10l-3 8 5 8M16 18h8"/><circle cx="39" cy="18.500" r="1.500" fill="#1d2257"/>)svg@;
+  --marca:@svg(0 0 100 100|<g transform="translate(76 76) rotate(-18)"><g fill="#ff7a9c" stroke="#fff" stroke-width="2.500"><circle cy="-13" r="11"/><circle cx="12" cy="-4" r="11"/><circle cx="8" cy="11" r="11"/><circle cx="-8" cy="11" r="11"/><circle cx="-12" cy="-4" r="11"/></g><circle r="8" fill="#ffd23f"/></g><g transform="translate(20 24)"><g fill="#ffd23f" stroke="#fff" stroke-width="2"><circle cy="-8" r="7"/><circle cx="8" cy="-2" r="7"/><circle cx="5" cy="7" r="7"/><circle cx="-5" cy="7" r="7"/><circle cx="-8" cy="-2" r="7"/></g><circle r="5" fill="#e0653a"/></g>)svg@}
+& .track{height:6px;background:repeating-linear-gradient(90deg,#b98a4e 0 5px,transparent 5px 13px)}
+& .fill{background:var(--folha)}
+& .fill::after{margin-top:-1.7rem}
+& .stage{background:#2f7d45;color:#fff;border-radius:999px 999px 999px 0}
+& .answer .letra{border-radius:60% 10% 60% 10%}
